@@ -45,6 +45,7 @@ import { clusterCorpus, loadCorpus } from "./sie/cluster.js";
 import { buildCompositeRows, countComposite, rankRefuseCandidates } from "./sie/composite.js";
 import { buildPatch, buildReviewSheet, loadRunForPatch } from "./patch.js";
 import type { PatchInput } from "./patch.js";
+import { ISVALID_DEFAULT_INPUTS, runDifferentialIsValid } from "./differential/oracle.js";
 import { serveMcpStdio } from "./mcp/server.js";
 import type { Arm, Difficulty, FunctionUnit, MigrationPlan, RunResult } from "./types.js";
 import { verify } from "./verifier/index.js";
@@ -289,6 +290,43 @@ async function cmdCluster(k: number): Promise<void> {
   console.log(`results: ${outFile}`);
 }
 
+/** Differential oracle (plan item 9, pilot): run the TS original and the
+ *  Go port on the same inputs and compare outputs exactly. isValid only.
+ *  --run pins a run id; otherwise the latest run for the function is used.
+ *  A mismatch is reported, never fixed by hand-editing the Go output. */
+async function cmdDifferential(name: string, runIdOpt?: string, inputsFile?: string): Promise<void> {
+  if (name !== "isValid") die("differential pilot supports isValid only");
+  let runId = runIdOpt;
+  if (!runId) {
+    const dirs = readdirSync(RUNS_DIR)
+      .filter((d) => d.startsWith("run-"))
+      .sort((a, b) => statSync(join(RUNS_DIR, b)).mtimeMs - statSync(join(RUNS_DIR, a)).mtimeMs);
+    for (const d of dirs) {
+      try {
+        const r = JSON.parse(readFileSync(join(RUNS_DIR, d, "results.json"), "utf-8"));
+        if (r.functionName === name) {
+          runId = d;
+          break;
+        }
+      } catch {
+        // not a run dir, skip
+      }
+    }
+  }
+  if (!runId) die(`no run found for ${name}`);
+  const outputDir = join(RUNS_DIR, runId, "output");
+  if (!existsSync(join(outputDir, "isValid.go"))) die(`no Go output in ${outputDir}`);
+  const inputs = inputsFile ? (JSON.parse(readFileSync(inputsFile, "utf-8")) as unknown[]) : ISVALID_DEFAULT_INPUTS;
+  const result = runDifferentialIsValid({ sourceRoot: SOURCE_DIR, runOutputDir: outputDir, runId, goBin: goBin(), inputs });
+  console.log(`differential isValid (run ${runId}): ${result.matches}/${result.inputs} inputs match`);
+  for (const m of result.mismatches) {
+    console.log(`  MISMATCH #${m.index} input=${JSON.stringify(m.input)}: TS=${JSON.stringify(m.tsResult)} Go=${JSON.stringify(m.goResult)}`);
+  }
+  if (result.mismatches.length > 0) {
+    console.log("  The Go port is NOT hand-fixed. Re-migrate the function (with the mismatch as a repair case) to close the gap.");
+  }
+}
+
 /** Review-ready patch artifact for a completed migrate run. Defaults to
  *  the latest run for the function; --run pins one. Writes
  *  patches/<fn>-<runId>.patch + .md. The patch is a mechanical rendering
@@ -456,6 +494,12 @@ async function main(): Promise<void> {
         const k = Number(flags["k"] ?? 12);
         if (!Number.isInteger(k) || k < 2 || k > 32) die("--k must be an integer 2..32");
         await cmdCluster(k);
+        break;
+      }
+      case "differential": {
+        const name = positional[0];
+        if (!name) die("usage: differential <function> [--run <run-id>] [--inputs <file>]");
+        await cmdDifferential(name, typeof flags["run"] === "string" ? flags["run"] : undefined, typeof flags["inputs"] === "string" ? flags["inputs"] : undefined);
         break;
       }
       case "migrate": {
