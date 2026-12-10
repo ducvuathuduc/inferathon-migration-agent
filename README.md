@@ -150,7 +150,13 @@ Steps 2 and 3 run today through the Twinport commands. Contracts and receipts ar
 - **What the graph models**: `SourceUnit` nodes linked by `CALLS` (static, with commit, file and line), `PORTED_AS` to each port, `CHECKED_BY` to each gate, `REPLAYED` to the trace and `FOUND` to each counterexample.
 - **Where the data lives**: the store and its builder `docs/rewe-research/relate-smoke.cjs`, which checks the SHA-256 of every input file before it writes.
 
-The store answers "which gate, trace and counterexample sit behind this caller" in one query. A flat JSON lookup over the same two reports returned the same answer on this example, so REWA claims no retrieval gain from the graph yet. A blind test with aliases, several callers and stale revisions decides whether the graph becomes the default lookup.
+The store answers "which gate, trace and counterexample sit behind this caller" in one query. A flat lookup over the same pinned source and report JSON gives the same 612 bytes on this example:
+
+```powershell
+node docs/rewe-research/relate-smoke.cjs compare docs/rewe-research/impact.rl
+```
+
+So REWA claims no retrieval gain from the graph yet. A blind test with aliases, several callers and stale revisions decides whether the graph becomes the default lookup.
 
 ## What you can rewrite
 

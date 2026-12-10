@@ -120,7 +120,7 @@ Conventions:
 
 - [ ] 4. Relate evidence graph and flat control
   - [ ] 4.1 [Kiro] Example directory from existing artifacts (0 USD, start now)
-    - Output: `examples/date-fns-isvalid/` with `rewa.contract.json` (design 5.3), `range.trace` (copy of the legacy-port-caught trace, digest `cbaa5c…`), `year-0001.fixture.jsonl` and `year-0001.trace` (recorded with `node dist/toolkit-cli.js record --budget 0 --fixture …`, digest `796b3541…`), `ports/legacy/` and `ports/corrected/` (copies of the two stored ports), and a README with the provenance of each file
+    - Output: `examples/date-fns-isvalid/` with `rewa.contract.json` (design 5.3), `range.trace` (copy of the legacy-port-caught trace, digest `cbaa5c…`), `year-0001.fixture.jsonl` and `year-0001.trace` (recorded with `node dist/toolkit-cli.js record --budget 0 --fixture …`, digest `796b3541…`), `ports/legacy/` and `ports/corrected/` (copies of the two stored ports), `ports/fixed-year1/` (the corrected port with the `IsZero` guard removed, labelled as a hand edit, expected SHA-256 `cc3ea6f9…` for `isvalid.go`), and a README with the provenance of each file
     - Files: `examples/date-fns-isvalid/**`. Must not modify `docs/evidence/**`
     - Depends on: none. Estimate: 1 h
     - Check: `node dist/toolkit-cli.js gate` on each port with each trace reproduces design 12.4 (exit 1/0 on range, 1/1 on year-0001)
@@ -135,7 +135,7 @@ Conventions:
     - Fallback: hand-written CALLS facts in `examples/date-fns-isvalid/calls.json` with `kind: "static"`, `extractor: "manual"`, checked by a test that reads line 370 of the pinned source
     - _Requirements: 10.1, 10.2, 10.3, 10.4, 10.6, 10.7, 11.6_
   - [ ] 4.3 [Coder] Flat backend and the equivalence test (rebuild claim C12)
-    - Output: `--backend flat` for every graph query, using the same answer schema. A test runs queries 1 and 3 on both backends over the bundled facts and asserts byte-identical normalized output. A script reproduces the 407-byte lookup comparison of C12 and prints both byte counts
+    - Output: `--backend flat` for every graph query, using the same answer schema. A test runs queries 1 and 3 on both backends over the bundled facts and asserts byte-identical normalized output. The existing `relate-smoke.cjs compare` projection (612 bytes per backend) becomes a test fixture, and a script prints both byte counts
     - Files: `src/rewa/graph/flat.ts`, `tests/rewa/graph-equivalence.test.ts`, `scripts/rewa-flat-vs-relate.mjs`
     - Depends on: 4.2. Estimate: 3 h
     - Check: `npx vitest run tests/rewa/graph-equivalence.test.ts`; `node scripts/rewa-flat-vs-relate.mjs`
