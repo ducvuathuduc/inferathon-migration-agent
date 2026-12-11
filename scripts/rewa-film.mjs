@@ -129,7 +129,7 @@ const facts = {
 console.log("facts:", facts);
 
 // --- 3. Build the HyperFrames project ------------------------------------------
-rmSync(FILM, { recursive: true, force: true });
+for (const d of ["compositions", "assets", "renders", "index.html", "captions.vtt", "film-manifest.json", "CREDITS.md", "check.json"]) rmSync(join(FILM, d), { recursive: true, force: true, maxRetries: 5, retryDelay: 500 });
 for (const d of ["compositions", "assets/audio", "assets/brand", "renders"]) mkdirSync(join(FILM, d), { recursive: true });
 copyFileSync("docs/assets/readme/logo.png", join(FILM, "assets/brand/rewa-mark.png"));
 writeFileSync(join(FILM, "hyperframes.json"), `${JSON.stringify({ $schema: "https://hyperframes.heygen.com/schema/hyperframes.json", paths: { blocks: "compositions", components: "compositions/components", assets: "assets" } }, null, 2)}\n`);
