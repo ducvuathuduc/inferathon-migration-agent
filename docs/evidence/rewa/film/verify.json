@@ -1,0 +1,18 @@
+{
+  "file": "demo\\rewa-film\\renders\\rewa-film.mp4",
+  "sha256": "806fcec6a8be5c21a014ecc688b0459f613be2971cda9382eeea810e784acb57",
+  "duration": 90,
+  "width": 1920,
+  "height": 1080,
+  "fps": "30/1",
+  "audioStreams": 1,
+  "frames": [
+    5.25,
+    18.25,
+    34,
+    50.75,
+    66.25,
+    79.75,
+    88.25
+  ]
+}

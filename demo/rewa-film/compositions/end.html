@@ -1,0 +1,38 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; background: #ffffff; color: #111018; font-family: "Inter", sans-serif; }
+    .label { position: absolute; font: 600 22px "Inter", sans-serif; color: #6b6878; letter-spacing: 0.02em; text-transform: uppercase; }
+    .card { position: absolute; background: #f6f5f9; border: 2px solid #e4e2ec; border-radius: 18px; }
+    .term { position: absolute; background: #16151c; color: #ece9f3; border-radius: 18px; padding: 28px 34px; font: 500 22px/1.42 "JetBrains Mono", monospace; white-space: pre; overflow: hidden; }
+    .tl { opacity: 0; }
+    .ok { color: #7be0a0; } .bad { color: #ff8fc9; } .warn { color: #ffd27a; } .cmd { color: #bb9cff; }
+    .src { position: absolute; font: 500 18px "JetBrains Mono", monospace; color: #8c899a; }
+    .big { position: absolute; font: 900 120px/1 "Inter", sans-serif; letter-spacing: -0.04em; }
+    .chip { display: inline-block; padding: 6px 16px; border-radius: 999px; font: 700 26px "Inter", sans-serif; }
+    .pass { background: #e3f5e9; color: #1f7a3a; } .fail { background: #fde4f0; color: #b8186a; } .inc { background: #fff1d6; color: #8a5300; }
+    #e-mark { position: absolute; left: 860px; top: 170px; width: 200px; height: 200px; image-rendering: pixelated; opacity: 0; }
+    #e-word { position: absolute; left: 0; width: 1920px; top: 400px; text-align: center; font: 900 96px "Inter", sans-serif; letter-spacing: -0.03em; opacity: 0; }
+    #e-sub { position: absolute; left: 0; width: 1920px; top: 520px; text-align: center; font: 600 34px "Inter", sans-serif; color: #6b6878; opacity: 0; }
+    #e-cmd { position: absolute; left: 520px; top: 630px; width: 880px; padding: 26px 40px; border-radius: 16px; background: #16151c; color: #ece9f3; font: 700 34px "JetBrains Mono", monospace; opacity: 0; white-space: pre; }
+  </style>
+  <div id="root" data-composition-id="end" data-width="1920" data-height="1080">
+    <div id="end-stage" class="clip" data-start="0" data-duration="7" data-track-index="0">
+      <img id="e-mark" src="assets/brand/rewa-mark.png" alt="REWA mark" />
+      <div id="e-word">REWA</div>
+      <div id="e-sub">Rewrite Anything</div>
+      <div id="e-cmd">npm ci
+npm run rewa:demo</div>
+      <div class="src" style="left:110px; top:990px;">release 0b349f12e4f6 · run demo-20261211-064335-c6b9</div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      var tl = gsap.timeline({ paused: true });
+      tl.fromTo("#e-mark", { opacity: 0, scale: 0.85 }, { opacity: 1, scale: 1, duration: 0.6, ease: "power3.out" }, 0.3);
+      tl.fromTo("#e-word", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.5, ease: "expo.out" }, 0.9);
+      tl.fromTo("#e-sub", { opacity: 0 }, { opacity: 1, duration: 0.4 }, 1.4);
+      tl.fromTo("#e-cmd", { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.5, ease: "expo.out" }, 2.2);
+      window.__timelines["end"] = tl;
+    })();
+  </script>
+</template>

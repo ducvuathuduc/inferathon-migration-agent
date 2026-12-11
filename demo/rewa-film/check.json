@@ -1,0 +1,943 @@
+{
+  "ok": true,
+  "strict": false,
+  "browserSkipped": false,
+  "lint": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 1,
+    "infoCount": 0,
+    "findings": [
+      {
+        "code": "timeline_track_too_dense",
+        "severity": "warning",
+        "message": "This HTML file has 7 timed elements. Smaller sub-compositions keep timelines easier to read, iterate on, and diff.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {},
+        "sourceFile": "C:\\Users\\dieut\\.codex\\worktrees\\rewa-implementation\\inferathon-migration-agent\\demo\\rewa-film\\index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Move coherent scene groups into separate .html files under compositions/ and mount them from the parent with data-composition-src so the timeline stays easier to inspect, revise, and validate."
+      }
+    ],
+    "filesScanned": 8
+  },
+  "runtime": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": []
+  },
+  "layout": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": [],
+    "duration": 90,
+    "samples": [
+      5,
+      15,
+      25,
+      35,
+      45,
+      55,
+      65,
+      75,
+      85
+    ],
+    "transitionSamples": [],
+    "transitionSamplesDropped": 0,
+    "tolerance": 2,
+    "totalIssueCount": 0,
+    "truncated": false,
+    "faceCheck": {
+      "ran": true,
+      "candidates": 0,
+      "faces": 0
+    }
+  },
+  "motion": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": [],
+    "enabled": false,
+    "samples": 0
+  },
+  "contrast": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 5,
+    "infoCount": 0,
+    "findings": [
+      {
+        "code": "contrast_aa_failure",
+        "severity": "warning",
+        "message": "Contrast is 3.41:1; WCAG AA requires 4.5:1.",
+        "text": "docs/demo-recording/isvalid.cast line 10, Twinport",
+        "fg": "rgb(140,137,154)",
+        "bg": "rgb(255,255,255)",
+        "ratio": 3.41,
+        "requiredRatio": 4.5,
+        "suggestedColor": "rgb(119,117,131)",
+        "large": false,
+        "selector": "div > div:nth-of-type(2) > div > div > div:nth-of-type(211)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/hook.html",
+        "bbox": {
+          "x": 110,
+          "y": 990,
+          "width": 939.609375,
+          "height": 23
+        },
+        "time": 5,
+        "times": [
+          5
+        ]
+      },
+      {
+        "code": "contrast_aa_failure",
+        "severity": "warning",
+        "message": "Contrast is 3.41:1; WCAG AA requires 4.5:1.",
+        "text": "step 2 of run demo-20261211-064335-c6b9: 9.9 s, sh",
+        "fg": "rgb(140,137,154)",
+        "bg": "rgb(255,255,255)",
+        "ratio": 3.41,
+        "requiredRatio": 4.5,
+        "suggestedColor": "rgb(119,117,131)",
+        "large": false,
+        "selector": "div > div:nth-of-type(4) > div > div > div:nth-of-type(7)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/answers.html",
+        "bbox": {
+          "x": 110,
+          "y": 990,
+          "width": 691.203125,
+          "height": 23
+        },
+        "time": 25,
+        "times": [
+          25
+        ]
+      },
+      {
+        "code": "contrast_aa_failure",
+        "severity": "warning",
+        "message": "Contrast is 3.41:1; WCAG AA requires 4.5:1.",
+        "text": "step 3 of run demo-20261211-064335-c6b9: 9.9 s, sh",
+        "fg": "rgb(140,137,154)",
+        "bg": "rgb(255,255,255)",
+        "ratio": 3.41,
+        "requiredRatio": 4.5,
+        "suggestedColor": "rgb(119,117,131)",
+        "large": false,
+        "selector": "div > div:nth-of-type(5) > div > div > div:nth-of-type(4)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/traces.html",
+        "bbox": {
+          "x": 110,
+          "y": 990,
+          "width": 691.203125,
+          "height": 23
+        },
+        "time": 45,
+        "times": [
+          45
+        ]
+      },
+      {
+        "code": "contrast_aa_failure",
+        "severity": "warning",
+        "message": "Contrast is 3.41:1; WCAG AA requires 4.5:1.",
+        "text": "step 6 of run demo-20261211-064335-c6b9: 9.8 s, sh",
+        "fg": "rgb(140,137,154)",
+        "bg": "rgb(255,255,255)",
+        "ratio": 3.41,
+        "requiredRatio": 4.5,
+        "suggestedColor": "rgb(119,117,131)",
+        "large": false,
+        "selector": "div > div:nth-of-type(6) > div > div > div:nth-of-type(4)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/repair.html",
+        "bbox": {
+          "x": 110,
+          "y": 990,
+          "width": 691.203125,
+          "height": 23
+        },
+        "time": 65,
+        "times": [
+          65
+        ]
+      },
+      {
+        "code": "contrast_aa_failure",
+        "severity": "warning",
+        "message": "Contrast is 3.41:1; WCAG AA requires 4.5:1.",
+        "text": "release 0b349f12e4f6 · run demo-20261211-064335-c6",
+        "fg": "rgb(140,137,154)",
+        "bg": "rgb(255,255,255)",
+        "ratio": 3.41,
+        "requiredRatio": 4.5,
+        "suggestedColor": "rgb(119,117,131)",
+        "large": false,
+        "selector": "div > div:nth-of-type(8) > div > div > div:nth-of-type(4)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/end.html",
+        "bbox": {
+          "x": 110,
+          "y": 990,
+          "width": 561.609375,
+          "height": 23
+        },
+        "time": 85,
+        "times": [
+          85
+        ]
+      }
+    ],
+    "enabled": true,
+    "samples": [
+      5,
+      25,
+      45,
+      65,
+      85
+    ],
+    "checked": 32,
+    "passed": 27
+  },
+  "craft": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 13,
+    "infoCount": 0,
+    "findings": [
+      {
+        "code": "text_below_floor",
+        "severity": "warning",
+        "message": "Type floor is 28 px (2.6% of the 1080 px short side, what a phone can read) and 2 text elements stay under it for 0.5 s or more, the smallest \"docs/demo-recording/isvalid.cast line...\" at 18 px: set reading text to at least 28 px, or put data-layout-ignore on text that is texture rather than reading; see references/look.md.",
+        "text": "docs/demo-recording/isvalid.cast line 10, Twinport run run-mxendsfx-d594f5 (2026-12-09)",
+        "selector": "#hook-stage > div:nth-of-type(211)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/hook.html",
+        "bbox": {
+          "x": 110,
+          "y": 990,
+          "width": 939.61,
+          "height": 23
+        },
+        "time": 0,
+        "times": [
+          0,
+          0
+        ],
+        "fontPx": 18,
+        "floorPx": 28,
+        "seconds": 7.062,
+        "elements": [
+          {
+            "selector": "#hook-stage > div:nth-of-type(211)",
+            "text": "docs/demo-recording/isvalid.cast line 10, Twinport run run-mxendsfx-d594f5 (2026-12-09)",
+            "fontPx": 18,
+            "time": 0,
+            "seconds": 7.062
+          },
+          {
+            "selector": "#hook-stage > div:nth-of-type(210)",
+            "text": "a Go port of date-fns isValid",
+            "fontPx": 22,
+            "time": 0,
+            "seconds": 7.062
+          }
+        ]
+      },
+      {
+        "code": "text_below_floor",
+        "severity": "warning",
+        "message": "Type floor is 28 px (2.6% of the 1080 px short side, what a phone can read) and 28 text elements stay under it for 0.5 s or more, the smallest \"ev:date-fns.isValid.ts-go:ISVALID-YEA...\" at 18 px: set reading text to at least 28 px, or put data-layout-ignore on text that is texture rather than reading; see references/look.md.",
+        "text": "ev:date-fns.isValid.ts-go:ISVALID-YEAR1-001:g1",
+        "selector": "#store-stage > div:nth-of-type(11)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/store.html",
+        "bbox": {
+          "x": 1250,
+          "y": 860,
+          "width": 496.81,
+          "height": 23
+        },
+        "time": 7.062,
+        "times": [
+          7.062,
+          7.062,
+          7.062,
+          7.513,
+          7.813,
+          8.865,
+          9.165,
+          9.316,
+          9.616,
+          9.766,
+          10.067,
+          10.217,
+          10.367,
+          10.668,
+          10.818,
+          10.968,
+          11.119,
+          11.119,
+          11.269,
+          11.569,
+          11.72,
+          12.02,
+          12.17,
+          12.471,
+          12.621,
+          13.523,
+          13.973,
+          16.077
+        ],
+        "fontPx": 18,
+        "floorPx": 28,
+        "seconds": 15.025,
+        "elements": [
+          {
+            "selector": "#store-stage > div:nth-of-type(11)",
+            "text": "ev:date-fns.isValid.ts-go:ISVALID-YEAR1-001:g1",
+            "fontPx": 18,
+            "time": 7.062,
+            "seconds": 15.025
+          },
+          {
+            "selector": "#store-stage > div:nth-of-type(12)",
+            "text": "step 1 of run demo-20261211-064335-c6b9: 0.6 s, shown compressed",
+            "fontPx": 18,
+            "time": 7.062,
+            "seconds": 15.025
+          },
+          {
+            "selector": "#store-l0",
+            "text": "$ node dist/rewa-cli.js graph next --caller format",
+            "fontPx": 19,
+            "time": 7.513,
+            "seconds": 14.574
+          },
+          {
+            "selector": "#store-l1",
+            "text": "graph next --caller pkgs/core/src/format/index.ts#format backend relate",
+            "fontPx": 19,
+            "time": 8.865,
+            "seconds": 13.222
+          },
+          {
+            "selector": "#store-l2",
+            "text": "candidate examples/date-fns-isvalid/ports/corrected (default current",
+            "fontPx": 19,
+            "time": 9.165,
+            "seconds": 12.922
+          },
+          {
+            "selector": "#store-l3",
+            "text": "Port: Port corrected)",
+            "fontPx": 19,
+            "time": 9.316,
+            "seconds": 12.771
+          },
+          {
+            "selector": "#store-l4",
+            "text": "1. ISVALID-YEAR1-001 failed (divergence) required · via",
+            "fontPx": 19,
+            "time": 9.616,
+            "seconds": 12.471
+          },
+          {
+            "selector": "#store-l5",
+            "text": "pkgs/core/src/format/index.ts:370 (static)",
+            "fontPx": 19,
+            "time": 9.766,
+            "seconds": 12.321
+          },
+          {
+            "selector": "#store-l6",
+            "text": "witness ev:date-fns.isValid.ts-go:ISVALID-YEAR1-001:g1: input datetime",
+            "fontPx": 19,
+            "time": 10.067,
+            "seconds": 12.02
+          },
+          {
+            "selector": "#store-l7",
+            "text": "ms=-62135596800000 (0001-01-01T00:00:00.000Z) UTC/en-US expected true",
+            "fontPx": 19,
+            "time": 10.217,
+            "seconds": 11.87
+          },
+          {
+            "selector": "#store-l8",
+            "text": "actual false examples/date-fns-isvalid/year-0001.trace:6",
+            "fontPx": 19,
+            "time": 10.367,
+            "seconds": 11.72
+          },
+          {
+            "selector": "#store-l9",
+            "text": "replay: node dist/rewa-cli.js check --contract",
+            "fontPx": 19,
+            "time": 10.668,
+            "seconds": 11.419
+          },
+          {
+            "selector": "#l1",
+            "text": "CALLS · staticformat/index.ts:370",
+            "fontPx": 19,
+            "time": 10.818,
+            "seconds": 11.269
+          },
+          {
+            "selector": "#store-l10",
+            "text": "examples/date-fns-isvalid/rewa.contract.json --candidate",
+            "fontPx": 19,
+            "time": 10.968,
+            "seconds": 11.119
+          },
+          {
+            "selector": "#store-l11",
+            "text": "examples/date-fns-isvalid/ports/corrected --only ISVALID-YEAR1-001",
+            "fontPx": 19,
+            "time": 11.119,
+            "seconds": 10.968
+          },
+          {
+            "selector": "#store-l12",
+            "text": "2. FORMAT-THROW-001 incomplete (missing-oracle) required public · covers",
+            "fontPx": 19,
+            "time": 11.269,
+            "seconds": 10.818
+          },
+          {
+            "selector": "#store-l13",
+            "text": "the caller itself",
+            "fontPx": 19,
+            "time": 11.569,
+            "seconds": 10.518
+          },
+          {
+            "selector": "#store-l14",
+            "text": "missing: observe throw.class,throw.message; none: the Contract has no",
+            "fontPx": 19,
+            "time": 11.72,
+            "seconds": 10.367
+          },
+          {
+            "selector": "#store-l15",
+            "text": "Oracle for this Obligation",
+            "fontPx": 19,
+            "time": 12.02,
+            "seconds": 10.067
+          },
+          {
+            "selector": "#store-l16",
+            "text": "replay: node dist/rewa-cli.js check --contract",
+            "fontPx": 19,
+            "time": 12.17,
+            "seconds": 9.917
+          },
+          {
+            "selector": "#store-l17",
+            "text": "examples/date-fns-isvalid/rewa.contract.json --candidate",
+            "fontPx": 19,
+            "time": 12.471,
+            "seconds": 9.616
+          },
+          {
+            "selector": "#store-l18",
+            "text": "examples/date-fns-isvalid/ports/corrected --only FORMAT-THROW-001",
+            "fontPx": 19,
+            "time": 12.621,
+            "seconds": 9.466
+          },
+          {
+            "selector": "#l2",
+            "text": "COVERS · FOUND",
+            "fontPx": 19,
+            "time": 13.523,
+            "seconds": 8.564
+          },
+          {
+            "selector": "#store-stage > div:nth-of-type(1)",
+            "text": "a fresh process opens examples/date-fns-isvalid/rewa.rl read-only",
+            "fontPx": 22,
+            "time": 7.062,
+            "seconds": 15.025
+          },
+          {
+            "selector": "#n-witness",
+            "text": "ISVALID-YEAR1-001 failed0001-01-01T00:00:00Z",
+            "fontPx": 22,
+            "time": 13.973,
+            "seconds": 8.114
+          },
+          {
+            "selector": "#n-caller",
+            "text": "FORMAT-THROW-001 incomplete",
+            "fontPx": 22,
+            "time": 16.077,
+            "seconds": 6.01
+          },
+          {
+            "selector": "#n-format",
+            "text": "format",
+            "fontPx": 26,
+            "time": 7.813,
+            "seconds": 14.274
+          },
+          {
+            "selector": "#n-isvalid",
+            "text": "isValid",
+            "fontPx": 26,
+            "time": 11.119,
+            "seconds": 10.968
+          }
+        ]
+      },
+      {
+        "code": "dead_stretch",
+        "severity": "warning",
+        "message": "Nothing on screen changes for 5.11 s (16.53–21.64 s): start the next move within 3 s, or put data-hold on the element whose stillness is deliberate; see references/motion.md.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 16.528,
+        "seconds": 5.108,
+        "floorSeconds": 3,
+        "until": 21.636
+      },
+      {
+        "code": "text_below_floor",
+        "severity": "warning",
+        "message": "Type floor is 28 px (2.6% of the 1080 px short side, what a phone can read) and 3 text elements stay under it for 0.5 s or more, the smallest \"step 2 of run demo-20261211-064335-c6...\" at 18 px: set reading text to at least 28 px, or put data-layout-ignore on text that is texture rather than reading; see references/look.md.",
+        "text": "step 2 of run demo-20261211-064335-c6b9: 9.9 s, shown compressed",
+        "selector": "#answers-stage > div:nth-of-type(7)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/answers.html",
+        "bbox": {
+          "x": 110,
+          "y": 990,
+          "width": 691.2,
+          "height": 23
+        },
+        "time": 22.087,
+        "times": [
+          22.087,
+          22.538,
+          30.801
+        ],
+        "fontPx": 18,
+        "floorPx": 28,
+        "seconds": 15.926,
+        "elements": [
+          {
+            "selector": "#answers-stage > div:nth-of-type(7)",
+            "text": "step 2 of run demo-20261211-064335-c6b9: 9.9 s, shown compressed",
+            "fontPx": 18,
+            "time": 22.087,
+            "seconds": 15.926
+          },
+          {
+            "selector": "#a-cmd",
+            "text": "$ rewa check … --candidate examples/date-fns-isvalid/ports/legacy",
+            "fontPx": 26,
+            "time": 22.538,
+            "seconds": 15.475
+          },
+          {
+            "selector": "#a-ob > span:nth-of-type(1)",
+            "text": "ISVALID-RANGE-001 failed · 10/118 cases on range.trace",
+            "fontPx": 26,
+            "time": 30.801,
+            "seconds": 7.212
+          }
+        ]
+      },
+      {
+        "code": "dead_stretch",
+        "severity": "warning",
+        "message": "Nothing on screen changes for 6.46 s (31.10–37.56 s): start the next move within 3 s, or put data-hold on the element whose stillness is deliberate; see references/motion.md.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 31.102,
+        "seconds": 6.461,
+        "floorSeconds": 3,
+        "until": 37.563
+      },
+      {
+        "code": "text_below_floor",
+        "severity": "warning",
+        "message": "Type floor is 28 px (2.6% of the 1080 px short side, what a phone can read) and 6 text elements stay under it for 0.5 s or more, the smallest \"step 3 of run demo-20261211-064335-c6...\" at 18 px: set reading text to at least 28 px, or put data-layout-ignore on text that is texture rather than reading; see references/look.md.",
+        "text": "step 3 of run demo-20261211-064335-c6b9: 9.9 s, shown compressed",
+        "selector": "#traces-stage > div:nth-of-type(4)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/traces.html",
+        "bbox": {
+          "x": 110,
+          "y": 990,
+          "width": 691.2,
+          "height": 23
+        },
+        "time": 38.013,
+        "times": [
+          38.013,
+          38.464,
+          39.666,
+          39.666,
+          42.821,
+          42.821
+        ],
+        "fontPx": 18,
+        "floorPx": 28,
+        "seconds": 17.129,
+        "elements": [
+          {
+            "selector": "#traces-stage > div:nth-of-type(4)",
+            "text": "step 3 of run demo-20261211-064335-c6b9: 9.9 s, shown compressed",
+            "fontPx": 18,
+            "time": 38.013,
+            "seconds": 17.129
+          },
+          {
+            "selector": "#t-r1 > span:nth-of-type(1) > span:nth-of-type(1)",
+            "text": "range.trace",
+            "fontPx": 24,
+            "time": 39.666,
+            "seconds": 15.476
+          },
+          {
+            "selector": "#t-r2 > span:nth-of-type(1) > span:nth-of-type(1)",
+            "text": "year-0001.trace",
+            "fontPx": 24,
+            "time": 42.821,
+            "seconds": 12.321
+          },
+          {
+            "selector": "#t-cmd",
+            "text": "$ rewa check … --candidate examples/date-fns-isvalid/ports/corrected",
+            "fontPx": 26,
+            "time": 38.464,
+            "seconds": 16.678
+          },
+          {
+            "selector": "#t-r1 > span:nth-of-type(3)",
+            "text": "passed",
+            "fontPx": 26,
+            "time": 39.666,
+            "seconds": 15.476
+          },
+          {
+            "selector": "#t-r2 > span:nth-of-type(3)",
+            "text": "failed",
+            "fontPx": 26,
+            "time": 42.821,
+            "seconds": 12.321
+          }
+        ]
+      },
+      {
+        "code": "dead_stretch",
+        "severity": "warning",
+        "message": "Nothing on screen changes for 5.71 s (48.98–54.69 s): start the next move within 3 s, or put data-hold on the element whose stillness is deliberate; see references/motion.md.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 48.982,
+        "seconds": 5.709,
+        "floorSeconds": 3,
+        "until": 54.691
+      },
+      {
+        "code": "text_below_floor",
+        "severity": "warning",
+        "message": "Type floor is 28 px (2.6% of the 1080 px short side, what a phone can read) and 6 text elements stay under it for 0.5 s or more, the smallest \"step 6 of run demo-20261211-064335-c6...\" at 18 px: set reading text to at least 28 px, or put data-layout-ignore on text that is texture rather than reading; see references/look.md.",
+        "text": "step 6 of run demo-20261211-064335-c6b9: 9.8 s, shown compressed",
+        "selector": "#repair-stage > div:nth-of-type(4)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/repair.html",
+        "bbox": {
+          "x": 110,
+          "y": 990,
+          "width": 691.2,
+          "height": 23
+        },
+        "time": 55.142,
+        "times": [
+          55.142,
+          55.442,
+          56.795,
+          56.795,
+          61.152,
+          61.152
+        ],
+        "fontPx": 18,
+        "floorPx": 28,
+        "seconds": 14.874,
+        "elements": [
+          {
+            "selector": "#repair-stage > div:nth-of-type(4)",
+            "text": "step 6 of run demo-20261211-064335-c6b9: 9.8 s, shown compressed",
+            "fontPx": 18,
+            "time": 55.142,
+            "seconds": 14.874
+          },
+          {
+            "selector": "#r-note",
+            "text": "ports/fixed-year1: the corrected port with its IsZero guard removed by hand (Dev evidence, not an agent fix)",
+            "fontPx": 26,
+            "time": 55.442,
+            "seconds": 14.574
+          },
+          {
+            "selector": "#r-s1 > div:nth-of-type(1)",
+            "text": "scope: ISVALID-RANGE-001, ISVALID-YEAR1-001",
+            "fontPx": 26,
+            "time": 56.795,
+            "seconds": 13.221
+          },
+          {
+            "selector": "#r-s1 > div:nth-of-type(2) > span:nth-of-type(1)",
+            "text": "passed · exit 0",
+            "fontPx": 26,
+            "time": 56.795,
+            "seconds": 13.221
+          },
+          {
+            "selector": "#r-s2 > div:nth-of-type(1)",
+            "text": "scope: the whole Contract",
+            "fontPx": 26,
+            "time": 61.152,
+            "seconds": 8.864
+          },
+          {
+            "selector": "span.chip.inc",
+            "text": "incomplete · exit 3",
+            "fontPx": 26,
+            "time": 61.152,
+            "seconds": 8.864
+          }
+        ]
+      },
+      {
+        "code": "dead_stretch",
+        "severity": "warning",
+        "message": "Nothing on screen changes for 3.76 s (57.24–61.00 s): start the next move within 3 s, or put data-hold on the element whose stillness is deliberate; see references/motion.md.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 57.245,
+        "seconds": 3.757,
+        "floorSeconds": 3,
+        "until": 61.002
+      },
+      {
+        "code": "dead_stretch",
+        "severity": "warning",
+        "message": "Nothing on screen changes for 7.96 s (61.60–69.57 s): start the next move within 3 s, or put data-hold on the element whose stillness is deliberate; see references/motion.md.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 61.603,
+        "seconds": 7.963,
+        "floorSeconds": 3,
+        "until": 69.566
+      },
+      {
+        "code": "text_below_floor",
+        "severity": "warning",
+        "message": "Type floor is 28 px (2.6% of the 1080 px short side, what a phone can read) and 6 text elements stay under it for 0.5 s or more, the smallest \"step 8 of run demo-20261211-064335-c6...\" at 18 px: set reading text to at least 28 px, or put data-layout-ignore on text that is texture rather than reading; see references/look.md.",
+        "text": "step 8 of run demo-20261211-064335-c6b9: 0.5 s, shown compressed",
+        "selector": "#expire-stage > div:nth-of-type(4)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/expire.html",
+        "bbox": {
+          "x": 110,
+          "y": 990,
+          "width": 691.2,
+          "height": 23
+        },
+        "time": 70.017,
+        "times": [
+          70.017,
+          72.27,
+          73.472,
+          74.073,
+          74.524,
+          74.975
+        ],
+        "fontPx": 18,
+        "floorPx": 28,
+        "seconds": 13.071,
+        "elements": [
+          {
+            "selector": "#expire-stage > div:nth-of-type(4)",
+            "text": "step 8 of run demo-20261211-064335-c6b9: 0.5 s, shown compressed",
+            "fontPx": 18,
+            "time": 70.017,
+            "seconds": 13.071
+          },
+          {
+            "selector": "#x-cmd",
+            "text": "$ rewa verify --receipt …/fixed-scoped/receipt.json --contract … --candidate …/scratch-candidate",
+            "fontPx": 24,
+            "time": 72.27,
+            "seconds": 10.818
+          },
+          {
+            "selector": "#x-l0",
+            "text": "INVALID receipt runs/demo-20261211-064335-c6b9/fixed-scoped/receipt.json exit 4",
+            "fontPx": 24,
+            "time": 73.472,
+            "seconds": 9.616
+          },
+          {
+            "selector": "#x-l1",
+            "text": "reason: 1 recomputed field(s) differ from the Receipt",
+            "fontPx": 24,
+            "time": 74.073,
+            "seconds": 9.015
+          },
+          {
+            "selector": "#x-l2",
+            "text": "candidateSha256: now d8cbcfd028c07d56ce917a34eef387a4c2d71e3af30467885dfad322759df204, receipt has",
+            "fontPx": 24,
+            "time": 74.524,
+            "seconds": 8.564
+          },
+          {
+            "selector": "#x-l3",
+            "text": "fbb9414974b217f4c30fadc40aa50dea686ed0518f950462a2db6e0e06943623",
+            "fontPx": 24,
+            "time": 74.975,
+            "seconds": 8.113
+          }
+        ]
+      },
+      {
+        "code": "dead_stretch",
+        "severity": "warning",
+        "message": "Nothing on screen changes for 6.01 s (76.63–82.64 s): start the next move within 3 s, or put data-hold on the element whose stillness is deliberate; see references/motion.md.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 76.628,
+        "seconds": 6.01,
+        "floorSeconds": 3,
+        "until": 82.638
+      },
+      {
+        "code": "text_below_floor",
+        "severity": "warning",
+        "message": "Type floor is 28 px (2.6% of the 1080 px short side, what a phone can read) and \"release 0b349f12e4f6 · run demo-20261211-0643...\" renders at 18 px for 6.91 s: set reading text to at least 28 px, or put data-layout-ignore on text that is texture rather than reading; see references/look.md.",
+        "text": "release 0b349f12e4f6 · run demo-20261211-064335-c6b9",
+        "selector": "#end-stage > div:nth-of-type(4)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/end.html",
+        "bbox": {
+          "x": 110,
+          "y": 990,
+          "width": 561.61,
+          "height": 23
+        },
+        "time": 83.088,
+        "times": [
+          83.088
+        ],
+        "fontPx": 18,
+        "floorPx": 28,
+        "seconds": 6.912,
+        "elements": [
+          {
+            "selector": "#end-stage > div:nth-of-type(4)",
+            "text": "release 0b349f12e4f6 · run demo-20261211-064335-c6b9",
+            "fontPx": 18,
+            "time": 83.088,
+            "seconds": 6.912
+          }
+        ]
+      }
+    ],
+    "enabled": true,
+    "step": 0.15000000000000036,
+    "samples": 599
+  },
+  "audio": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": []
+  },
+  "hdr": {
+    "autoPromotion": null,
+    "inspection": "available"
+  },
+  "snapshots": {
+    "enabled": false,
+    "files": [],
+    "times": [],
+    "findingFiles": []
+  },
+  "saved": {
+    "id": "03d278f4-4234-4fd3-a293-abd231757a07",
+    "revision": null,
+    "report": "C:\\Users\\dieut\\.codex\\worktrees\\rewa-implementation\\inferathon-migration-agent\\demo\\rewa-film\\.hyperframes\\artifacts\\checks\\03d278f4-4234-4fd3-a293-abd231757a07.json",
+    "attribution": "unversioned"
+  },
+  "_meta": {
+    "version": "0.10.28",
+    "latestVersion": "0.10.33",
+    "updateAvailable": true,
+    "checkedAt": "2026-12-11T06:09:05.821Z"
+  }
+}
