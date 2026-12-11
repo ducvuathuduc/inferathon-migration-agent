@@ -299,7 +299,7 @@ const stepFoot = (n, extra = "") => foot(`step ${n} of run ${runId} · ${(facts.
       <div id="h-seed"></div>
       ${foot("docs/demo-recording/isvalid.cast line 10 (2026-12-09)")}`,
       `      tl.fromTo(".hdot", { opacity: 1 }, { opacity: 0, scale: 0.1, duration: 1.2, ease: "power2.in", stagger: { each: 0.003, from: "center" } }, 0.4);
-      tl.fromTo("#h-line", { opacity: 0, letterSpacing: "0.2em" }, { opacity: 1, letterSpacing: "0em", duration: 0.9, ease: "power3.out" }, 1.2);
+      tl.fromTo("#h-line", { opacity: 0, scale: 1.08 }, { opacity: 1, scale: 1, duration: 0.9, ease: "power3.out" }, 1.2);
       tl.fromTo("#h-who", { opacity: 0 }, { opacity: 1, duration: 0.4 }, 2.2);
       tl.to(["#h-line", "#h-who"], { opacity: 0, duration: 0.5 }, 5.6);
       tl.fromTo("#h-seed", { opacity: 0, scale: 0.4 }, { opacity: 1, scale: 1, duration: 0.4, ease: "back.out(2)" }, 5.4);
@@ -358,7 +358,7 @@ writeFileSync(
     "table",
     33,
     `${CSS2}
-    #t-frame { position: absolute; left: 160px; top: 110px; width: 1600px; height: 770px; transform-origin: 50% 40%; }
+    #t-frame { position: absolute; left: 160px; top: 90px; width: 1600px; height: 770px; transform-origin: 50% 40%; }
     #t-cand { position: absolute; left: 0; top: 0; font: 600 30px "JetBrains Mono", monospace; color: #6d4bd8; }
     .inp { position: absolute; left: 0; top: 70px; width: 1600px; text-align: center; font: 700 52px "JetBrains Mono", monospace; }
     .side { position: absolute; top: 160px; width: 760px; height: 250px; border-radius: 20px; background: #f6f5f9; border: 3px solid #e4e2ec; }
@@ -387,7 +387,7 @@ writeFileSync(
       tl.fromTo("#t-g1", { opacity: 0 }, { opacity: 1, duration: 0.3 }, 3.4);
       tl.fromTo("#t-exit", { opacity: 0, scale: 0.8 }, { opacity: 1, scale: 1, duration: 0.35, ease: "back.out(2)" }, 5.2);
       tl.fromTo("#t-r1", { opacity: 0 }, { opacity: 1, duration: 0.4 }, 6.4);
-      tl.fromTo("#t-frame", { scale: 1 }, { scale: 1.03, duration: 8, ease: "sine.inOut" }, 6.8);
+      tl.to("#t-frame", { scale: 1.03, duration: 8, ease: "sine.inOut" }, 6.8);
       // the candidate changes; the frame stays
       tl.to(["#t-c1", "#t-exit", "#t-i1", "#t-s1", "#t-g1", "#t-r1a", "#t-r1c", "#t-foot1"], { opacity: 0, duration: 0.35 }, 15.0);
       tl.to("#t-frame", { scale: 1, duration: 0.8, ease: "power2.inOut" }, 15.0);
@@ -398,7 +398,7 @@ writeFileSync(
       tl.fromTo("#t-s2", { opacity: 0 }, { opacity: 1, duration: 0.3 }, 22.8);
       tl.fromTo("#t-g2", { opacity: 0 }, { opacity: 1, duration: 0.3 }, 23.8);
       tl.fromTo("#t-r3", { opacity: 0 }, { opacity: 1, duration: 0.4 }, 25.6);
-      tl.fromTo("#t-frame", { scale: 1 }, { scale: 1.04, duration: 7, ease: "sine.inOut" }, 25.8);`,
+      tl.to("#t-frame", { scale: 1.03, duration: 7, ease: "sine.inOut" }, 25.8);`,
   ),
 );
 
