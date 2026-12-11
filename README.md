@@ -1,12 +1,12 @@
 <div align="center">
 
-<img src="docs/assets/readme/logo.png" alt="REWA logo for now: the pink and purple pixel mark on a dark rounded tile, carried over from Twinport" width="200">
+<img src="docs/assets/readme/logo.png" alt="REWA pixel mark in pink and purple on a dark rounded tile" width="200">
 
 # REWA: rewrite the code, keep the behavior
 
-**Let your coding agent port or upgrade code, and accept the result once a contract check shows the behavior held.**
+**Give your coding agent a failing input it can replay before you accept a rewrite.**
 
-REWA gives your agent a behavior contract, one failing case it can fix, and a replay command.<br />The agent writes the code. An independent check, run by you or your CI, decides if it is done.
+REWA replays the original program’s behavior against the port. Open the Relate store to follow a caller to the exact trace and wrong answer.<br />In the date-fns example, one missing date changes the verdict.
 
 [![GitHub stars](https://img.shields.io/github/stars/ducvuathuduc/twinport?style=flat-square&logo=github)](https://github.com/ducvuathuduc/twinport)
 [![npm version](https://img.shields.io/npm/v/twinport?style=flat-square&label=npm)](#get-started)
@@ -32,21 +32,20 @@ REWA is for the person who hands a rewrite to a coding agent and has to sign off
 
 Your agent writes and fixes the code. REWA records what the original returns, throws and prints, replays those cases against the rewrite, and hands back the smallest failing case with the command that reproduces it. The check runs on your computer with no model call.
 
-The bug REWA exists for: a port that passes the tests written with it and still answers differently. A Go port of date-fns `isValid` passed 5<!--@gif-run-mxendsfx-d594f5-tests-passed-->/5<!--@gif-run-mxendsfx-d594f5-tests-total--> of its own tests. Replaying 118<!--@legacy-port-caught-replayed--> recorded cases found 10<!--@legacy-port-caught-divergences--> wrong answers. The fixed port then passed all 118 and still failed on the date 0001-01-01. You can see both in five minutes with the commands below.
+The bug REWA exists for: a port that passes the tests written with it and still answers differently. A Go port of date-fns `isValid` passed 5<!--@gif-run-mxendsfx-d594f5-tests-passed-->/5<!--@gif-run-mxendsfx-d594f5-tests-total--> of its own tests. Replaying 118<!--@legacy-port-caught-replayed--> recorded cases found 10<!--@legacy-port-caught-divergences--> wrong answers. The fixed port then passed all 118 and still failed on the date 0001-01-01. The walkthrough below reproduces both results.
 
-REWA is built on Twinport, the record, replay and gate engine in this repository. The Twinport commands run today. The REWA contract, receipt and graph commands are being built and are listed under [Roadmap](#roadmap).
+REWA is built on Twinport, the record, replay and gate engine in this repository. The REWA CLI runs the existing replay commands from this checkout. The REWA contract, receipt and graph commands are being built and are listed under [Roadmap](#roadmap).
 
 ## Get started
 
 You need [Node.js](https://nodejs.org/) 22 or later, Git, and Go 1.23 or later on your `PATH` (or set `GO_BIN`). The commands are PowerShell and were run on Windows 11 with Node 22.23.5 and Go 1.27.4. No API key is needed.
 
-Clone the repository with the pinned date-fns source:
+From the root of this REWA checkout, build the CLI and fetch the source revision used in the reports:
 
 ```powershell
-git clone --branch feat/rewa-specs https://github.com/ducvuathuduc/twinport.git rewa
-cd rewa
-npm ci
-npm run build
+npm.cmd ci
+npm.cmd run build
+node dist/rewa-cli.js --help
 git clone https://github.com/date-fns/date-fns.git vendor/date-fns
 git -C vendor/date-fns checkout --detach a9739fb3e5384a810e90d7376446f6d84ecc5029
 ```
@@ -60,8 +59,8 @@ $out = Join-Path ([IO.Path]::GetTempPath()) ("rewa-" + [guid]::NewGuid())
 $case = 'docs/evidence/pairs/ts-go/isValid/legacy-port-caught'
 $trace = (Get-ChildItem $case -Filter '*.trace').FullName
 $flags = @('--pair','typescript->go','--unit','pkgs/core/src/isValid/index.ts#isValid','--repo','vendor/date-fns','--runs-dir',$out,'--approve')
-node dist/toolkit-cli.js gate @flags --budget 100 --trace $trace --port-dir "$case/port"
-node dist/toolkit-cli.js gate @flags --budget 100 --trace $trace --port-dir docs/evidence/demo-video/cli-20261209-103206-0723bd/output/port
+node dist/rewa-cli.js gate @flags --budget 100 --trace $trace --port-dir "$case/port"
+node dist/rewa-cli.js gate @flags --budget 100 --trace $trace --port-dir docs/evidence/demo-video/cli-20261209-103206-0723bd/output/port
 ```
 
 The first gate exits 1 with 10 divergences, such as `1e21`, where TypeScript returns `false` and Go returns `true`. The second exits 0 at verdict `parity` on all 118 cases.
@@ -74,10 +73,10 @@ Add one valid date to the recorded inputs, record the original again, and gate t
 $fixture = Join-Path $out 'extended.fixture.jsonl'
 Get-Content docs/evidence/pairs/ts-go/isValid/real-inputs.fixture.jsonl | Set-Content $fixture
 Add-Content $fixture '{"origin":"real","args":[{"t":"datetime","v":{"ms":"-62135596800000"}}]}'
-node dist/toolkit-cli.js record @flags --budget 0 --fixture $fixture
+node dist/rewa-cli.js record @flags --budget 0 --fixture $fixture
 $rec = Get-ChildItem $out -Directory | Sort-Object LastWriteTimeUtc -Descending | Select-Object -First 1
 $extended = (Get-ChildItem $rec.FullName -Recurse -Filter '*.trace').FullName
-node dist/toolkit-cli.js gate @flags --budget 0 --trace $extended --port-dir docs/evidence/demo-video/cli-20261209-103206-0723bd/output/port
+node dist/rewa-cli.js gate @flags --budget 0 --trace $extended --port-dir docs/evidence/demo-video/cli-20261209-103206-0723bd/output/port
 ```
 
 `record` prints digest `796b3541…` and 5 real plus 22 generated cases. The gate exits 1 with 1 divergence: Go reads 0001-01-01 as the zero `time.Time`, and the port rejects it.
@@ -96,12 +95,12 @@ node docs/rewe-research/relate-smoke.cjs read docs/rewe-research/impact.rl
 
 It prints the Cypher query and two rows: the fixed port at `parity` with 0 divergences, and the old port at `failed` with `1e21`, `false`, `true`. [How REWA uses Relate](#how-rewa-uses-relate) explains the graph.
 
-To use the engine from an agent today, add the Twinport plugin or MCP server. Replace `<repo>` with the path of your clone:
+To connect your agent, register the MCP server built in this checkout. The existing Claude and Codex plugin installers still use their published Twinport IDs. Replace `<repo>` with the absolute checkout path:
 
 ```bash
 claude plugin marketplace add "<repo>" && claude plugin install twinport@twinport
 codex plugin marketplace add "<repo>" && codex plugin add twinport@twinport
-claude mcp add twinport -- twinport-mcp
+claude mcp add rewa -- node "<repo>/dist/mcp/main.js"
 ```
 
 The [install guide](https://preview.twinport.pages.dev/docs/install/) has the steps for Cursor and links the recorded install transcripts.
@@ -130,9 +129,9 @@ The store links the public caller `format` to `isValid`, its two Go ports, their
 
 ### Benchmark: Codex with and without Twinport
 
-<a href="docs/evidence/bench/benchmark-table.md"><img src="docs/assets/readme/benchmark.png" alt="Bar chart for 12 held-out tasks. Codex with Twinport reached parity on 7 of 12 runs, Codex alone on 4 of 12. The final ports still got 610 held-out cases wrong with Twinport and 1191 without." width="800" /></a>
+<a href="docs/evidence/bench/benchmark-table.md"><img src="docs/assets/readme/benchmark.png" alt="Bar chart for 12 held-out tasks. Codex with Twinport reached parity on 7 of 12 runs, Codex alone on 4 of 12. The final ports still had 610 divergent observations with Twinport and 1191 without." width="800" /></a>
 
-Codex ran 12<!--@benchmark.toolkit.total.n--> held-out functions once alone and once with Twinport. With Twinport it reached parity on 7<!--@benchmark.toolkit.total.parity-count--> against 4<!--@benchmark.baseline.total.parity-count-->, at 79.5% more estimated cost. Only 3 tasks differ between the arms, so this is no proof of an advantage (exact McNemar p = 0.25). Most of the 610<!--@benchmark.toolkit.total.escaped-divergences--> remaining wrong cases (against 1191<!--@benchmark.baseline.total.escaped-divergences-->) are calls the harness could not make or int and float tags, not wrong values. [Read the case study](docs/evidence/bench/benchmark-table.md)
+Codex ran 12<!--@benchmark.toolkit.total.n--> held-out functions once alone and once with Twinport. With Twinport it reached parity on 7<!--@benchmark.toolkit.total.parity-count--> against 4<!--@benchmark.baseline.total.parity-count-->, at 79.5% more estimated cost. Only 3 tasks differ between the arms, so this is no proof of an advantage (exact McNemar p = 0.25). Most of the 610<!--@benchmark.toolkit.total.escaped-divergences--> divergent observations (against 1191<!--@benchmark.baseline.total.escaped-divergences-->) involve an invocation failure or a numeric tag. Whether either breaks a caller depends on the contract. [Read the case study](docs/evidence/bench/benchmark-table.md)
 
 ## How REWA works
 
@@ -141,7 +140,7 @@ Codex ran 12<!--@benchmark.toolkit.total.n--> held-out functions once alone and 
 3. **REWA checks the candidate.** It replays and fuzzes the recorded cases, sorts each difference into a wrong answer, a call it could not make or a rule gap, and returns one small case per cause.
 4. **Your CI accepts only a valid receipt.** The receipt holds the digests of the source, candidate, contract and evidence, so changing one byte makes it stale.
 
-Steps 2 and 3 run today through the Twinport commands. Contracts and receipts are on the [Roadmap](#roadmap).
+Today the agent can write the port and run REWA’s recorder and gate. Contract-aware classification and independently verified receipts are on the [Roadmap](#roadmap).
 
 ## How REWA uses Relate
 
@@ -160,7 +159,7 @@ So REWA claims no retrieval gain from the graph yet. A blind test with aliases, 
 
 ## What you can rewrite
 
-The Twinport engine checks single-process, deterministic functions in four language pairs. Live ports with StepFun step-5 reached parity for 13<!--@live-pairs-total-parity--> of 14<!--@live-pairs-total-attempted--> units.
+REWA’s current replay engine checks single-process, deterministic functions in four language pairs. In the historical Twinport runs with StepFun step-5, the engine recorded parity for 13<!--@live-pairs-total-parity--> of 14<!--@live-pairs-total-attempted--> units.
 
 | Language pair | Example | Units at parity |
 |---|---|---|
@@ -180,8 +179,8 @@ A new language pair joins when its adapters pass a probe suite: source against s
 
 ## Also in the box
 
-- **A command-line tool.** `twinport record`, `gate`, `port` and `audit verify` run each step on its own.
-- **An MCP server.** `twinport-mcp` gives any MCP client the same steps as 9<!--@mcp-tools-count--> tools ([tool list](docs/evidence/mcp/tools-list-2026-12-09.json)).
+- **A command-line tool.** `rewa record`, `gate`, `port` and `audit verify` run each step on its own.
+- **An MCP server.** `rewa-mcp` exposes the existing server and gives any MCP client the same steps as 9<!--@mcp-tools-count--> tools ([tool list](docs/evidence/mcp/tools-list-2026-12-09.json)).
 - **Plugins for Claude Code, Codex and Cursor.** They ship 37<!--@homepage-catalog-skills--> Skills and 6<!--@homepage-catalog-subagents--> Subagents. REWA plans to cut these to three Skills.
 - **A benchmark harness.** It runs an agent on a [task set](bench/task-set.json) with and without the toolkit and scores the final ports on held-out cases.
 
@@ -190,7 +189,7 @@ A new language pair joins when its adapters pass a probe suite: source against s
 The deadline slice adds these commands, in this order:
 
 - `rewa check --contract <file> --candidate <dir>`: checks every required behavior of a contract on a known symbol, without scanning the repository first.
-- `rewa verify --receipt <file>`: recomputes every digest and returns `invalid` after any change.
+- `rewa verify --receipt <file>`: checks the bound digests, rejects stale evidence and independently replays required checks before accepting a pass.
 - `rewa graph next --caller <id>`: ranks the open behaviors reachable from a caller and prints the case to replay first.
 - A committed example in `examples/date-fns-isvalid/` with the contract, both ports, both traces and the store.
 
@@ -198,7 +197,7 @@ After that: MCP tools that return the exact command line when the transport fail
 
 ## Questions
 
-Nothing leaves your computer during record, replay and gate. `twinport port` is the one command that calls a model: it sends the unit's source to StepFun `step-5` when `STEPFUN_API_KEY` is set, and to Superlinked SIE when `SIE_API_KEY` is set. Set keys in your shell or in the ignored `.env` file. The [parity engine](https://preview.twinport.pages.dev/docs/parity-engine/) and [safety](https://preview.twinport.pages.dev/docs/safety/) pages explain why a port is blocked. Ask anything else in [GitHub issues](https://github.com/ducvuathuduc/twinport/issues).
+The recorder, replay and gate can run locally without a provider key on the bundled example. `rewa port` is the one command that calls a model: it sends the unit's source to StepFun `step-5` when `STEPFUN_API_KEY` is set, and to Superlinked SIE when `SIE_API_KEY` is set. Set keys in your shell or in the ignored `.env` file. The [parity engine](https://preview.twinport.pages.dev/docs/parity-engine/) and [safety](https://preview.twinport.pages.dev/docs/safety/) pages explain why a port is blocked. Ask anything else in [GitHub issues](https://github.com/ducvuathuduc/twinport/issues).
 
 ## Documentation
 

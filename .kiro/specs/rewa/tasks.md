@@ -2,9 +2,11 @@
 
 ## Overview
 
+Use the [implementation brief](implementation-brief.md) for the working branch, release boundary, public identity, judge walkthrough and film direction.
+
 This plan builds the REWA deadline slice first: Contract, `rewa check`, Receipt and `rewa verify`, the Relate evidence graph with its flat control, the demo and the README. All of it runs offline with 0 USD of model spend. The plan then covers the post-contest work, which is gated by the stage approvals of design section 9. Implementation language: TypeScript on Node 22 for the engine, CLI and graph. The runners stay JavaScript (`.mjs`), Python and Go.
 
-Deadline: Relate submission closes 2026-12-11 18:00 PST (2026-12-12 09:00 ICT). Tasks 1 to 6 are the deadline slice. Cut order if late (design 11.9): 4.4 `order` subcommand, then the compiler-based CALLS extractor in 4.2 (use hand facts), then the `rewa` alias in 1.1, then 6.5, then 6.3. Never cut 2.2, 3.1, 3.2, 4.2's committed store, 4.3, or the tie statement in 6.2.
+Deadline: Relate submission closes 2026-12-11 18:00 PST (2026-12-12 09:00 ICT). Tasks 1 to 6 are the deadline slice. Cut order if late (design 11.9): 4.4 `order` subcommand, then the compiler-based CALLS extractor in 4.2 (use hand facts), then 6.5, then 6.3. Never cut 2.2, 3.1, 3.2, 4.2's committed store, 4.3, or the tie statement in 6.2.
 
 **Start here, 0 USD:** task 4.1 (example directory) needs only existing commands and can start now in parallel with 1.1.
 
@@ -12,22 +14,22 @@ Conventions:
 
 - **Base** means `npm run typecheck && npm test && npm run build && npm run build:scripts`. Go must be on `PATH` (`$env:Path = "$HOME\.local\go\bin;$env:Path"`) or `GO_BIN` set.
 - **Writer tags** follow the owner's rules: `[Kiro]` writes hard logic (canonical digests, Status roll-up, Receipt and Verifier, ranking) and docs. `[Coder]` (CodeBuddy CLI, `codebuddy -p "<brief>" --permission-mode acceptEdits --output-format text`) writes wiring, CLI plumbing, tests and boilerplate from a Kiro brief. `[Owner]` marks steps only the owner can do.
-- **Worktrees**: each parallel task runs in `..\gg-wt\rewa-<id>` on branch `rw/<id>` from the head of `feat/rewa-specs`. Only Kiro commits, after reading the diff and running the Accept commands. Every brief says "do not commit, do not push, do not deploy". At most 2 fix rounds, then Kiro takes the task.
+- **Worktrees**: each parallel task runs in `..\gg-wt\rewa-<id>` on branch `rw/<id>` from the REWA implementation branch. Only Kiro commits, after reading the diff and running the Accept commands. Every brief says "do not commit, do not push, do not deploy". At most 2 fix rounds, then Kiro takes the task.
 - **Estimates** are focused hours for the writer, plus about 30% for Kiro's review.
 - **Fallback** names the narrower version that still keeps the requirement honest.
 
 ## Tasks
 
-- [ ] 1. Naming and CLI entry
-  - [ ] 1.1 [Coder] Add the `rewa` bin name and the product constant
-    - Output: `rewa` and `rewa-mcp` bin entries next to `twinport` and `twinport-mcp`. `rewa --help` lists `check`, `verify`, `evidence`, `graph` (stubs that exit 2 with "not built" until their tasks land)
+- [x] 1. Naming and CLI entry
+  - [x] 1.1 [Coder] Add the `rewa` bin name and the product constant
+    - Output: `rewa` and `rewa-mcp` bin entries next to `twinport` and `twinport-mcp`. `rewa --help` lists the shipped commands. Add each new command to help when its implementation lands
     - Files: `package.json`, `src/product.ts`, `src/toolkit-cli.ts`, `tests/product.test.ts`. Must not touch `src/engine/**`, `src/mcp/**`
     - Depends on: none. Estimate: 1 h
     - Check: Base; `node dist/toolkit-cli.js --help` exits 0; the legacy regression test `npx vitest run tests/legacy-cli-regression.test.ts` passes
-    - Pass: both names run the same binary, and `twinport` output is byte-identical to `af24bfb` for `--help`. Fail: any change in `twinport` behavior
-    - Fallback: no alias. Docs and demo call `node dist/toolkit-cli.js`
+    - Pass: both entrypoints use the same dispatcher, and `twinport` output is byte-identical to `af24bfb` for `--help`. Fail: any change in `twinport` behavior
+    - Fallback for an uninstalled bin: call `node dist/rewa-cli.js` from the built checkout
     - _Requirements: 1.3, 1.4_
-  - [ ] 1.2 [Coder] Generalize the README structure rules to the REWA names
+  - [x] 1.2 [Coder] Generalize the README structure rules to the REWA names
     - Output: `readme-structure.ts` reads the product name from `src/product.ts`, accepts the H2 list of design 11.5, and allows showcase links into `docs/evidence/` or `examples/`
     - Files: `scripts/lib/readme-structure.ts`, `tests/readme-structure.test.ts` (or the existing test file for it)
     - Depends on: 1.1. Estimate: 1.5 h
@@ -88,12 +90,12 @@ Conventions:
     - Fallback: none (never cut)
     - _Requirements: 6.1, 6.8_
   - [ ] 3.2 [Kiro] `rewa verify`
-    - Output: the decision order of design 5.6, exit codes 0/1/3/4, `--rerun`, and a field list for `invalid`
+    - Output: the decision order of design 5.6, exit codes 0/1/3/4, mandatory independent replay before acceptance, and a field list for `invalid`
     - Files: `src/rewa/verify.ts`, `src/toolkit-cli/commands/verify.ts`, `tests/rewa/verify.test.ts`
     - Depends on: 3.1. Estimate: 2.5 h
     - Check: Base; `npx vitest run tests/rewa/verify.test.ts`
     - Pass: Verifier output ignores any `note`, `message` or agent text field. Fail: `invalid` exits 0 or 1
-    - Fallback: no `--rerun` in the deadline slice. CI runs `rewa check` again by hand
+    - Acceptance: reject a fabricated passed receipt with internally consistent hashes using the default command. If rerun is unavailable, return incomplete.
     - _Requirements: 6.2, 6.3, 6.4, 6.5, 6.6, 6.7_
   - [ ] 3.3 [Coder] Integration test for the four risky situations
     - Output: on the committed example, (a) a Contract with `FORMAT-THROW-001` and `oracle: null` gives `rewa verify` exit 3 while a fake final agent message says "done"; (b) a one-byte edit of `ports/corrected/isvalid.go` (in a temp copy) gives exit 4 `candidateDigest`; (c) a CRLF-only edit gives exit 4; (d) a changed Trace byte gives exit 4 on the evidence digest
@@ -162,7 +164,7 @@ Conventions:
 
 - [ ] 5. Checkpoint: deadline-slice core
   - Ensure all tests pass, and ask the user if questions arise.
-  - Kiro runs Base, `npx vitest run tests/rewa`, and the commands of 2.3, 3.3, 4.2, 4.3 and 4.4 on a fresh worktree. The results go into design section 12.4.
+  - Kiro runs Base, `npx vitest run tests/rewa`, and the commands of 2.3, 3.3, 4.2 and 4.3 on a fresh worktree; include 4.4 if it ships. The results go into design section 12.4.
 
 - [ ] 6. Submission_Package (deadline)
   - [ ] 6.1 [Kiro] Demo script
@@ -202,6 +204,8 @@ Conventions:
     - Depends on: 6.2. Estimate: 1 h
     - Check: `npm run secret-scan`
     - _Requirements: 22.3, 22.4, 22.5, 22.7_
+  - [ ] 6.6a [Kiro] Capture and render the release film after 6.4
+    - Use the linked film brief. Generate footage, original motion, audio, English captions, storyboard and MP4 from real release evidence; check duration and review with sound off. Keep the source and credits reproducible.
   - [ ] 6.7 [Owner] Publish and submit
     - Push the release branch, set topics `relate` and `relate-neo4j-hackathon`, upload the video (public), fill the Devpost form and submit before 2026-12-12 08:00 ICT
     - _Requirements: 22.4, 22.6_

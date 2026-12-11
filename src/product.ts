@@ -20,3 +20,5 @@ export const PRODUCT: Product = Object.freeze({
   displayName: "Twinport",
   cliName: "twinport",
 });
+
+export const REWA: Product = Object.freeze({ displayName: "REWA", cliName: "rewa" });

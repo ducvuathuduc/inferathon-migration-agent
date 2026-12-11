@@ -9,8 +9,8 @@ const button = (label: string): string =>
   `<a href="#get-started"><img alt="${label}" src="https://img.shields.io/badge/${encodeURIComponent(label)}-ff80d9?style=for-the-badge" height="40"></a>`;
 
 const H2 = [
-  "What Twinport does", "Get started", "Showcases", "How Twinport works", "What you can port", "Also in the box",
-  "Questions", "Documentation", "Community", "Contributing", "License",
+  "What REWA does", "Get started", "Showcases", "How REWA works", "How REWA uses Relate", "What you can rewrite", "Also in the box",
+  "Roadmap", "Questions", "Documentation", "Community", "Contributing", "License",
 ];
 
 /** A README that passes every structure, style and offline link rule (same shape as readme-structure tests). */
@@ -20,15 +20,15 @@ function goodReadme(contributing = "See the [notes](docs/notes.md)."): string {
       "One line. [Read the case study](docs/evidence/x/README.md)"].join("\n");
   const sections: Record<string, string> = {
     Showcases: [card("A: one"), card("B: two"), card("C: three"), card("D: four")].join("\n\n"),
-    "How Twinport works": ["1. **Records** it.", "2. **Ports** it.", "3. **Replays** it.", "4. **Gates** it."].join("\n"),
+    "How REWA works": ["1. **Records** it.", "2. **Ports** it.", "3. **Replays** it.", "4. **Gates** it."].join("\n"),
     Contributing: `The suite has 120 tests and all pass. ${contributing}`,
   };
   return [
     '<div align="center">',
     "",
-    '<img src="docs/assets/readme/logo.png" alt="Twinport logo" width="200">',
+    '<img src="docs/assets/readme/logo.png" alt="REWA logo" width="200">',
     "",
-    "# Twinport: port the code, prove the port",
+    "# REWA: port the code, prove the port",
     "",
     "**A CLI that ports functions and checks each port against the original.**",
     "",
@@ -43,7 +43,7 @@ function goodReadme(contributing = "See the [notes](docs/notes.md)."): string {
     "",
     '<img src="docs/assets/readme/hero.png" alt="Two windows" width="1000" />',
     "",
-    "<sub>Twinport checking a port.</sub>",
+    "<sub>REWA checking a port.</sub>",
     "",
     "</div>",
     "",

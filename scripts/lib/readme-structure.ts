@@ -13,7 +13,7 @@
  * Rules:
  *   pre-h2      the blocks before the first H2 (blocks are separated by blank
  *               lines) appear in this order: `<div align="center">`; a logo
- *               `<img>`; `# Twinport: <tagline>`; a bold one-sentence pitch; a
+ *               `<img>`; `# REWA: <tagline>`; a bold one-sentence pitch; a
  *               plain paragraph of at most 3 sentences; the badge row; the
  *               button row; an optional `<br />`; the hero `<img>`; a `<sub>`
  *               caption; `</div>`.
@@ -30,13 +30,15 @@
  *               `opts.vitest.numFailedTests > 0`.
  *   showcase    "Showcases" holds at least `MIN_SHOWCASES` H3 cards, each
  *               titled `<Subject>: <what happened>`, with a linked image and a
- *               "Read the case study" link into docs/evidence/.
- *   how-it-works "How Twinport works" holds one numbered list of exactly 4
+ *               "Read the case study" link into docs/evidence/ or examples/.
+ *   how-it-works `How ${REWA.displayName} works` holds one numbered list of exactly 4
  *               steps, each starting with a bold lead.
  *   event       no mention of the hackathon the project was first entered in
  *               (Infer-a-thon, Geek Room, hackathon, Track 2); the repository
  *               name `inferathon-migration-agent` in URLs is allowed.
  */
+
+import { REWA } from "../../src/product.js";
 
 export interface StructureProblem {
   line: number; // 1-based
@@ -55,12 +57,14 @@ export interface ReadmeStructureOptions {
 }
 
 export const EXPECTED_H2 = [
-  "What Twinport does",
+  `What ${REWA.displayName} does`,
   "Get started",
   "Showcases",
-  "How Twinport works",
-  "What you can port",
+  `How ${REWA.displayName} works`,
+  `How ${REWA.displayName} uses Relate`,
+  "What you can rewrite",
   "Also in the box",
+  "Roadmap",
   "Questions",
   "Documentation",
   "Community",
@@ -200,7 +204,7 @@ interface Step {
 const PRE_H2_STEPS: Step[] = [
   { name: '<div align="center">', test: (b) => /^\s*<div\s+align\s*=\s*["']center["']\s*>\s*$/i.test(b.text) },
   { name: "logo <img>", test: isSingleImg },
-  { name: 'H1 "Twinport: <tagline>"', test: (b) => b.lines.length === 1 && /^#\s+Twinport:\s+\S/.test(b.lines[0]) },
+  { name: `H1 "${REWA.displayName}: <tagline>"`, test: (b) => b.lines.length === 1 && /^#\s+([^:]+):\s+\S/.exec(b.lines[0])?.[1] === REWA.displayName },
   {
     name: "bold one-sentence pitch",
     test: (b) => /^\*\*[^*]+\*\*$/.test(b.text.replace(/\s*\n\s*/g, " ").trim()) && sentenceCount(b.text) === 1,
@@ -491,14 +495,14 @@ function checkShowcases(lines: string[], all: Heading[], h2: Heading[], problems
     const at = card.line + 1;
     if (!/^[^:]+:\s+\S/.test(card.text)) problems.push({ line: at, rule: "showcase", detail: `card title "${card.text}" is not "<Subject>: <what happened>"` });
     if (!/<a\s[^>]*href\s*=\s*["'][^"']+["'][^>]*>\s*<img\b/i.test(text)) problems.push({ line: at, rule: "showcase", detail: `card "${card.text}" has no linked image` });
-    if (!/\[Read the case study\]\((?:\.\/)?docs\/evidence\/[^)]+\)/.test(text)) {
-      problems.push({ line: at, rule: "showcase", detail: `card "${card.text}" has no "Read the case study" link into docs/evidence/` });
+    if (!/\[Read the case study\]\((?:\.\/)?(?:docs\/evidence|examples)\/[^)]+\)/.test(text)) {
+      problems.push({ line: at, rule: "showcase", detail: `card "${card.text}" has no "Read the case study" link into docs/evidence/ or examples/` });
     }
   });
 }
 
 function checkHowItWorks(lines: string[], h2: Heading[], problems: StructureProblem[]): void {
-  const r = sectionRange(h2, "How Twinport works", lines.length);
+  const r = sectionRange(h2, `How ${REWA.displayName} works`, lines.length);
   if (!r) return;
   const steps: Array<{ line: number; text: string }> = [];
   for (let i = r[0]; i < r[1]; i++) {

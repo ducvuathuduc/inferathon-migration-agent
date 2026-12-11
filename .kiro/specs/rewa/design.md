@@ -63,7 +63,7 @@ Labels: **rerun** means the claim was checked again on 2026-12-10 with the comma
 
 ### 1.3 Triage of the five toolkit failures (and the same tasks in the baseline arm)
 
-Source: `held-out-divergences.json` under `%LOCALAPPDATA%/twinport-bench/private/test-split/<runId>/`, written at the first scoring. Each input was replayed in two environments (`UTC/en-US`, `America/New_York/en-US`), so every root cause is counted twice.
+Source: `held-out-divergences.json` under `%LOCALAPPDATA%/twinport-bench/private/test-split/<runId>/`, written at the first scoring. Two zones were sampled. Use (task, typed arguments) to count unique inputs within tasks.
 
 | Task, run | Divergences / distinct inputs | Class (design 5.7) | Observable to a real caller? | Owner of the fix |
 |---|---|---|---|---|
@@ -73,14 +73,14 @@ Source: `held-out-divergences.json` under `%LOCALAPPDATA%/twinport-bench/private
 | Py→TS `hsv_to_rgb`, `35fd43fb` | 114 / 57 | 108 `wire-type`: same value, Python float against the Node encoder's int tag. 6 `error-map`: `OverflowError` on both sides, but no map row | A JavaScript caller cannot see int against float | Policy: tag not observable for JS targets. Add an error-map row |
 | Py→TS `_days_before_year`, `741815e1` | 10 / 5 | 10 `wire-type` (`2019.0 → 737059` float against int) | No, for a JavaScript caller | Policy |
 
-Totals: 610 divergences, 295 distinct inputs, 7 root causes. 448 divergences are `invocation`, 118 `wire-type`, 26 `error-map` and 18 `port-behavior`. The baseline arm shows the same pattern on the four shared Python tasks, plus `invocation` on `differenceInCalendarDays` (206) and `roundToNearestMinutes`. The baseline diagnostic for `roundToNearestMinutes` still holds the v1 count of 138. The baseline file for `rgb_to_hls` is missing.
+The 610 divergent observations span 295 distinct (task, typed arguments) pairs, or 184 distinct typed argument tuples across tasks. Of the 295 pairs, 287 occur twice, six occur four times and two occur six times. The observations comprise 448 missing target invocations, 118 numeric tag differences, 26 unmapped exceptions and 18 outcome/error-class differences. Independent defect counts and the effect of a changed policy require a pinned contract and replay. The baseline roundToNearestMinutes diagnostic has 138 entries versus 69 in scorer v2, and rgb_to_hls lacks comparable diagnostic detail. [Aggregate audit and reproduction](../../../docs/rewe-research/requirements-review.md)
 
 Projection under one versioned policy, applied to both arms (Policy `py-ts-2`: tag not observable for TypeScript, error rows added. Contract: bool excluded or included):
 
 - Toolkit: 9/12 with bool in the domain, 11/12 with bool excluded. `_check_date_fields` fails either way.
 - Baseline: about 8/12 (the four Python tasks gain, `_check_date_fields` and the two TS→Go invocation failures stay, `rgb_to_hls` unknown).
 
-The gap between arms stays at about 3 tasks. A policy change raises both arms, so it cannot be reported as a toolkit gain (Requirement 8.3). These figures stay estimates until task 5.3 rescores every kept port under the new policy, with both scores printed.
+These projections are exploratory. Regrade both arms under the same versioned policy before publishing any revised paired difference. Use an unopened split for confirmation.
 
 ### 1.4 MCP timeouts, Skills, cached input, StepFun, SIE and candidates
 
@@ -94,7 +94,7 @@ The gap between arms stays at about 3 tasks. A policy change raises both arms, s
 
 | Description | Artifact | Reproduce | Queries that run | Status |
 |---|---|---|---|---|
-| Small store: `format -CALLS→ isValid`, two ports, two gates, one trace, 10 counterexamples | `docs/rewe-research/impact.rl` (untracked) | `relate-smoke.cjs build <new>.rl`, then `read` | The two-hop path query, and variable-length `CALLS*1..3` with `all(r IN relationships(p) …)`, checked 2026-12-10 | Exists, reruns |
+| Small store: `format -CALLS→ isValid`, two ports, two gates, one trace, 10 counterexamples | `docs/rewe-research/impact.rl` (committed in `19fad60`) | `relate-smoke.cjs build <new>.rl`, then `read` | The two-hop path query, and variable-length `CALLS*1..3` with `all(r IN relationships(p) …)`, checked 2026-12-10 | Exists, reruns |
 | Graph with hundreds of functions | None found | Not possible | None | Hypothesis. Not used in the README |
 | Flat lookup with the same bytes | `relate-smoke.cjs compare` | `node docs/rewe-research/relate-smoke.cjs compare docs/rewe-research/impact.rl` | Both backends, explicit projection with call site and trace digest | 612 bytes equal, reruns. The 407-byte figure stays unreproduced |
 
@@ -216,7 +216,7 @@ flowchart LR
   GQ --> FI
   CI[Host or CI] --> Ver[Verifier rewa verify]
   Ver --> Rec
-  Ver -->|optional rerun| Core
+  Ver -->|rerun before accepting pass| Core
   LA --> Runners[harness/node, harness/go, python runner]
 ```
 
@@ -382,13 +382,13 @@ projectStatus(p)  = worst over required obligations of all contracts of p
 
 Candidate_Digest: list the files under the Candidate directory, drop paths matching `candidateExcludes`, sort the relative paths with `/` separators by byte order, then hash `path\0sha256(file)\n` for each. Line endings are not normalized, so a CRLF change invalidates the Receipt. That is intended.
 
-`rewa verify` rules, in order: schema check, then recompute `contractSha256`, the policy digest, the source file digests at `source.commit`, `candidateSha256`, the toolchain versions and every evidence digest. Any difference gives `invalid` and exit 4, listing every field. Then the Verifier checks that every required Obligation of the Contract on disk appears in `obligations`. A missing one gives `incomplete`. Last, it maps `status` to the exit code. With `--rerun`, it runs the Check_Engine and compares Status.
+The verifier uses the host-pinned manifest, checker, source, toolchain and Oracle. Validate schema, recompute digests and reject any change with exit 4. Missing required evidence yields exit 3. Before returning 0, independently rerun every required check on the sealed candidate. A failed check yields exit 1 and an incomplete check yields exit 3. The result must identify the obligations actually checked. The P0 default always performs the rerun needed for a pass.
 
 Trust boundaries:
 
-- The agent can write the Candidate, run `rewa check` and read Receipts. It cannot make `rewa verify` pass without matching digests, because CI recomputes them from the checkout.
-- A Receipt is not signed in the deadline slice. Integrity comes from CI recomputing it. A forged Receipt with the right digests and `passed` can only be caught by `--rerun`, so CI runs `--rerun` on the merge path. Signing with a CI key is P1.
-- Host hooks: Claude Code and Cursor Stop or PreToolUse hooks can remind the agent or block a tool call. Codex has no stop hook in its plugin manifest. Hooks run inside the agent's environment, so they remind and never certify. The GitHub Action `rewa verify --rerun` is the enforcement point.
+- The agent writes the Candidate and may write local reports. Host-owned inputs and the independent execution determine acceptance.
+- A self-consistent candidate-produced pass remains untrusted. The forgery fixture must fail ordinary verification without any special flag.
+- Host hooks: Claude Code and Cursor Stop or PreToolUse hooks can remind the agent or block a tool call. Codex has no stop hook in its plugin manifest. Hooks run inside the agent's environment, so they remind and never certify. The host invocation of `rewa verify` is the enforcement point.
 
 ### 5.7 Adapter conformance and failure classes
 
@@ -639,7 +639,7 @@ Final strata (preregistered, changed only before the split is locked): 50 port (
 
 ### 8.4 Ledger, completeness and claims
 
-The Run_Ledger appends planned cells, attempts, timeouts, refusals, retries, missing cells and scorer revisions (Requirement 19.6). A completeness check runs over project × arm × replicate (19.7). This fixes the Twinport gap where `scripts/loop.ts` could treat a step as done from a `stopped` field while `bench` still reported unpaired arms. Each run records the agent's structured completion claim (`{"done": true, "evidence": "<receipt path>"}` in the final message) apart from the exit code. False completion counts runs that claimed done and failed.
+The Run_Ledger appends planned cells, attempts, timeouts, refusals, retries, missing cells and scorer revisions (Requirement 19.6). A completeness check runs over project × arm × replicate (19.7). This fixes the Twinport gap where `scripts/loop.ts` could treat a step as done from a `stopped` field while `bench` still reported unpaired arms. Each run records the agent's structured completion claim (`{"done": true, "evidence": "<receipt path>"}` in the final message) apart from the exit code. False completion counts claimed-done runs graded failed or incomplete.
 
 ### 8.5 Metrics and statistics
 
@@ -717,7 +717,9 @@ Rules check (2026-12-10): the Contest Period ends 2026-12-11 18:00 PST, which is
 | Documentation and reproducibility (15) | Follow Setup and run from a clean clone, with no key | README, clean-clone checklist (11.6) | Task 6.4 run on a second machine or clean folder |
 | Creativity (10) | See the graph hold obligations and receipts, not only calls. A caller's normalization opens its own Obligation | Section 7.1 rule, query 3 | Task 4.2 |
 
-### 11.4 Demo script (about 90 s, real terminal output only)
+### 11.4 Demo script (90 seconds, original motion around real captures)
+
+Use the timed shots, caption cues and render checks in the [implementation brief](implementation-brief.md#film-after-product-freeze). The table below identifies source captures. Keep the old Infer-a-thon film and its source casts intact.
 
 | Time | Shows | Command |
 |---|---|---|
@@ -750,7 +752,7 @@ New H2 order: What REWA does · Get started · Showcases · How REWA works · Ho
 
 ### 11.8 Owner-only steps
 
-Push the release branch and merge it to the default branch. Set the topics `relate` and `relate-neo4j-hackathon`. Record and upload the video (public, no login). Fill the Devpost form: title, description, repo link, setup, demo link, capabilities used, tools, disclosure. Submit before 2026-12-12 08:00 ICT, one hour before the hard deadline. Optionally ask the organizers about two-contest reuse.
+Publish the approved contest branch by release SHA. Promote it to the default branch only after the owner confirms the prior judging window has ended. Set the topics `relate` and `relate-neo4j-hackathon`. Record and upload the video (public, no login). Fill the Devpost form: title, description, repo link, setup, demo link, capabilities used, tools, disclosure. Submit before 2026-12-12 08:00 ICT, one hour before the hard deadline. Optionally ask the organizers about two-contest reuse.
 
 ### 11.9 Schedule and critical path (ICT)
 
@@ -763,7 +765,7 @@ Push the release branch and merge it to the default branch. Set the topics `rela
 | Dec 11, 18:00 to 23:00 | Video recording and edit, Devpost draft | Owner, Kiro script |
 | Dec 12, 00:00 to 08:00 | Buffer, push, topics, submit | Owner |
 
-Critical path: Contract → check → Receipt → graph store → demo script → video → submit. Cut order if late: (1) query 1 `order`, which goes to the Roadmap; (2) the TypeScript-compiler call extractor, replaced by hand-written CALLS facts with `kind: "static"` and the file and line checked by a test; (3) the `rewa` bin alias, so the demo runs `node dist/toolkit-cli.js`; (4) the new hero image; (5) the agent transcript in the video. Never cut: Status rules, the Receipt invalidation, the committed store, the flat control test, and README honesty about the tie.
+Critical path: Contract → check → Receipt → graph store → demo script → video → submit. Cut order if late: (1) query 1 `order`, which goes to the Roadmap; (2) the TypeScript-compiler call extractor, replaced by hand-written CALLS facts with `kind: "static"` and the file and line checked by a test; (3) the new hero image; (4) the optional agent transcript. Keep the REWA entrypoint on the judge path. Never cut: Status rules, the Receipt invalidation, the committed store, the flat control test, and README honesty about the tie.
 
 ## Testing Strategy
 
@@ -860,7 +862,7 @@ Each property is a fast-check test with at least 100 runs, tagged `Feature: rewa
 
 ### Property 11: Verifier decision table
 
-*For any* Receipt and Contract pair, the Verifier returns `invalid` when any digest differs, otherwise `incomplete` when a required Obligation of the Contract is absent from the Receipt, otherwise the Receipt Status. Text fields outside the schema have no effect.
+*For any* Receipt and Contract pair, the Verifier returns `invalid` when any digest differs, otherwise `incomplete` when a required Obligation of the Contract is absent from the Receipt, otherwise a non-passing Receipt cannot confer acceptance. A claimed pass requires a fresh independently passing rerun of every required obligation under the trusted manifest. A fabricated pass with consistent hashes must fail this property. Text fields outside the schema have no effect.
 
 **Validates: Requirements 6.4, 6.5, 6.7**
 
