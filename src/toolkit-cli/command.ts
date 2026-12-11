@@ -71,6 +71,8 @@ export interface CommandSpec {
   /** One line for the top-level `--help`. */
   summary: string;
   flags: readonly FlagSpec[];
+  /** Name of a string flag that may also be given as the one positional argument (`evidence show <id>`). */
+  positional?: string;
   /** Full invocations without the CLI name, e.g. `gate --pair "typescript->go" ...`. At least one (Requirement 18.4). */
   examples: readonly string[];
   /** Makes LLM calls (Requirement 18.8 lists the commands that make none). */

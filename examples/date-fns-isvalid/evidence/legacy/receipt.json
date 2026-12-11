@@ -1,0 +1,53 @@
+{
+  "schema": "rewa.receipt/1",
+  "status": "failed",
+  "createdAt": "2026-12-11T05:32:37.496Z",
+  "scope": [
+    "ISVALID-RANGE-001",
+    "ISVALID-YEAR1-001",
+    "FORMAT-THROW-001"
+  ],
+  "contract": {
+    "id": "date-fns.isValid.ts-go",
+    "version": 1
+  },
+  "contractSha256": "2e085fd531dff8944fde1ffc631258b14337276cb6459158dd45f72e710a23ff",
+  "policy": {
+    "id": "ts-go",
+    "version": 2,
+    "sha256": "7f7fb0d4aa9a4c180c2880e873985efdefd4ec356b1ececf6de21ed4df802744"
+  },
+  "source": {
+    "commit": "a9739fb3e5384a810e90d7376446f6d84ecc5029",
+    "files": {
+      "pkgs/core/src/isValid/index.ts": "67f16e40194bbaf3561d4149bc9e22b92e13c28ba26fca063dcda50bed67917c",
+      "pkgs/core/src/format/index.ts": "df47954b0044ae9b6ff250d9335df8695f1df184b456c1f6db9da8d8c632ad1a"
+    }
+  },
+  "candidateSha256": "8a84bafa82a3575c9bf551065a934cc433aeda9204bc89873eb501e7495ff1b7",
+  "candidateExcludes": [
+    "bin/",
+    "*.exe"
+  ],
+  "toolchain": {
+    "node": "v22.23.5",
+    "go": "go version go1.27.4 windows/amd64"
+  },
+  "engine": {
+    "rewa": "0.2.0",
+    "twinportEngine": "af24bfb",
+    "pair": "typescript->go"
+  },
+  "evidence": {
+    "examples/date-fns-isvalid/range.trace": "bd01e4f2080b2089916cfb68cfda4ee0956663401ec50fabb1238a28414f55ee",
+    "examples/date-fns-isvalid/evidence/legacy/reports/ISVALID-RANGE-001.parity.json": "986f824680bf8c29feea17a210676386ff92b3c644542d8c0e97d1856147a7d8",
+    "examples/date-fns-isvalid/year-0001.trace": "2598a0ae83d041c36742562a1036d0f58459031d0d88ea0400c5ff0fac28de28",
+    "examples/date-fns-isvalid/evidence/legacy/reports/ISVALID-YEAR1-001.parity.json": "09b448e0c86c6abee374ca9bff2f1e484828216939685087d14fc8d2ebb88752"
+  },
+  "obligations": {
+    "ISVALID-RANGE-001": "failed",
+    "ISVALID-YEAR1-001": "failed",
+    "FORMAT-THROW-001": "incomplete"
+  },
+  "sandbox": "process-only"
+}

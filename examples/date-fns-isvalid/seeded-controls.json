@@ -1,0 +1,26 @@
+{
+  "edges": [
+    {
+      "from": "pkgs/core/src/formatISO/index.ts#formatISO",
+      "to": "pkgs/core/src/isValid/index.ts#isValid",
+      "kind": "static",
+      "commit": "0000000000000000000000000000000000000001",
+      "extractor": "manual",
+      "file": "pkgs/core/src/formatISO/index.ts",
+      "line": 46,
+      "current": false,
+      "note": "SEEDED CONTROL: a stale edge. The pinned source has no such call; the edge stands for a call an older revision had. It never answers a current query; run graph next --caller formatISO --history to see it."
+    },
+    {
+      "from": "pkgs/core/src/intlFormat/index.ts#intlFormat",
+      "to": "pkgs/core/src/isValid/index.ts#isValid",
+      "kind": "inferred",
+      "commit": "a9739fb3e5384a810e90d7376446f6d84ecc5029",
+      "extractor": "name-match",
+      "file": "pkgs/core/src/intlFormat/index.ts",
+      "line": 123,
+      "current": true,
+      "note": "SEEDED CONTROL: an inferred edge from name matching only. Answers through it are labelled unverified."
+    }
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/ducvuathuduc/twinport/schemas/rewa.receipt-1.json",
+  "title": "REWA Receipt (rewa.receipt/1)",
+  "description": "Written by every `rewa check`. `rewa verify` recomputes each digest from host inputs and reruns required checks before it accepts a pass (src/rewa/verify.ts).",
+  "type": "object",
+  "required": ["schema", "status", "createdAt", "scope", "contract", "contractSha256", "policy", "source", "candidateSha256", "candidateExcludes", "toolchain", "engine", "evidence", "obligations", "sandbox"],
+  "properties": {
+    "schema": { "const": "rewa.receipt/1" },
+    "status": { "$ref": "#/$defs/status" },
+    "createdAt": { "type": "string", "format": "date-time" },
+    "scope": { "type": "array", "items": { "type": "string" }, "description": "Obligations the check ran. A scoped Receipt never covers the whole Contract." },
+    "contract": { "type": "object", "required": ["id", "version"], "properties": { "id": { "type": "string" }, "version": { "type": "integer" } } },
+    "contractSha256": { "$ref": "#/$defs/sha" },
+    "policy": { "type": "object", "required": ["id", "version", "sha256"], "properties": { "id": { "type": "string" }, "version": { "type": "integer" }, "sha256": { "$ref": "#/$defs/sha" } } },
+    "source": { "type": "object", "required": ["commit", "files"], "properties": { "commit": { "type": "string" }, "files": { "type": "object", "additionalProperties": { "$ref": "#/$defs/sha" } } } },
+    "candidateSha256": { "$ref": "#/$defs/sha" },
+    "candidateExcludes": { "type": "array", "items": { "type": "string" } },
+    "toolchain": { "type": "object", "additionalProperties": { "type": "string" } },
+    "engine": { "type": "object", "required": ["rewa", "twinportEngine", "pair"], "properties": { "rewa": { "type": "string" }, "twinportEngine": { "type": "string" }, "pair": { "type": "string" } } },
+    "evidence": { "type": "object", "additionalProperties": { "$ref": "#/$defs/sha" }, "description": "Relative path of each Trace and parity report used, with its SHA-256." },
+    "obligations": { "type": "object", "additionalProperties": { "$ref": "#/$defs/status" } },
+    "sandbox": { "enum": ["process-only", "os-sandbox", "container"] }
+  },
+  "$defs": {
+    "sha": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+    "status": { "enum": ["passed", "failed", "incomplete"] }
+  }
+}

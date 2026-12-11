@@ -37,6 +37,10 @@ import { recordCommand } from "./toolkit-cli/commands/record.js";
 import { replayCommand } from "./toolkit-cli/commands/replay.js";
 import { reportCommand } from "./toolkit-cli/commands/report.js";
 import { CliStop, defaultRunsDir, newRunId } from "./toolkit-cli/shared.js";
+import { checkCommand } from "./toolkit-cli/commands/check.js";
+import { evidenceCommand } from "./toolkit-cli/commands/evidence.js";
+import { verifyCommand } from "./toolkit-cli/commands/verify.js";
+import { graphBuildCommand, graphNextCommand, graphQueryCommand } from "./toolkit-cli/commands/graph.js";
 
 export { EXIT_USAGE, type CommandContext, type CommandSpec, type Io };
 
@@ -58,6 +62,13 @@ export const COMMANDS: readonly CommandSpec[] = [
   reportCommand,
   auditVerifyCommand,
 ];
+
+/**
+ * The REWA dispatch table: the REWA commands first, then every Twinport
+ * command unchanged. The `twinport` bin keeps COMMANDS, so its output stays
+ * byte-identical (task 1.1).
+ */
+export const REWA_COMMANDS: readonly CommandSpec[] = [checkCommand, verifyCommand, evidenceCommand, graphNextCommand, graphQueryCommand, graphBuildCommand, ...COMMANDS];
 
 export function usageLine(product: Product = PRODUCT): string {
   return renderUsageLine(product);
@@ -174,19 +185,21 @@ function isMain(): boolean {
   }
 }
 
-if (isMain()) {
+export function runMain(product: Product, commands: readonly CommandSpec[] = COMMANDS): void {
   Promise.resolve(
     run(process.argv.slice(2), {
       out: (text) => process.stdout.write(text),
       err: (text) => process.stderr.write(text),
-    }),
+    }, product, packageVersion, { commands }),
   ).then(
     (code) => {
       process.exitCode = code;
     },
     (e: unknown) => {
-      process.stderr.write(`${PRODUCT.cliName}: ${(e as Error).message}\n`);
+      process.stderr.write(`${product.cliName}: ${(e as Error).message}\n`);
       process.exitCode = 1;
     },
   );
 }
+
+if (isMain()) runMain(PRODUCT);

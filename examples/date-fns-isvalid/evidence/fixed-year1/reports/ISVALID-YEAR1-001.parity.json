@@ -1,0 +1,50 @@
+{
+  "unit": "pkgs/core/src/isValid/index.ts#isValid",
+  "pair": "typescript->go",
+  "verdict": "parity",
+  "reason": "27 Case runs replayed with zero Divergences",
+  "counts": {
+    "real": 5,
+    "generated": 22,
+    "unrecordable": 0,
+    "replayed": 27,
+    "notReplayed": 0
+  },
+  "replayedByOrigin": {
+    "real": 5,
+    "generated": 22
+  },
+  "byCombo": [
+    {
+      "zone": "UTC",
+      "locale": "en-US",
+      "real": 5,
+      "generated": 22,
+      "replayed": 27
+    }
+  ],
+  "numericPolicy": {
+    "kind": "exact"
+  },
+  "numericPolicyText": "exact",
+  "seed": 1,
+  "fuzz": {
+    "seed": 1,
+    "edgeCases": 22,
+    "tupleCases": 0,
+    "randomCases": 0,
+    "unrepresentable": 0
+  },
+  "traceDigest": "796b3541798c8b8111af15920e6f6887348c496313e1413fc3c1840db5ded053",
+  "skippedRealInputs": 0,
+  "duplicateRealInputs": 0,
+  "unrecordable": [],
+  "notReplayed": [],
+  "nondeterminism": [],
+  "stubHits": [],
+  "divergences": [],
+  "divergenceCount": 0,
+  "buildExitCode": 0,
+  "context": "no SIE",
+  "notes": []
+}

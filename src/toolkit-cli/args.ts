@@ -14,6 +14,10 @@ export function parseFlags(spec: CommandSpec, argv: readonly string[], cwd: stri
   const flags: FlagValues = {};
   for (let i = 0; i < argv.length; i++) {
     const a = argv[i];
+    if (!a.startsWith("--") && spec.positional !== undefined && flags[spec.positional] === undefined) {
+      flags[spec.positional] = a;
+      continue;
+    }
     if (!a.startsWith("--") || a === "--") return { ok: false, reason: `unexpected argument: ${a}` };
     const eq = a.indexOf("=");
     const name = a.slice(2, eq < 0 ? undefined : eq);

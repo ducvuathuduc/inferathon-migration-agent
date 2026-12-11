@@ -1,0 +1,57 @@
+{
+  "$schema": "../../schemas/rewa.contract-1.json",
+  "schema": "rewa.contract/1",
+  "id": "date-fns.isValid.ts-go",
+  "version": 1,
+  "job": "port",
+  "owner": { "name": "ducvuathuduc", "may": ["approve-delta", "waive"] },
+  "source": { "repo": "vendor/date-fns", "commit": "a9739fb3e5384a810e90d7376446f6d84ecc5029", "language": "typescript" },
+  "target": { "language": "go", "toolchain": { "name": "go", "min": "1.23" } },
+  "replaceSource": true,
+  "policy": {
+    "id": "ts-go",
+    "version": 2,
+    "setOn": "2026-12-10",
+    "numeric": { "mode": "exact", "nanEqualsNan": true, "signedZero": true, "typeTagObservable": false },
+    "errorMap": "pair-default",
+    "messages": "ignore",
+    "rationale": "A TypeScript caller sees one number type, so the int/float tag is not observable. isValid returns a bool, so the tag never decides this Contract."
+  },
+  "env": { "zones": ["UTC"], "locales": ["en-US"], "clock": "fixed:2026-01-15T12:00:00.000Z", "seed": 1 },
+  "obligations": [
+    {
+      "id": "ISVALID-RANGE-001",
+      "criticality": "required",
+      "surface": "function",
+      "entry": "pkgs/core/src/isValid/index.ts#isValid",
+      "domain": { "args": [{ "types": ["datetime", "float", "int", "str", "null", "bool"] }] },
+      "observe": ["outcome", "return.value", "throw.class"],
+      "oracle": { "kind": "trace", "path": "examples/date-fns-isvalid/range.trace", "sha256": "bd01e4f2080b2089916cfb68cfda4ee0956663401ec50fabb1238a28414f55ee" },
+      "check": "replay",
+      "note": "The original trace: 4 fixture inputs and 114 generated inputs, recorded from the pinned source (entry digest cbaa5cab...)."
+    },
+    {
+      "id": "ISVALID-YEAR1-001",
+      "criticality": "required",
+      "surface": "function",
+      "entry": "pkgs/core/src/isValid/index.ts#isValid",
+      "observe": ["outcome", "return.value"],
+      "oracle": { "kind": "trace", "path": "examples/date-fns-isvalid/year-0001.trace", "sha256": "2598a0ae83d041c36742562a1036d0f58459031d0d88ea0400c5ff0fac28de28" },
+      "check": "replay",
+      "note": "The expanded trace: the same 4 fixture inputs plus 0001-01-01T00:00:00Z, recorded with --budget 0 (entry digest 796b3541...). It overlaps the original trace."
+    },
+    {
+      "id": "FORMAT-THROW-001",
+      "criticality": "required",
+      "surface": "function",
+      "entry": "pkgs/core/src/format/index.ts#format",
+      "public": true,
+      "observe": ["throw.class", "throw.message"],
+      "oracle": null,
+      "check": "replay",
+      "note": "format calls isValid(toDate(date)) and throws RangeError(\"Invalid time value\") when it is false (format/index.ts:368-371). The wire cannot encode Invalid Date yet, so this caller Obligation has no Oracle."
+    }
+  ],
+  "exclude": [],
+  "deltas": []
+}

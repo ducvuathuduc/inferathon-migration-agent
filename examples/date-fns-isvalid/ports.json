@@ -1,0 +1,7 @@
+{
+  "ports": [
+    { "variant": "legacy", "dir": "examples/date-fns-isvalid/ports/legacy", "origin": "StepFun step-5 port from the December 9 Twinport run; passed its own 5 Go tests", "current": false, "run": "examples/date-fns-isvalid/evidence/legacy" },
+    { "variant": "corrected", "dir": "examples/date-fns-isvalid/ports/corrected", "origin": "the corrected port shown in the Twinport demo video (run cli-20261209-103206-0723bd)", "current": true, "run": "examples/date-fns-isvalid/evidence/corrected" },
+    { "variant": "fixed-year1", "dir": "examples/date-fns-isvalid/ports/fixed-year1", "origin": "hand edit of the corrected port: the IsZero guard removed (public Dev evidence, not an agent fix)", "current": false, "run": "examples/date-fns-isvalid/evidence/fixed-year1" }
+  ]
+}

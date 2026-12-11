@@ -16,3 +16,6 @@ docs/evidence/** -text
 docs/demo-recording/** -text
 *.gif binary
 
+
+# REWA example inputs are digest-bound (Contract, Receipt, Candidate_Digest).
+examples/** -text
