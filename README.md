@@ -59,15 +59,23 @@ The persistent store is [examples/date-fns-isvalid/rewa.rl](examples/date-fns-is
 
 ### Connect a coding agent
 
-From PowerShell with Node.js 22+ and your agent CLI installed, run **one** command for your host. The agent starts the MCP server through npx using the prebuilt npm tarball from this GitHub release. No clone or global npm installation is needed.
+With Node.js 22+ and your agent CLI installed, run **one** command for your host (macOS/Linux first, then Windows PowerShell). The agent starts the MCP server through npx using the prebuilt npm tarball from this GitHub release. No clone or global npm installation is needed.
 
 **Codex**
+
+```bash
+codex mcp add rewa -- npx --yes --package=https://github.com/ducvuathuduc/twinport/releases/download/rewa-relate-2026/rewa-agent-a1fd30d.tgz rewa-mcp
+```
 
 ```powershell
 codex.cmd mcp add rewa -- cmd.exe /d /c npx --yes --package=https://github.com/ducvuathuduc/twinport/releases/download/rewa-relate-2026/rewa-agent-a1fd30d.tgz rewa-mcp
 ```
 
 **Claude Code** (run inside your project)
+
+```bash
+claude mcp add --scope local rewa -- npx --yes --package=https://github.com/ducvuathuduc/twinport/releases/download/rewa-relate-2026/rewa-agent-a1fd30d.tgz rewa-mcp
+```
 
 ```powershell
 claude.cmd mcp add --scope local rewa -- cmd.exe /d /c npx --yes --package=https://github.com/ducvuathuduc/twinport/releases/download/rewa-relate-2026/rewa-agent-a1fd30d.tgz rewa-mcp
