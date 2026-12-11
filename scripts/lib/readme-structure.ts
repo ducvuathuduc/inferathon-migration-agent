@@ -59,8 +59,8 @@ export interface ReadmeStructureOptions {
 export const EXPECTED_H2 = [
   "Use case",
   "How it uses Relate",
-  "Where the data lives",
   "Setup and run",
+  "Where the data lives",
   "Showcases",
   `How ${REWA.displayName} works`,
   "Explore the graph",

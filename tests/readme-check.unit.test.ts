@@ -9,7 +9,7 @@ const button = (label: string): string =>
   `<a href="#setup-and-run"><img alt="${label}" src="https://img.shields.io/badge/${encodeURIComponent(label)}-ff80d9?style=for-the-badge" height="40"></a>`;
 
 const H2 = [
-  "Use case", "How it uses Relate", "Where the data lives", "Setup and run", "Showcases", "How REWA works", "Explore the graph", "What you can rewrite", "Also in the box",
+  "Use case", "How it uses Relate", "Setup and run", "Where the data lives", "Showcases", "How REWA works", "Explore the graph", "What you can rewrite", "Also in the box",
   "Roadmap", "Questions", "Documentation", "Community", "Contributing", "License",
 ];
 

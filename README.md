@@ -41,78 +41,120 @@ Today REWA checks one TypeScript to Go function contract, the date-fns example i
 
 ## How it uses Relate
 
-- **Mode:** single file, embedded in-process through the npm package `@relate/relate` 1.6.0 (no server, no account).
-- **Why this mode:** the store is one small file committed next to the code it describes ([`examples/date-fns-isvalid/rewa.rl`](examples/date-fns-isvalid/rewa.rl), 84 KB), so a judge reopens exactly the reviewed snapshot read-only, and `git diff` shows when the evidence changed. In-memory would vanish when the CLI exits; a directory store adds nothing for one reviewer.
-- **What the graph models:** `SourceUnit` nodes joined by `CALLS` edges (call sites with file and line, current or historical, static or seeded), `Obligation` nodes that `COVERS` a unit, `Port` nodes `CHECKED_BY` a `ParityGate`, and the `Witness` (failing input, expected and actual output, trace line) each gate `FOUND`. `graph next` walks up to three `CALLS` hops from a public caller to every obligation it depends on and ranks what to replay or test first.
+- **Mode:** single file (`examples/date-fns-isvalid/rewa.rl`, 84 KB), embedded in-process through the npm package `@relate/relate` 1.6.0. No server, no account, no API key.
+- **Why this mode:** the review evidence has to travel with the code. One committed file means anyone can clone the repo, reopen exactly the reviewed snapshot read-only and rerun the same Cypher; `git diff` shows when the evidence changed. In-memory would vanish when the CLI exits, and a directory store adds nothing for one snapshot per example.
+- **What the graph models:** 35 nodes and 46 edges linking the code, the port and the proof:
 
-Relate is the system of record for every review decision, not a cache:
+```
+(:SourceUnit)-[:CALLS {kind, file, line, commit, current, seeded}]->(:SourceUnit)
+(:SourceUnit)-[:PORTED_AS]->(:Port)-[:CHECKED_BY]->(:ParityGate)
+(:ParityGate)-[:REPLAYED]->(:Trace)
+(:ParityGate)-[:FOUND]->(:Witness {input, expected, actual, traceLine})
+(:ParityGate)-[:ISSUED]->(:Receipt {candidateSha256})
+(:Contract)-[:REQUIRES]->(:Obligation)-[:COVERS]->(:SourceUnit)
+```
+
+What the graph answers:
 
 | Question a reviewer asks | How Relate answers it |
 |---|---|
 | What does caller `format` still need before I merge? | `graph next` walks `CALLS*0..3` from the caller to every `Obligation`, joins the current `Port`'s `ParityGate` and `Witness`, and ranks: replay the failing case first, then the caller behavior with no oracle |
-| One failing input was found. Who else is hit? | One reverse traversal from the `Witness` returns **8 callers** of `isValid` on verified static edges, and leaves out the seeded `intlFormat` edge and the stale `formatISO` edge (query below) |
-| Is this edge real, guessed or out of date? | Every `CALLS` edge carries `kind`, `file`, `line`, `commit`, `current` and `seeded`, so a guessed or stale edge is labelled and answered as unverified or only with `--history`, never silently trusted |
+| One failing input was found. Who else is hit? | One reverse traversal from the `Witness` returns **8 callers** of `isValid` on verified static edges, and leaves out the seeded `intlFormat` edge and the stale `formatISO` edge ([query](#explore-the-graph)) |
+| Is this edge real, guessed or out of date? | Every `CALLS` edge carries `kind`, `file`, `line`, `commit`, `current` and `seeded`, so a guessed or stale edge is answered as unverified or only with `--history`, never silently trusted |
 | Which receipt proves this exact revision? | `Port` → `CHECKED_BY` → `ParityGate` → `ISSUED` → `Receipt` ties each pass to the candidate's SHA-256; `verify` rejects a one-byte edit |
 
-Start with a public caller such as `format`. Follow its call to `isValid`, the Go port, the gate that checked it and the failing input. The graph returns two actions: replay the failing case and test the caller’s exception. Every answer prints the Cypher it ran, and the single file travels with the code, so a judge reopens exactly the reviewed snapshot and reruns that Cypher locally in about 0.4 s.
+Every answer prints the Cypher it ran, and reopening the store and answering takes about 0.4 s.
 
 ![From caller to replay and missing caller check](docs/assets/readme/caller-evidence.svg)
-
-## Where the data lives
-
-The persistent store is [examples/date-fns-isvalid/rewa.rl](examples/date-fns-isvalid/rewa.rl). Its [flat JSON counterpart](examples/date-fns-isvalid/rewa.flat.json), [contract](examples/date-fns-isvalid/rewa.contract.json) and [range trace](examples/date-fns-isvalid/range.trace) sit beside it.
 
 <a id="get-started"></a>
 
 ## Setup and run
 
-### Connect a coding agent
+**Prerequisites:** [Node.js](https://nodejs.org/) 22+, Git, and [Go](https://go.dev/dl/) 1.23+ on your `PATH` (`brew install go` on macOS). No API key, no model call, no database server.
 
-With Node.js 22+ and your agent CLI installed, run **one** command for your host (macOS/Linux first, then Windows PowerShell). The agent starts the MCP server through npx using the prebuilt npm tarball from this GitHub release. No clone or global npm installation is needed.
-
-**Codex**
+**1. Install** (macOS / Linux):
 
 ```bash
-codex mcp add rewa -- npx --yes --package=https://github.com/ducvuathuduc/twinport/releases/download/rewa-relate-2026/rewa-agent-4b39780.tgz rewa-mcp
+git clone --branch feat/rewa-release https://github.com/ducvuathuduc/twinport.git rewa
+cd rewa
+npm ci
 ```
+
+**2. First result: ask the Relate store what caller `format` still needs** (builds the CLI on first run):
+
+```bash
+npm run build
+node dist/rewa-cli.js graph next --caller format
+```
+
+```
+1. ISVALID-YEAR1-001 failed (divergence) required · via pkgs/core/src/format/index.ts:370 (static)
+   witness ...: input datetime ms=-62135596800000 (0001-01-01T00:00:00.000Z)  expected true  actual false  year-0001.trace:6
+   replay: node dist/rewa-cli.js check ... --only ISVALID-YEAR1-001
+2. FORMAT-THROW-001 incomplete (missing-oracle) required public · covers the caller itself
+```
+
+**3. Full walkthrough: 8 steps with exit codes checked** (about 25 s; clones the pinned date-fns source into `vendor/`):
+
+```bash
+npm run rewa:demo
+```
+
+| Step | What runs | Exit |
+|---|---|---|
+| 1 | `graph next --caller format`: the year-0001 failure first, the caller's untested exception second | 0 |
+| 2 | `check` the legacy Go port (passed its own 5 tests): **10 of 118** replayed cases differ | 1 |
+| 3 | `check` the corrected port: 118/118 on the range trace, still fails at 0001-01-01 | 1 |
+| 4 | the printed replay command, unchanged: the same failing case | 1 |
+| 5 | `check` the repaired port on the two `isValid` behaviors: 145/145 pass | 0 |
+| 6 | the same repair against the whole contract: `format`'s exception has no oracle yet | 3 |
+| 7 | `verify` the step 5 receipt against the whole contract | 3 |
+| 8 | `verify` the same receipt after a one-byte edit: rejected | 4 |
+
+Exit codes: 0 passed, 1 failed, 2 usage error, 3 incomplete, 4 invalid receipt. Everything is written to `runs/demo-<time>/manifest.json`. Without Go, the Relate query and the receipt checks still run (5 steps) and the Go replays are skipped.
+
+<details>
+<summary>Windows (PowerShell 7)</summary>
 
 ```powershell
-codex.cmd mcp add rewa -- cmd.exe /d /c npx --yes --package=https://github.com/ducvuathuduc/twinport/releases/download/rewa-relate-2026/rewa-agent-4b39780.tgz rewa-mcp
+git clone --branch feat/rewa-release https://github.com/ducvuathuduc/twinport.git rewa
+npm.cmd --prefix ./rewa ci
+npm.cmd --prefix ./rewa run rewa:demo
 ```
 
-**Claude Code** (run inside your project)
+</details>
+
+**4. Optional: connect a coding agent over MCP** (no clone needed):
 
 ```bash
 claude mcp add --scope local rewa -- npx --yes --package=https://github.com/ducvuathuduc/twinport/releases/download/rewa-relate-2026/rewa-agent-4b39780.tgz rewa-mcp
+codex mcp add rewa -- npx --yes --package=https://github.com/ducvuathuduc/twinport/releases/download/rewa-relate-2026/rewa-agent-4b39780.tgz rewa-mcp
 ```
 
-```powershell
-claude.cmd mcp add --scope local rewa -- cmd.exe /d /c npx --yes --package=https://github.com/ducvuathuduc/twinport/releases/download/rewa-relate-2026/rewa-agent-4b39780.tgz rewa-mcp
-```
+Then ask the agent: **“Use REWA’s list_pairs tool and show the supported migration pairs.”** The server exposes nine parity tools; write approval is off by default.
 
-Open a new agent session and ask: **“Use REWA’s list_pairs tool and show the supported migration pairs.”** The server exposes nine parity tools. Write approval is off by default. The contract and Relate graph walkthrough below uses the CLI.
+[Watch the 65-second walkthrough](https://github.com/ducvuathuduc/twinport/releases/download/rewa-relate-2026/rewa-judge.mp4) · [Illustrated quickstart](https://preview.twinport.pages.dev/) · [Step-by-step evidence](examples/date-fns-isvalid/README.md)
 
-### Reproduce the judge walkthrough
+## Where the data lives
 
-[Open the illustrated quickstart](https://preview.twinport.pages.dev/) · [Watch the 65-second walkthrough](https://github.com/ducvuathuduc/twinport/releases/download/rewa-relate-2026/rewa-judge.mp4) or run the checks yourself.
-
-You need [Node.js](https://nodejs.org/) 22 or later, Git, and Go 1.23 or later on your `PATH` (or set `GO_BIN`). No API key and no model call. Run one line from a folder that does not already contain a directory named `rewa`:
-
-macOS or Linux (bash or zsh):
+**Persistent Relate store: [`examples/date-fns-isvalid/rewa.rl`](examples/date-fns-isvalid/rewa.rl)** (single file, committed). Open it read-only with any Cypher:
 
 ```bash
-git clone --single-branch --branch feat/rewa-release https://github.com/ducvuathuduc/twinport.git rewa && cd rewa && npm ci && npm run rewa:demo
+node dist/rewa-cli.js graph query --cypher "MATCH (a)-[r]->(b) RETURN labels(a)[0] AS from, type(r) AS rel, labels(b)[0] AS to, count(*) AS n ORDER BY n DESC"
 ```
 
-Windows (PowerShell 7):
+Beside it: the [contract](examples/date-fns-isvalid/rewa.contract.json), the recorded traces ([range](examples/date-fns-isvalid/range.trace), [year 0001](examples/date-fns-isvalid/year-0001.trace)), the three Go [ports](examples/date-fns-isvalid/ports), the committed check [evidence](examples/date-fns-isvalid/evidence) and a [flat JSON export](examples/date-fns-isvalid/rewa.flat.json) of the same facts. `npm run rewa:example` rebuilds the store from these inputs. A second, smaller store from the research lookup is [`examples/relate-lookup/impact.rl`](examples/relate-lookup/impact.rl).
 
-```powershell
-git clone --single-branch --branch feat/rewa-release https://github.com/ducvuathuduc/twinport.git rewa && npm.cmd --prefix ./rewa ci && npm.cmd --prefix ./rewa run rewa:demo
-```
-
-Without Go, you can still explore the Relate store. Install Go to run every replay.
-
-The walkthrough builds REWA, fetches the pinned date-fns source and checks eight steps. A failing port is an expected step. [Step-by-step evidence](examples/date-fns-isvalid/README.md).
+| Checklist item | Where |
+|---|---|
+| Use case, and what connects to what | [Use case](#use-case), [How it uses Relate](#how-it-uses-relate) |
+| Setup and use | [Setup and run](#setup-and-run) |
+| GitHub topic `relate` | `relate` is set on this repository, with the recommended companion topic |
+| Persistent Relate store | `examples/date-fns-isvalid/rewa.rl` |
+| Relate actually running | `graph next`, `graph query` and step 1 of `npm run rewa:demo` open the store in a new process |
+| Demo video | [rewa-judge.mp4](https://github.com/ducvuathuduc/twinport/releases/download/rewa-relate-2026/rewa-judge.mp4) |
+| Reused code and AI use | [DISCLOSURE.md](DISCLOSURE.md) |
 
 ## Showcases
 

@@ -6,7 +6,7 @@ REWA giúp bạn kiểm một bản port trước khi đưa vào sử dụng. N�
 
 ## Dùng với coding agent
 
-Xem [lệnh cài cho Codex và Claude Code](README.md#connect-a-coding-agent). Cần Node.js 22 trở lên và CLI của agent. Sau khi đăng ký, mở phiên chat mới rồi yêu cầu: **“Dùng REWA liệt kê các cặp ngôn ngữ được hỗ trợ.”**
+Xem [lệnh cài cho Codex và Claude Code](README.md#setup-and-run). Cần Node.js 22 trở lên và CLI của agent. Sau khi đăng ký, mở phiên chat mới rồi yêu cầu: **“Dùng REWA liệt kê các cặp ngôn ngữ được hỗ trợ.”**
 
 Engine hỗ trợ TypeScript → Go, Python → Go, JavaScript → TypeScript và Python → TypeScript ở cấp hàm. Bộ ví dụ có đầy đủ contract, receipt và graph dùng TypeScript → Go.
 
@@ -14,7 +14,7 @@ Engine hỗ trợ TypeScript → Go, Python → Go, JavaScript → TypeScript v�
 
 Bản Go của hàm `date-fns/isValid` vượt qua năm test của nó. Tuy nhiên, với đầu vào `1e21`, TypeScript trả `false`, còn bản Go ban đầu trả `true`. Lệnh `check` cho biết ca nào sai. Lệnh `verify` kiểm lại bản code mà bạn định chấp nhận.
 
-Relate lưu quan hệ giữa caller, hàm được gọi, bản port và lần replay trong [một file](examples/date-fns-isvalid/rewa.rl). Từ caller `format`, bạn có thể tìm ca cần chạy tiếp và thấy hành vi ném lỗi nào chưa được kiểm. Chỉ với một truy vấn Cypher, từ một ca lỗi duy nhất (năm 0001) graph chỉ ra cả 8 hàm date-fns gọi tới `isValid` sẽ bị ảnh hưởng, đồng thời loại các cạnh đoán (seeded) và cạnh đã cũ (stale) nhờ thuộc tính trên từng cạnh. [Chạy ví dụ](README.md#reproduce-the-judge-walkthrough) · [Xem dữ liệu](examples/date-fns-isvalid/README.md)
+Relate lưu quan hệ giữa caller, hàm được gọi, bản port và lần replay trong [một file](examples/date-fns-isvalid/rewa.rl). Từ caller `format`, bạn có thể tìm ca cần chạy tiếp và thấy hành vi ném lỗi nào chưa được kiểm. Chỉ với một truy vấn Cypher, từ một ca lỗi duy nhất (năm 0001) graph chỉ ra cả 8 hàm date-fns gọi tới `isValid` sẽ bị ảnh hưởng, đồng thời loại các cạnh đoán (seeded) và cạnh đã cũ (stale) nhờ thuộc tính trên từng cạnh. [Chạy ví dụ](README.md#setup-and-run) · [Xem dữ liệu](examples/date-fns-isvalid/README.md)
 
 ## Một lỗi ở nơi sử dụng package
 
