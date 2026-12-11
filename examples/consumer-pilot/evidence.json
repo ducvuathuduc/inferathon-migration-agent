@@ -1,0 +1,353 @@
+{
+  "executedAt": "2026-12-11T17:39:21.923Z",
+  "source": {
+    "project": "bytes.js",
+    "version": "3.1.2",
+    "url": "https://github.com/visionmedia/bytes.js",
+    "commit": "9ddc13b6c66e0cb293616fba246e05db4b6cef4d",
+    "entry": "index.js#parse",
+    "sha256": "4ddd641a7d6ddb736a177a255b23f961469756ba4f1d5b1555cee24cd125bfc4"
+  },
+  "candidate": {
+    "file": "docs/evidence/pairs/js-ts/parse/port/index.ts",
+    "sha256": "48dab6d6653832491a61b1ea14795722c7cf06cfe2111c73c922d068a360d167"
+  },
+  "control": {
+    "mutation": "Replace the KB multiplier 1 << 10 with 1000",
+    "sha256": "04b18b10b1c926e66820dfe8b5688c35e7b25920d3845b41a310ea1afff112e3"
+  },
+  "platform": {
+    "os": "win32",
+    "arch": "x64",
+    "node": "v22.23.5",
+    "git": "git version 2.56.0.windows.3",
+    "rewaCheckoutHead": "35798c5b290ea9071bbd99882875097bfbc6adcf"
+  },
+  "consumer": {
+    "entry": "examples/consumer-pilot/upload-policy.mjs",
+    "cases": [
+      {
+        "id": "zero",
+        "args": [
+          "0",
+          "0"
+        ],
+        "source": {
+          "exitCode": 0,
+          "stdout": "{\"decision\":\"accepted\",\"uploadBytes\":0,\"limitBytes\":0}\n",
+          "stderr": "",
+          "ms": 77
+        },
+        "candidate": {
+          "exitCode": 0,
+          "stdout": "{\"decision\":\"accepted\",\"uploadBytes\":0,\"limitBytes\":0}\n",
+          "stderr": "",
+          "ms": 87
+        },
+        "control": {
+          "exitCode": 0,
+          "stdout": "{\"decision\":\"accepted\",\"uploadBytes\":0,\"limitBytes\":0}\n",
+          "stderr": "",
+          "ms": 78
+        },
+        "controlMatches": true
+      },
+      {
+        "id": "at-limit",
+        "args": [
+          "1KB",
+          "1024"
+        ],
+        "source": {
+          "exitCode": 0,
+          "stdout": "{\"decision\":\"accepted\",\"uploadBytes\":1024,\"limitBytes\":1024}\n",
+          "stderr": "",
+          "ms": 55
+        },
+        "candidate": {
+          "exitCode": 0,
+          "stdout": "{\"decision\":\"accepted\",\"uploadBytes\":1024,\"limitBytes\":1024}\n",
+          "stderr": "",
+          "ms": 74
+        },
+        "control": {
+          "exitCode": 0,
+          "stdout": "{\"decision\":\"accepted\",\"uploadBytes\":1000,\"limitBytes\":1024}\n",
+          "stderr": "",
+          "ms": 75
+        },
+        "controlMatches": false
+      },
+      {
+        "id": "above-limit",
+        "args": [
+          "1KB",
+          "1000"
+        ],
+        "source": {
+          "exitCode": 1,
+          "stdout": "{\"decision\":\"rejected\",\"uploadBytes\":1024,\"limitBytes\":1000}\n",
+          "stderr": "",
+          "ms": 50
+        },
+        "candidate": {
+          "exitCode": 1,
+          "stdout": "{\"decision\":\"rejected\",\"uploadBytes\":1024,\"limitBytes\":1000}\n",
+          "stderr": "",
+          "ms": 76
+        },
+        "control": {
+          "exitCode": 0,
+          "stdout": "{\"decision\":\"accepted\",\"uploadBytes\":1000,\"limitBytes\":1000}\n",
+          "stderr": "",
+          "ms": 79
+        },
+        "controlMatches": false
+      },
+      {
+        "id": "limit-unit",
+        "args": [
+          "1024",
+          "1KB"
+        ],
+        "source": {
+          "exitCode": 0,
+          "stdout": "{\"decision\":\"accepted\",\"uploadBytes\":1024,\"limitBytes\":1024}\n",
+          "stderr": "",
+          "ms": 55
+        },
+        "candidate": {
+          "exitCode": 0,
+          "stdout": "{\"decision\":\"accepted\",\"uploadBytes\":1024,\"limitBytes\":1024}\n",
+          "stderr": "",
+          "ms": 75
+        },
+        "control": {
+          "exitCode": 1,
+          "stdout": "{\"decision\":\"rejected\",\"uploadBytes\":1024,\"limitBytes\":1000}\n",
+          "stderr": "",
+          "ms": 84
+        },
+        "controlMatches": false
+      },
+      {
+        "id": "fractional-unit",
+        "args": [
+          "1.5mb",
+          "1572864"
+        ],
+        "source": {
+          "exitCode": 0,
+          "stdout": "{\"decision\":\"accepted\",\"uploadBytes\":1572864,\"limitBytes\":1572864}\n",
+          "stderr": "",
+          "ms": 54
+        },
+        "candidate": {
+          "exitCode": 0,
+          "stdout": "{\"decision\":\"accepted\",\"uploadBytes\":1572864,\"limitBytes\":1572864}\n",
+          "stderr": "",
+          "ms": 82
+        },
+        "control": {
+          "exitCode": 0,
+          "stdout": "{\"decision\":\"accepted\",\"uploadBytes\":1572864,\"limitBytes\":1572864}\n",
+          "stderr": "",
+          "ms": 81
+        },
+        "controlMatches": true
+      },
+      {
+        "id": "invalid-upload",
+        "args": [
+          "unknown",
+          "4KB"
+        ],
+        "source": {
+          "exitCode": 2,
+          "stdout": "{\"decision\":\"invalid-size\"}\n",
+          "stderr": "",
+          "ms": 60
+        },
+        "candidate": {
+          "exitCode": 2,
+          "stdout": "{\"decision\":\"invalid-size\"}\n",
+          "stderr": "",
+          "ms": 96
+        },
+        "control": {
+          "exitCode": 2,
+          "stdout": "{\"decision\":\"invalid-size\"}\n",
+          "stderr": "",
+          "ms": 101
+        },
+        "controlMatches": true
+      },
+      {
+        "id": "invalid-limit",
+        "args": [
+          "1000",
+          "-1"
+        ],
+        "source": {
+          "exitCode": 2,
+          "stdout": "{\"decision\":\"invalid-size\"}\n",
+          "stderr": "",
+          "ms": 70
+        },
+        "candidate": {
+          "exitCode": 2,
+          "stdout": "{\"decision\":\"invalid-size\"}\n",
+          "stderr": "",
+          "ms": 100
+        },
+        "control": {
+          "exitCode": 2,
+          "stdout": "{\"decision\":\"invalid-size\"}\n",
+          "stderr": "",
+          "ms": 105
+        },
+        "controlMatches": true
+      },
+      {
+        "id": "missing-limit",
+        "args": [
+          "1000"
+        ],
+        "source": {
+          "exitCode": 2,
+          "stdout": "{\"decision\":\"invalid-size\"}\n",
+          "stderr": "",
+          "ms": 68
+        },
+        "candidate": {
+          "exitCode": 2,
+          "stdout": "{\"decision\":\"invalid-size\"}\n",
+          "stderr": "",
+          "ms": 101
+        },
+        "control": {
+          "exitCode": 2,
+          "stdout": "{\"decision\":\"invalid-size\"}\n",
+          "stderr": "",
+          "ms": 99
+        },
+        "controlMatches": true
+      }
+    ]
+  },
+  "rewa": {
+    "function": {
+      "candidate": {
+        "exitCode": 0,
+        "ms": 41194,
+        "status": "passed",
+        "toolchain": {
+          "node": "v22.23.5",
+          "tsc": "Version 5.9.3"
+        },
+        "engine": {
+          "rewa": "0.2.0",
+          "twinportEngine": "af24bfb"
+        },
+        "scope": {
+          "obligations": [
+            "BYTES-PARSE-001"
+          ],
+          "complete": true
+        },
+        "counts": {
+          "run": 183,
+          "passed": 183,
+          "failed": 0,
+          "excluded": 0,
+          "unrecordable": 0,
+          "byClass": {
+            "invocation": 0,
+            "wire-type": 0,
+            "error-map": 0,
+            "port-behavior": 0,
+            "out-of-contract": 0,
+            "oracle": 0
+          }
+        },
+        "witnesses": []
+      },
+      "control": {
+        "exitCode": 1,
+        "ms": 42374,
+        "status": "failed",
+        "toolchain": {
+          "node": "v22.23.5",
+          "tsc": "Version 5.9.3"
+        },
+        "engine": {
+          "rewa": "0.2.0",
+          "twinportEngine": "af24bfb"
+        },
+        "scope": {
+          "obligations": [
+            "BYTES-PARSE-001"
+          ],
+          "complete": true
+        },
+        "counts": {
+          "run": 183,
+          "passed": 170,
+          "failed": 13,
+          "excluded": 0,
+          "unrecordable": 0,
+          "byClass": {
+            "invocation": 0,
+            "wire-type": 0,
+            "error-map": 0,
+            "port-behavior": 13,
+            "out-of-contract": 0,
+            "oracle": 0
+          }
+        },
+        "witnesses": [
+          {
+            "count": 13,
+            "input": [
+              {
+                "t": "str",
+                "v": "1kb"
+              }
+            ],
+            "expected": {
+              "kind": "return",
+              "value": {
+                "t": "float",
+                "v": "1024"
+              },
+              "provenance": {
+                "oracle": "trace",
+                "file": "docs/evidence/pairs/js-ts/parse/attempt-1/index.js_parse-1d3a5b80f062.trace",
+                "line": 12
+              }
+            },
+            "actual": {
+              "kind": "return",
+              "value": {
+                "t": "float",
+                "v": "1000"
+              }
+            }
+          }
+        ]
+      },
+      "verify": {
+        "exitCode": 0,
+        "ms": 54541,
+        "decision": "passed",
+        "rerunStatus": "passed"
+      }
+    }
+  },
+  "cost": {
+    "modelCalls": 0,
+    "paidApiCalls": 0,
+    "billedUsd": 0
+  },
+  "elapsedMs": 140254
+}

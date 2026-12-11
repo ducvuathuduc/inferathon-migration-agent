@@ -1,0 +1,39 @@
+{
+  "$schema": "../../schemas/rewa.contract-1.json",
+  "schema": "rewa.contract/1",
+  "id": "bytes-js.parse.js-ts",
+  "version": 1,
+  "job": "port",
+  "owner": { "name": "consumer-pilot", "may": [] },
+  "source": { "repo": "vendor/bytes.js", "commit": "9ddc13b6c66e0cb293616fba246e05db4b6cef4d", "language": "javascript" },
+  "target": { "language": "typescript", "toolchain": { "name": "node", "min": "22" } },
+  "replaceSource": true,
+  "policy": {
+    "id": "js-ts",
+    "version": 1,
+    "setOn": "2026-12-12",
+    "numeric": { "mode": "exact", "nanEqualsNan": true, "signedZero": true, "typeTagObservable": false },
+    "errorMap": "pair-default",
+    "messages": "ignore",
+    "rationale": "Both sides expose JavaScript numbers. The caller observes the parsed value and whether parsing returns null."
+  },
+  "env": { "zones": ["UTC"], "locales": ["en-US"], "clock": "fixed:2026-01-15T12:00:00.000Z", "seed": 1 },
+  "obligations": [
+    {
+      "id": "BYTES-PARSE-001",
+      "criticality": "required",
+      "surface": "function",
+      "entry": "index.js#parse",
+      "public": true,
+      "observe": ["outcome", "return.value", "throw.class"],
+      "oracle": {
+        "kind": "trace",
+        "path": "docs/evidence/pairs/js-ts/parse/attempt-1/index.js_parse-1d3a5b80f062.trace",
+        "sha256": "6fe2bdfd7718ca454daf4f20764687f31a791f44d61665d7589bee93475fa682"
+      },
+      "check": "replay"
+    }
+  ],
+  "exclude": [],
+  "deltas": []
+}

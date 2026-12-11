@@ -1,0 +1,9 @@
+# Caller substitution on date-fns
+
+Register this deterministic, public Dev experiment before executing either candidate. Evaluate two actual exported upstream functions, `format` and `lightFormat`, from date-fns commit `a9739fb3e5384a810e90d7376446f6d84ecc5029` in UTC. Use their checked-in TypeScript implementations, including normalization and exception handling. Compare public returned text or the exact exception name and message.
+
+Run each input twice, as milliseconds and as a Date object. Include the previous year-0001 witness, one millisecond on either side, Unix epoch, leap day, both JS Date extrema, values beyond either extremum, NaN and 1e21. Add 128 reproducibly generated in-range timestamps. Use the same format string `yyyy-MM-dd HH:mm:ss.SSS` throughout. Report the denominator by entrypoint and count repeated representations separately.
+
+Record the normalized Date reaching the real isValid callsite in the source. Evaluate the two existing Go ports (`corrected` and `fixed-year1`) on those values, then supply their decisions at the same callsites while running the original consumer again. Assert every substituted call receives the same normalized input as in the source run. For this pilot only, the bridge represents a valid Date as UTC Go time and an Invalid Date as nil. Compare this policy to the recorded source on each call. No policy change in the shipping adapter.
+
+Primary result: number of caller observations differing for each candidate, with the first differing input and expected/actual outcomes. Also report invalid-Date coverage and distinct normalized arguments. This evaluates publicly observable behavior during a partial migration. It does not translate the two callers, certify the entire date-fns package, or isolate a benefit of Relate versus another lookup. Year 0001 and the repair are known Dev evidence.

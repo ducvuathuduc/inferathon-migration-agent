@@ -1,0 +1,381 @@
+{
+  "executedAt": "2026-12-11T18:03:19.979Z",
+  "scope": "Adapted development sample",
+  "upstreamCommit": "621e4974ca25ce531773def586ba3ed8e736b3fc",
+  "sourceHashes": {
+    "src/sample/__init__.py": "78952151cc8ec61f2cc1f983660ad4ba0a415676c859291b671726c13e46983c",
+    "src/sample/simple.py": "8d0c6032edb0ba3579f8457b4881c362721f121989033c729f65caa98962081d"
+  },
+  "testHashes": {
+    "public_tests/test_public_init_test.go": "2d680a552d93485cdcde31c2062704147c7a15ea5271a87dfb2ac2babfdf9ae2",
+    "public_tests/test_public_simple_test.go": "930a9b314f33d2bdfbe534822cbfafa5b5b672772ad3e027e7e341606d567184",
+    "tests/original/test_init_test.go": "05a454e5eda522a1b0892d0497f8b8b28d24127cc1ed4b3b0eaea53c926a906d",
+    "tests/original/test_simple_test.go": "b756802acb6f15928a42be81e525e2336df2bba64a1941ba119bc1a9b522e595"
+  },
+  "environment": {
+    "os": "win32",
+    "arch": "x64",
+    "node": "v22.23.5",
+    "go": "go version go1.27.4 windows/amd64",
+    "python": "Python 3.15.2",
+    "rewaCheckoutHead": "35798c5b290ea9071bbd99882875097bfbc6adcf"
+  },
+  "source": {
+    "control": {
+      "exitCode": 0,
+      "ms": 89,
+      "cases": [
+        {
+          "id": "original-main",
+          "expected": true,
+          "actual": true,
+          "matched": true
+        },
+        {
+          "id": "original-positive",
+          "expected": 3,
+          "actual": 3,
+          "matched": true
+        },
+        {
+          "id": "original-zero",
+          "expected": 1,
+          "actual": 1,
+          "matched": true
+        },
+        {
+          "id": "original-negative",
+          "expected": -4,
+          "actual": -4,
+          "matched": true
+        },
+        {
+          "id": "original-float",
+          "expected": 3.5,
+          "actual": 3.5,
+          "matched": true
+        },
+        {
+          "id": "original-string",
+          "expected": "TypeError",
+          "actual": "TypeError",
+          "matched": true
+        },
+        {
+          "id": "public-main",
+          "expected": true,
+          "actual": true,
+          "matched": true
+        },
+        {
+          "id": "public-large-positive",
+          "expected": 101,
+          "actual": 101,
+          "matched": true
+        },
+        {
+          "id": "public-negative-one",
+          "expected": 0,
+          "actual": 0,
+          "matched": true
+        },
+        {
+          "id": "public-large-negative",
+          "expected": -98,
+          "actual": -98,
+          "matched": true
+        },
+        {
+          "id": "public-float-negative",
+          "expected": -1.25,
+          "actual": -1.25,
+          "matched": true
+        },
+        {
+          "id": "public-none",
+          "expected": "TypeError",
+          "actual": "TypeError",
+          "matched": true
+        }
+      ]
+    },
+    "cli": {
+      "exitCode": 0,
+      "stdout": "Call your main application code here\r\n",
+      "stderr": "",
+      "ms": 42
+    },
+    "publicImport": {
+      "exitCode": 0,
+      "stdout": "14\r\n",
+      "stderr": "",
+      "ms": 45
+    }
+  },
+  "candidate": {
+    "tests": {
+      "exitCode": 0,
+      "ms": 1782,
+      "cases": [
+        {
+          "package": "pypa_sampleproject/tests/original",
+          "test": "TestAddOneFloat",
+          "result": "pass"
+        },
+        {
+          "package": "pypa_sampleproject/public_tests",
+          "test": "TestAddOneFloatNegative",
+          "result": "pass"
+        },
+        {
+          "package": "pypa_sampleproject/public_tests",
+          "test": "TestAddOneLargeNegative",
+          "result": "pass"
+        },
+        {
+          "package": "pypa_sampleproject/public_tests",
+          "test": "TestAddOneLargePositive",
+          "result": "pass"
+        },
+        {
+          "package": "pypa_sampleproject/tests/original",
+          "test": "TestAddOneNegative",
+          "result": "pass"
+        },
+        {
+          "package": "pypa_sampleproject/public_tests",
+          "test": "TestAddOneNegativeOne",
+          "result": "pass"
+        },
+        {
+          "package": "pypa_sampleproject/public_tests",
+          "test": "TestAddOneNoneRaises",
+          "result": "pass"
+        },
+        {
+          "package": "pypa_sampleproject/tests/original",
+          "test": "TestAddOnePositive",
+          "result": "pass"
+        },
+        {
+          "package": "pypa_sampleproject/tests/original",
+          "test": "TestAddOneStrRaises",
+          "result": "pass"
+        },
+        {
+          "package": "pypa_sampleproject/tests/original",
+          "test": "TestAddOneZero",
+          "result": "pass"
+        },
+        {
+          "package": "pypa_sampleproject/public_tests",
+          "test": "TestMainPrintsCustomMessage",
+          "result": "pass"
+        },
+        {
+          "package": "pypa_sampleproject/tests/original",
+          "test": "TestMainPrintsMessage",
+          "result": "pass"
+        }
+      ]
+    },
+    "build": {
+      "exitCode": 0,
+      "ms": 993
+    },
+    "cli": {
+      "exitCode": 0,
+      "stdout": "Call your main application code here\n",
+      "stderr": "",
+      "ms": 295
+    },
+    "publicImport": {
+      "exitCode": 0,
+      "stdout": "14\n",
+      "stderr": "",
+      "ms": 1012
+    }
+  },
+  "seededControl": {
+    "mutation": "Change the increment from 1 to 2 in each numeric branch",
+    "tests": {
+      "exitCode": 1,
+      "ms": 1785,
+      "cases": [
+        {
+          "package": "pypa_sampleproject/tests/original",
+          "test": "TestAddOneFloat",
+          "result": "fail"
+        },
+        {
+          "package": "pypa_sampleproject/public_tests",
+          "test": "TestAddOneFloatNegative",
+          "result": "fail"
+        },
+        {
+          "package": "pypa_sampleproject/public_tests",
+          "test": "TestAddOneLargeNegative",
+          "result": "fail"
+        },
+        {
+          "package": "pypa_sampleproject/public_tests",
+          "test": "TestAddOneLargePositive",
+          "result": "fail"
+        },
+        {
+          "package": "pypa_sampleproject/tests/original",
+          "test": "TestAddOneNegative",
+          "result": "fail"
+        },
+        {
+          "package": "pypa_sampleproject/public_tests",
+          "test": "TestAddOneNegativeOne",
+          "result": "fail"
+        },
+        {
+          "package": "pypa_sampleproject/public_tests",
+          "test": "TestAddOneNoneRaises",
+          "result": "pass"
+        },
+        {
+          "package": "pypa_sampleproject/tests/original",
+          "test": "TestAddOnePositive",
+          "result": "fail"
+        },
+        {
+          "package": "pypa_sampleproject/tests/original",
+          "test": "TestAddOneStrRaises",
+          "result": "pass"
+        },
+        {
+          "package": "pypa_sampleproject/tests/original",
+          "test": "TestAddOneZero",
+          "result": "fail"
+        },
+        {
+          "package": "pypa_sampleproject/public_tests",
+          "test": "TestMainPrintsCustomMessage",
+          "result": "pass"
+        },
+        {
+          "package": "pypa_sampleproject/tests/original",
+          "test": "TestMainPrintsMessage",
+          "result": "pass"
+        }
+      ]
+    },
+    "build": {
+      "exitCode": 0,
+      "ms": 933
+    },
+    "cli": {
+      "exitCode": 0,
+      "stdout": "Call your main application code here\n",
+      "stderr": "",
+      "ms": 321
+    },
+    "publicImport": {
+      "exitCode": 0,
+      "stdout": "15\n",
+      "stderr": "",
+      "ms": 1124
+    }
+  },
+  "rewaFunction": {
+    "trace": "bench/public-port-dev/add-one-numeric.trace",
+    "traceSha256": "21f591ef3d4286ed403ff33d981e2537e0eebd39e4df684daed5c492f78ab027",
+    "candidate": {
+      "status": "passed",
+      "exitCode": 0,
+      "ms": 4329,
+      "counts": {
+        "run": 24,
+        "passed": 24,
+        "failed": 0,
+        "excluded": 0,
+        "unrecordable": 0,
+        "byClass": {
+          "invocation": 0,
+          "wire-type": 0,
+          "error-map": 0,
+          "port-behavior": 0,
+          "out-of-contract": 0,
+          "oracle": 0
+        }
+      },
+      "toolchain": {
+        "python": "Python 3.15.2",
+        "go": "go version go1.27.4 windows/amd64"
+      },
+      "engine": {
+        "rewa": "0.2.0",
+        "twinportEngine": "af24bfb"
+      },
+      "witnesses": []
+    },
+    "control": {
+      "status": "failed",
+      "exitCode": 1,
+      "ms": 4171,
+      "counts": {
+        "run": 24,
+        "passed": 5,
+        "failed": 19,
+        "excluded": 0,
+        "unrecordable": 0,
+        "byClass": {
+          "invocation": 0,
+          "wire-type": 0,
+          "error-map": 0,
+          "port-behavior": 19,
+          "out-of-contract": 0,
+          "oracle": 0
+        }
+      },
+      "toolchain": {
+        "python": "Python 3.15.2",
+        "go": "go version go1.27.4 windows/amd64"
+      },
+      "engine": {
+        "rewa": "0.2.0",
+        "twinportEngine": "af24bfb"
+      },
+      "witnesses": [
+        {
+          "count": 19,
+          "input": [
+            {
+              "t": "int",
+              "v": "5"
+            }
+          ],
+          "expected": {
+            "kind": "return",
+            "value": {
+              "t": "int",
+              "v": "6"
+            },
+            "provenance": {
+              "oracle": "trace",
+              "file": "bench/public-port-dev/add-one-numeric.trace",
+              "line": 2
+            }
+          },
+          "actual": {
+            "kind": "return",
+            "value": {
+              "t": "int",
+              "v": "7"
+            }
+          }
+        }
+      ]
+    }
+  },
+  "cost": {
+    "modelCalls": 0,
+    "paidApiCalls": 0,
+    "billedUsd": 0
+  },
+  "elapsedMs": 17180
+}

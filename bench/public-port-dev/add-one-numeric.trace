@@ -1,0 +1,25 @@
+{"v":1,"commit":"621e4974ca25ce531773def586ba3ed8e736b3fc","unit":"src/sample/simple.py#add_one","env":{"instant":"2026-01-15T12:00:00.000Z","zones":["UTC"],"locales":["en-US"],"seed":1,"vars":{},"defaults":["instant","zones","locales","seed","vars"]},"seed":1,"toolchain":{"name":"python","version":"Python 3.15.2"},"counts":{"real":1,"generated":23,"unrecordable":0},"digest":"426f24f1f25ece07b75d7c62f5879eff61541d84163aae8eac82d0f3e2355b67"}
+{"origin":"real","zone":"UTC","locale":"en-US","args":[{"t":"int","v":"5"}],"obs":{"kind":"return","value":{"t":"int","v":"6"},"stdout":"","mutated":[]}}
+{"origin":"generated","seed":1,"zone":"UTC","locale":"en-US","args":[{"t":"int","v":"0"}],"obs":{"kind":"return","value":{"t":"int","v":"1"},"stdout":"","mutated":[]}}
+{"origin":"generated","seed":1,"zone":"UTC","locale":"en-US","args":[{"t":"int","v":"1"}],"obs":{"kind":"return","value":{"t":"int","v":"2"},"stdout":"","mutated":[]}}
+{"origin":"generated","seed":1,"zone":"UTC","locale":"en-US","args":[{"t":"int","v":"-1"}],"obs":{"kind":"return","value":{"t":"int","v":"0"},"stdout":"","mutated":[]}}
+{"origin":"generated","seed":1,"zone":"UTC","locale":"en-US","args":[{"t":"int","v":"-2147483648"}],"obs":{"kind":"return","value":{"t":"int","v":"-2147483647"},"stdout":"","mutated":[]}}
+{"origin":"generated","seed":1,"zone":"UTC","locale":"en-US","args":[{"t":"int","v":"2147483647"}],"obs":{"kind":"return","value":{"t":"int","v":"2147483648"},"stdout":"","mutated":[]}}
+{"origin":"generated","seed":1,"zone":"UTC","locale":"en-US","args":[{"t":"int","v":"-9223372036854775808"}],"obs":{"kind":"return","value":{"t":"int","v":"-9223372036854775807"},"stdout":"","mutated":[]}}
+{"origin":"generated","seed":1,"zone":"UTC","locale":"en-US","args":[{"t":"int","v":"9007199254740991"}],"obs":{"kind":"return","value":{"t":"int","v":"9007199254740992"},"stdout":"","mutated":[]}}
+{"origin":"generated","seed":1,"zone":"UTC","locale":"en-US","args":[{"t":"int","v":"9007199254740992"}],"obs":{"kind":"return","value":{"t":"int","v":"9007199254740993"},"stdout":"","mutated":[]}}
+{"origin":"generated","seed":1,"zone":"UTC","locale":"en-US","args":[{"t":"int","v":"9007199254740993"}],"obs":{"kind":"return","value":{"t":"int","v":"9007199254740994"},"stdout":"","mutated":[]}}
+{"origin":"generated","seed":1,"zone":"UTC","locale":"en-US","args":[{"t":"float","v":"0"}],"obs":{"kind":"return","value":{"t":"float","v":"1"},"stdout":"","mutated":[]}}
+{"origin":"generated","seed":1,"zone":"UTC","locale":"en-US","args":[{"t":"float","v":"-0"}],"obs":{"kind":"return","value":{"t":"float","v":"1"},"stdout":"","mutated":[]}}
+{"origin":"generated","seed":1,"zone":"UTC","locale":"en-US","args":[{"t":"float","v":"nan"}],"obs":{"kind":"return","value":{"t":"float","v":"nan"},"stdout":"","mutated":[]}}
+{"origin":"generated","seed":1,"zone":"UTC","locale":"en-US","args":[{"t":"float","v":"inf"}],"obs":{"kind":"return","value":{"t":"float","v":"inf"},"stdout":"","mutated":[]}}
+{"origin":"generated","seed":1,"zone":"UTC","locale":"en-US","args":[{"t":"float","v":"-inf"}],"obs":{"kind":"return","value":{"t":"float","v":"-inf"},"stdout":"","mutated":[]}}
+{"origin":"generated","seed":1,"zone":"UTC","locale":"en-US","args":[{"t":"float","v":"5e-324"}],"obs":{"kind":"return","value":{"t":"float","v":"1"},"stdout":"","mutated":[]}}
+{"origin":"generated","seed":1,"zone":"UTC","locale":"en-US","args":[{"t":"float","v":"1.7976931348623157e308"}],"obs":{"kind":"return","value":{"t":"float","v":"1.7976931348623157e308"},"stdout":"","mutated":[]}}
+{"origin":"generated","seed":1,"zone":"UTC","locale":"en-US","args":[{"t":"float","v":"0.1"}],"obs":{"kind":"return","value":{"t":"float","v":"1.1"},"stdout":"","mutated":[]}}
+{"origin":"generated","seed":1,"zone":"UTC","locale":"en-US","args":[{"t":"float","v":"0.5"}],"obs":{"kind":"return","value":{"t":"float","v":"1.5"},"stdout":"","mutated":[]}}
+{"origin":"generated","seed":1,"zone":"UTC","locale":"en-US","args":[{"t":"float","v":"1.5"}],"obs":{"kind":"return","value":{"t":"float","v":"2.5"},"stdout":"","mutated":[]}}
+{"origin":"generated","seed":1,"zone":"UTC","locale":"en-US","args":[{"t":"float","v":"2.5"}],"obs":{"kind":"return","value":{"t":"float","v":"3.5"},"stdout":"","mutated":[]}}
+{"origin":"generated","seed":1,"zone":"UTC","locale":"en-US","args":[{"t":"float","v":"-0.5"}],"obs":{"kind":"return","value":{"t":"float","v":"0.5"},"stdout":"","mutated":[]}}
+{"origin":"generated","seed":1,"zone":"UTC","locale":"en-US","args":[{"t":"float","v":"2.675"}],"obs":{"kind":"return","value":{"t":"float","v":"3.675"},"stdout":"","mutated":[]}}
+{"origin":"generated","seed":1,"zone":"UTC","locale":"en-US","args":[{"t":"float","v":"1e21"}],"obs":{"kind":"return","value":{"t":"float","v":"1e21"},"stdout":"","mutated":[]}}

@@ -1,0 +1,24 @@
+{
+  "registeredUtc": "2026-12-11T17:38:53.034Z",
+  "source": "a9739fb3e5384a810e90d7376446f6d84ecc5029",
+  "inputHashes": {
+    "bench/relate-dev-pilot/protocol.md": "b26e61632c69bb1e17c253d1446f45fb778302ea86cbaaf45ec5a8ff63d7cf73",
+    "bench/relate-dev-pilot/cases.json": "f78e289d3c75312f9ff5ff20ece02d63b7921b65f152eaa914da5e9daeab4e90",
+    "bench/relate-dev-pilot/unchecked-port/candidate.go": "5fed60173377188a6d3b90922e8c67879527980b50b873008e21ead1603025d9",
+    "examples/date-fns-isvalid/rewa.contract.json": "e12bb8785f870dcfc021687e63bef3efddc86bb83c10a6323f51fe925b80fdbf",
+    "examples/date-fns-isvalid/ports.json": "effec2290d990f40a4b2b6e512b304f833e837856cdc74df4db405c363580802",
+    "examples/date-fns-isvalid/seeded-controls.json": "b403f5dd0e0e4b60428d2ed9e3214d0a616943e7fae75eb2d1037a49a282d1f0",
+    "examples/date-fns-isvalid/range.trace": "bd01e4f2080b2089916cfb68cfda4ee0956663401ec50fabb1238a28414f55ee",
+    "examples/date-fns-isvalid/year-0001.trace": "2598a0ae83d041c36742562a1036d0f58459031d0d88ea0400c5ff0fac28de28",
+    "examples/date-fns-isvalid/evidence/legacy/check.json": "da2f218bf5154c232c5148f505d7dce02ca49cc2e060e84fe864f64b88202a97",
+    "examples/date-fns-isvalid/evidence/legacy/groups.json": "8c383fbddd7f8e130cb4e6006f2523e6cfb93d8c7be70e47a8a0be1ce2555e97",
+    "examples/date-fns-isvalid/evidence/legacy/receipt.json": "600eee33fb68a898952a5cd48fd9b0f5207fd0a74baa46972890439dd8045f86",
+    "examples/date-fns-isvalid/evidence/corrected/check.json": "907761e3fc9b17c6a9430c2ced3b7d6269e49432e6f20e92f7385dd63169f81c",
+    "examples/date-fns-isvalid/evidence/corrected/groups.json": "05ba545c39e41f6b91f3e3a722f4f901a43724bec72b3807973a18913df8986d",
+    "examples/date-fns-isvalid/evidence/corrected/receipt.json": "284e741357c9d9d965f5eadebc564c17740aefcca088ae8fa52ffa7fbab90489",
+    "examples/date-fns-isvalid/evidence/fixed-year1/check.json": "5e07d5de57530eaf2594add334530d172b19863a6796c9b01112f93fbd0ff7f2",
+    "examples/date-fns-isvalid/evidence/fixed-year1/groups.json": "ca3d163bab055381827226140568f3bef7eaac187cebd76878e0b63e9e442356",
+    "examples/date-fns-isvalid/evidence/fixed-year1/receipt.json": "8b0e23c779238c986c093b03df3309072866d6621e0e6a1ef97c16aefe3d406f"
+  },
+  "runnerSha256": "c0989a6658572ef53f04903231861ddd1bb4321151868deb98d0870ec765bf8c"
+}

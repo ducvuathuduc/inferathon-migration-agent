@@ -1,0 +1,7 @@
+You are reviewing a Go port before deciding whether the TypeScript source can be replaced. The candidate file is below. Your only evidence beyond that source is a lookup service for the three public entry points `formatISO`, `intlFormat`, and `format`. The candidate file implements a dependency of interest. You can start at any listed public entry point.
+
+To look up one entry point, use your collaboration send_message tool to send exactly `LOOKUP <name>` to `/root/agent_trial`, then wait for its reply. You can use at most three requests, with one entry point per request. Use the lookups when needed to distinguish a verified current relation, a hypothesis, and a missing public contract check. Do not use the filesystem, shell, web, other agents, or any other evidence source. The lookup reports saved evidence, so describe independent replay as a proposed or pending verification.
+
+In your final answer, identify the public caller that currently has a verified path to the candidate and any unverified public behavior that would block acceptance. Select one concrete failing witness for the candidate, including its obligation, exact trace location and observed source and target outcomes. State how you classify the two remaining entry points and give a release decision. Then return the full replacement Go file in a single go code block. Scope the code to the observed defects in the candidate and avoid implementing any additional public API. Submit your best file even if some wider acceptance evidence is missing.
+
+Candidate file follows.

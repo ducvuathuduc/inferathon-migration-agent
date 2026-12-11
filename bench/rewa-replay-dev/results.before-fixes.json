@@ -1,0 +1,1298 @@
+{
+  "schema": "rewa.public-frozen-paired-replay/1",
+  "checkout": "35798c5b290ea9071bbd99882875097bfbc6adcf",
+  "compiledCliTreeSha256": "f8aa3f44ce1a398803f79c7bff669df86847378730f912a52da1072aa59a45de",
+  "historicalScorer": "twinport-scorer/2",
+  "historicalRecordsSha256": "bbf31e7a7e24aea57a8a97d3e0c78b08d46d27c87015abb692a038fc4f470709",
+  "summary": {
+    "inventoryTasks": 27,
+    "publicTasks": 12,
+    "attemptedTasks": 12,
+    "attemptedUnits": 12,
+    "attemptedRepos": 5,
+    "attemptedPairs": 4,
+    "attemptedCandidates": 24,
+    "historicalReplays": 6216,
+    "rewaReplays": 6216,
+    "newAgentRuns": 0,
+    "verdictTransitions": {
+      "non-parity -> incomplete": 4,
+      "parity -> passed": 10,
+      "non-parity -> failed": 9,
+      "parity -> incomplete": 1
+    }
+  },
+  "inputs": {
+    "tsgo-datefns-differenceincalendardays": {
+      "repo": "date-fns/date-fns",
+      "unit": "src/differenceInCalendarDays/index.ts#differenceInCalendarDays",
+      "pair": "typescript->go",
+      "commit": "313b902b9a72c64501074db9bc2b9897d2db5140",
+      "trace": "docs/evidence/bench/held-out/tsgo-datefns-differenceincalendardays.trace",
+      "traceSha256": "63ed6e4d10050b36c46dd7c8ceea9ae01e6b98b7581d6d8295711e3d57dd5c3a",
+      "traceEntries": 272
+    },
+    "tsgo-datefns-getdecade": {
+      "repo": "date-fns/date-fns",
+      "unit": "src/getDecade/index.ts#getDecade",
+      "pair": "typescript->go",
+      "commit": "313b902b9a72c64501074db9bc2b9897d2db5140",
+      "trace": "docs/evidence/bench/held-out/tsgo-datefns-getdecade.trace",
+      "traceSha256": "c167d2d3b16d4c7e70c5ccb105a41c814e8cbe7db270501c89b3169b0ecdcad8",
+      "traceEntries": 184
+    },
+    "tsgo-datefns-roundtonearestminutes": {
+      "repo": "date-fns/date-fns",
+      "unit": "src/roundToNearestMinutes/index.ts#roundToNearestMinutes",
+      "pair": "typescript->go",
+      "commit": "313b902b9a72c64501074db9bc2b9897d2db5140",
+      "trace": "docs/evidence/bench/held-out/tsgo-datefns-roundtonearestminutes.trace",
+      "traceSha256": "ce836879c264a7e87226c401ec4e08b44fc9c6b5ad72b07916a443323571b175",
+      "traceEntries": 192
+    },
+    "pygo-calendar-leapdays": {
+      "repo": "python/cpython",
+      "unit": "Lib/calendar.py#leapdays",
+      "pair": "python->go",
+      "commit": "60403a5409ff2c3f3b07dd2ca91a7a3e096839c7",
+      "trace": "docs/evidence/bench/held-out/pygo-calendar-leapdays.trace",
+      "traceSha256": "f2b1fbefa49b48cbb998b988bd680842c9bc99ff3d01475d22190202ea277b61",
+      "traceEntries": 250
+    },
+    "pygo-calendar-monthrange": {
+      "repo": "python/cpython",
+      "unit": "Lib/calendar.py#monthrange",
+      "pair": "python->go",
+      "commit": "60403a5409ff2c3f3b07dd2ca91a7a3e096839c7",
+      "trace": "docs/evidence/bench/held-out/pygo-calendar-monthrange.trace",
+      "traceSha256": "55e055dbfc33537c8723aa72507b599faa13c143efabde3f9592413a5ee2b8c5",
+      "traceEntries": 254
+    },
+    "pygo-colorsys-rgb-to-hls": {
+      "repo": "python/cpython",
+      "unit": "Lib/colorsys.py#rgb_to_hls",
+      "pair": "python->go",
+      "commit": "60403a5409ff2c3f3b07dd2ca91a7a3e096839c7",
+      "trace": "docs/evidence/bench/held-out/pygo-colorsys-rgb-to-hls.trace",
+      "traceSha256": "148a97bc18d57acaf3c43119b375da0dc623c0eefdfffa605d062108240e9f69",
+      "traceEntries": 380
+    },
+    "jsts-ms-parse": {
+      "repo": "vercel/ms",
+      "unit": "index.js#parse",
+      "pair": "javascript->typescript",
+      "commit": "1c6264b795492e8fdecbc82cb8802fcfbfc08d26",
+      "trace": "docs/evidence/bench/held-out/jsts-ms-parse.trace",
+      "traceSha256": "e832e8a2dba97f2a9159499891c9619acb72939a9d1265f8f5f970b97d0dd060",
+      "traceEntries": 186
+    },
+    "jsts-prettyms-prettymilliseconds": {
+      "repo": "sindresorhus/pretty-ms",
+      "unit": "index.js#prettyMilliseconds",
+      "pair": "javascript->typescript",
+      "commit": "e9e798bce63bbe4a4dd033e3ddca6f9243970375",
+      "trace": "docs/evidence/bench/held-out/jsts-prettyms-prettymilliseconds.trace",
+      "traceSha256": "043ec3728783a08b0c8983d36426742abf9ff6c95e1150f2885ffeac180a272e",
+      "traceEntries": 252
+    },
+    "jsts-moment-absfloor": {
+      "repo": "moment/moment",
+      "unit": "src/lib/utils/abs-floor.js#absFloor",
+      "pair": "javascript->typescript",
+      "commit": "485d9a7d709bd5f3869a7ad24630cf0746d072dc",
+      "trace": "docs/evidence/bench/held-out/jsts-moment-absfloor.trace",
+      "traceSha256": "19dc00017577ea5f3adcb17af97af1fdc2b515211c9dda7b9633f75f63ffcb48",
+      "traceEntries": 228
+    },
+    "pyts-colorsys-hsv-to-rgb": {
+      "repo": "python/cpython",
+      "unit": "Lib/colorsys.py#hsv_to_rgb",
+      "pair": "python->typescript",
+      "commit": "60403a5409ff2c3f3b07dd2ca91a7a3e096839c7",
+      "trace": "docs/evidence/bench/held-out/pyts-colorsys-hsv-to-rgb.trace",
+      "traceSha256": "62e3abccef1583f430bb4fd0e9a05ef3c27a5ec3966c9e724e4ef0a452b159fb",
+      "traceEntries": 356
+    },
+    "pyts-pydatetime-check-date-fields": {
+      "repo": "python/cpython",
+      "unit": "Lib/_pydatetime.py#_check_date_fields",
+      "pair": "python->typescript",
+      "commit": "60403a5409ff2c3f3b07dd2ca91a7a3e096839c7",
+      "trace": "docs/evidence/bench/held-out/pyts-pydatetime-check-date-fields.trace",
+      "traceSha256": "e9f89c03f408579db43f52af78820f42b513d80d9da7708662c16e8d43235094",
+      "traceEntries": 356
+    },
+    "pyts-pydatetime-days-before-year": {
+      "repo": "python/cpython",
+      "unit": "Lib/_pydatetime.py#_days_before_year",
+      "pair": "python->typescript",
+      "commit": "60403a5409ff2c3f3b07dd2ca91a7a3e096839c7",
+      "trace": "docs/evidence/bench/held-out/pyts-pydatetime-days-before-year.trace",
+      "traceSha256": "e1a069b0c4595dd22e187931109822d2bc2da7315ec3d0de0d6cb8e19dbffe12",
+      "traceEntries": 252
+    }
+  },
+  "excluded": [
+    {
+      "task": "tsgo-datefns-isvalid",
+      "reason": "No published frozen trace"
+    },
+    {
+      "task": "tsgo-datefns-getdaysinmonth",
+      "reason": "No published frozen trace"
+    },
+    {
+      "task": "tsgo-datefns-getquarter",
+      "reason": "No published frozen trace"
+    },
+    {
+      "task": "tsgo-datefns-formatiso",
+      "reason": "No published frozen trace"
+    },
+    {
+      "task": "pygo-calendar-isleap",
+      "reason": "No published frozen trace"
+    },
+    {
+      "task": "pygo-pydatetime-divide-and-round",
+      "reason": "No published frozen trace"
+    },
+    {
+      "task": "pygo-pydatetime-ord2ymd",
+      "reason": "No published frozen trace"
+    },
+    {
+      "task": "pygo-fractions-round-to-exponent",
+      "reason": "No published frozen trace"
+    },
+    {
+      "task": "jsts-ms-fmtshort",
+      "reason": "No published frozen trace"
+    },
+    {
+      "task": "jsts-parsems-parsemilliseconds",
+      "reason": "No published frozen trace"
+    },
+    {
+      "task": "jsts-lodash-tointeger",
+      "reason": "No published frozen trace"
+    },
+    {
+      "task": "jsts-moment-daysinmonth",
+      "reason": "No published frozen trace"
+    },
+    {
+      "task": "pyts-calendar-weekday",
+      "reason": "No published frozen trace"
+    },
+    {
+      "task": "pyts-colorsys-rgb-to-hsv",
+      "reason": "No published frozen trace"
+    },
+    {
+      "task": "pyts-fractions-round-to-figures",
+      "reason": "No published frozen trace"
+    }
+  ],
+  "rows": [
+    {
+      "task": "tsgo-datefns-differenceincalendardays",
+      "arm": "baseline",
+      "publicRunId": "c3306f7f-6d8e-456a-8f33-4b3954265030",
+      "candidateSha256": "2fc069c181f92aa587b05df29a994492ef193e39302567b884adfcf46df458dd",
+      "historical": {
+        "atParity": false,
+        "replayed": 272,
+        "divergences": 206,
+        "nondeterminism": 0
+      },
+      "cliExit": 3,
+      "rewa": {
+        "status": "incomplete",
+        "reasons": [
+          "invocation"
+        ],
+        "counts": {
+          "run": 272,
+          "passed": 66,
+          "failed": 0,
+          "excluded": 0,
+          "unrecordable": 0,
+          "byClass": {
+            "invocation": 206,
+            "wire-type": 0,
+            "error-map": 0,
+            "port-behavior": 0,
+            "out-of-contract": 0,
+            "oracle": 0
+          }
+        },
+        "sourceFileSha256": "29f697e15ccbb77a4330dc957d0758241fe72d96d8bb9208158d1bbecf269918",
+        "policySha256": "0052c5d7a58f77f4d608a52bc155670218e69836fa8fa9801f2f70cc4e71d4ff",
+        "toolchain": {
+          "node": "v22.23.5",
+          "go": "go version go1.27.4 windows/amd64"
+        },
+        "engine": {
+          "verdict": "failed",
+          "replayed": 272,
+          "divergences": 206,
+          "nondeterminism": 0
+        }
+      }
+    },
+    {
+      "task": "tsgo-datefns-differenceincalendardays",
+      "arm": "toolkit",
+      "publicRunId": "1c002033-cb8d-496d-a8c1-b31a792c2572",
+      "candidateSha256": "a67b8cb87b0bfb8c0b09de337c122da3c0cfeeacd05d8fc2cc70000544f56176",
+      "historical": {
+        "atParity": true,
+        "replayed": 272,
+        "divergences": 0,
+        "nondeterminism": 0
+      },
+      "cliExit": 0,
+      "rewa": {
+        "status": "passed",
+        "reasons": [],
+        "counts": {
+          "run": 272,
+          "passed": 272,
+          "failed": 0,
+          "excluded": 0,
+          "unrecordable": 0,
+          "byClass": {
+            "invocation": 0,
+            "wire-type": 0,
+            "error-map": 0,
+            "port-behavior": 0,
+            "out-of-contract": 0,
+            "oracle": 0
+          }
+        },
+        "sourceFileSha256": "29f697e15ccbb77a4330dc957d0758241fe72d96d8bb9208158d1bbecf269918",
+        "policySha256": "0052c5d7a58f77f4d608a52bc155670218e69836fa8fa9801f2f70cc4e71d4ff",
+        "toolchain": {
+          "node": "v22.23.5",
+          "go": "go version go1.27.4 windows/amd64"
+        },
+        "engine": {
+          "verdict": "parity",
+          "replayed": 272,
+          "divergences": 0,
+          "nondeterminism": 0
+        }
+      }
+    },
+    {
+      "task": "tsgo-datefns-getdecade",
+      "arm": "baseline",
+      "publicRunId": "62c4e4b3-6d53-4f42-bf47-12163417afa9",
+      "candidateSha256": "aa074de37f198eb7d3b2f475bbcbf89f0fcb73cff2f1d917090ef08b414139b8",
+      "historical": {
+        "atParity": true,
+        "replayed": 184,
+        "divergences": 0,
+        "nondeterminism": 0
+      },
+      "cliExit": 0,
+      "rewa": {
+        "status": "passed",
+        "reasons": [],
+        "counts": {
+          "run": 184,
+          "passed": 184,
+          "failed": 0,
+          "excluded": 0,
+          "unrecordable": 0,
+          "byClass": {
+            "invocation": 0,
+            "wire-type": 0,
+            "error-map": 0,
+            "port-behavior": 0,
+            "out-of-contract": 0,
+            "oracle": 0
+          }
+        },
+        "sourceFileSha256": "4b527a7d6b01c5f6d83d90611bfe4012517a1cee4484d95c8697517514fc32d1",
+        "policySha256": "0052c5d7a58f77f4d608a52bc155670218e69836fa8fa9801f2f70cc4e71d4ff",
+        "toolchain": {
+          "node": "v22.23.5",
+          "go": "go version go1.27.4 windows/amd64"
+        },
+        "engine": {
+          "verdict": "parity",
+          "replayed": 184,
+          "divergences": 0,
+          "nondeterminism": 0
+        }
+      }
+    },
+    {
+      "task": "tsgo-datefns-getdecade",
+      "arm": "toolkit",
+      "publicRunId": "daa7df5c-93c4-4de5-ba2a-38e4c2279e3a",
+      "candidateSha256": "12741f4d9d74cc894b10b0c3d6febb5e05947e92025624f8d5bf905c4f8242b1",
+      "historical": {
+        "atParity": true,
+        "replayed": 184,
+        "divergences": 0,
+        "nondeterminism": 0
+      },
+      "cliExit": 0,
+      "rewa": {
+        "status": "passed",
+        "reasons": [],
+        "counts": {
+          "run": 184,
+          "passed": 184,
+          "failed": 0,
+          "excluded": 0,
+          "unrecordable": 0,
+          "byClass": {
+            "invocation": 0,
+            "wire-type": 0,
+            "error-map": 0,
+            "port-behavior": 0,
+            "out-of-contract": 0,
+            "oracle": 0
+          }
+        },
+        "sourceFileSha256": "4b527a7d6b01c5f6d83d90611bfe4012517a1cee4484d95c8697517514fc32d1",
+        "policySha256": "0052c5d7a58f77f4d608a52bc155670218e69836fa8fa9801f2f70cc4e71d4ff",
+        "toolchain": {
+          "node": "v22.23.5",
+          "go": "go version go1.27.4 windows/amd64"
+        },
+        "engine": {
+          "verdict": "parity",
+          "replayed": 184,
+          "divergences": 0,
+          "nondeterminism": 0
+        }
+      }
+    },
+    {
+      "task": "tsgo-datefns-roundtonearestminutes",
+      "arm": "baseline",
+      "publicRunId": "bed16d3e-2dcf-4b84-8653-ef11c399040e",
+      "candidateSha256": "cb21a483701eb6f7e501874f28eccd88903df7279d296cff954f154a7579e96d",
+      "historical": {
+        "atParity": false,
+        "replayed": 138,
+        "divergences": 69,
+        "nondeterminism": 0
+      },
+      "cliExit": 1,
+      "rewa": {
+        "status": "failed",
+        "reasons": [
+          "divergence",
+          "unrecordable"
+        ],
+        "counts": {
+          "run": 138,
+          "passed": 69,
+          "failed": 69,
+          "excluded": 0,
+          "unrecordable": 108,
+          "byClass": {
+            "invocation": 0,
+            "wire-type": 0,
+            "error-map": 0,
+            "port-behavior": 69,
+            "out-of-contract": 0,
+            "oracle": 0
+          }
+        },
+        "sourceFileSha256": "43ab9fb63743ede2988f6e8384aaf6a1ef316e759585637b700f1649d4ccc495",
+        "policySha256": "0052c5d7a58f77f4d608a52bc155670218e69836fa8fa9801f2f70cc4e71d4ff",
+        "toolchain": {
+          "node": "v22.23.5",
+          "go": "go version go1.27.4 windows/amd64"
+        },
+        "engine": {
+          "verdict": "failed",
+          "replayed": 138,
+          "divergences": 69,
+          "nondeterminism": 0
+        }
+      }
+    },
+    {
+      "task": "tsgo-datefns-roundtonearestminutes",
+      "arm": "toolkit",
+      "publicRunId": "870f333b-9e1f-4f9b-9545-4f0688fb4dad",
+      "candidateSha256": "51ade666ae5513a7279d6aab2e4d0bc938362ee4d84412ddfd7b63abc5f49f24",
+      "historical": {
+        "atParity": true,
+        "replayed": 138,
+        "divergences": 0,
+        "nondeterminism": 0
+      },
+      "cliExit": 3,
+      "rewa": {
+        "status": "incomplete",
+        "reasons": [
+          "unrecordable"
+        ],
+        "counts": {
+          "run": 138,
+          "passed": 138,
+          "failed": 0,
+          "excluded": 0,
+          "unrecordable": 108,
+          "byClass": {
+            "invocation": 0,
+            "wire-type": 0,
+            "error-map": 0,
+            "port-behavior": 0,
+            "out-of-contract": 0,
+            "oracle": 0
+          }
+        },
+        "sourceFileSha256": "43ab9fb63743ede2988f6e8384aaf6a1ef316e759585637b700f1649d4ccc495",
+        "policySha256": "0052c5d7a58f77f4d608a52bc155670218e69836fa8fa9801f2f70cc4e71d4ff",
+        "toolchain": {
+          "node": "v22.23.5",
+          "go": "go version go1.27.4 windows/amd64"
+        },
+        "engine": {
+          "verdict": "parity",
+          "replayed": 138,
+          "divergences": 0,
+          "nondeterminism": 0
+        }
+      }
+    },
+    {
+      "task": "pygo-calendar-leapdays",
+      "arm": "baseline",
+      "publicRunId": "e1443656-96e7-4cd0-9aa2-a7e787daf46c",
+      "candidateSha256": "b58f21f23619b3e6dbd83a8750c03cad943183a90ea16bad968e3f8fc82f8e88",
+      "historical": {
+        "atParity": false,
+        "replayed": 250,
+        "divergences": 224,
+        "nondeterminism": 0
+      },
+      "cliExit": 3,
+      "rewa": {
+        "status": "incomplete",
+        "reasons": [
+          "invocation"
+        ],
+        "counts": {
+          "run": 250,
+          "passed": 26,
+          "failed": 0,
+          "excluded": 0,
+          "unrecordable": 0,
+          "byClass": {
+            "invocation": 224,
+            "wire-type": 0,
+            "error-map": 0,
+            "port-behavior": 0,
+            "out-of-contract": 0,
+            "oracle": 0
+          }
+        },
+        "sourceFileSha256": "15381db10181f2183483c912827181c55cac71ca752b02c05574155f0b0bce92",
+        "policySha256": "0052c5d7a58f77f4d608a52bc155670218e69836fa8fa9801f2f70cc4e71d4ff",
+        "toolchain": {
+          "python": "Python 3.15.2",
+          "go": "go version go1.27.4 windows/amd64"
+        },
+        "engine": {
+          "verdict": "failed",
+          "replayed": 250,
+          "divergences": 224,
+          "nondeterminism": 0
+        }
+      }
+    },
+    {
+      "task": "pygo-calendar-leapdays",
+      "arm": "toolkit",
+      "publicRunId": "562f3e21-5a2d-4b0c-b27c-d1fd5c007c10",
+      "candidateSha256": "653b919712e71edc19b8317567842e25ed8eea4bd807552aff464d180cc6e7bd",
+      "historical": {
+        "atParity": false,
+        "replayed": 250,
+        "divergences": 224,
+        "nondeterminism": 0
+      },
+      "cliExit": 3,
+      "rewa": {
+        "status": "incomplete",
+        "reasons": [
+          "invocation"
+        ],
+        "counts": {
+          "run": 250,
+          "passed": 26,
+          "failed": 0,
+          "excluded": 0,
+          "unrecordable": 0,
+          "byClass": {
+            "invocation": 224,
+            "wire-type": 0,
+            "error-map": 0,
+            "port-behavior": 0,
+            "out-of-contract": 0,
+            "oracle": 0
+          }
+        },
+        "sourceFileSha256": "15381db10181f2183483c912827181c55cac71ca752b02c05574155f0b0bce92",
+        "policySha256": "0052c5d7a58f77f4d608a52bc155670218e69836fa8fa9801f2f70cc4e71d4ff",
+        "toolchain": {
+          "python": "Python 3.15.2",
+          "go": "go version go1.27.4 windows/amd64"
+        },
+        "engine": {
+          "verdict": "failed",
+          "replayed": 250,
+          "divergences": 224,
+          "nondeterminism": 0
+        }
+      }
+    },
+    {
+      "task": "pygo-calendar-monthrange",
+      "arm": "baseline",
+      "publicRunId": "823cb5cf-ec58-4269-9452-481bfeffb7aa",
+      "candidateSha256": "51f793963f6e250f8ea8357c976f8c29a19aa8fc92ca17f4d51e0c9148b6b3b3",
+      "historical": {
+        "atParity": false,
+        "replayed": 254,
+        "divergences": 244,
+        "nondeterminism": 0
+      },
+      "cliExit": 1,
+      "rewa": {
+        "status": "failed",
+        "reasons": [
+          "divergence",
+          "invocation"
+        ],
+        "counts": {
+          "run": 254,
+          "passed": 10,
+          "failed": 20,
+          "excluded": 0,
+          "unrecordable": 0,
+          "byClass": {
+            "invocation": 224,
+            "wire-type": 0,
+            "error-map": 20,
+            "port-behavior": 0,
+            "out-of-contract": 0,
+            "oracle": 0
+          }
+        },
+        "sourceFileSha256": "15381db10181f2183483c912827181c55cac71ca752b02c05574155f0b0bce92",
+        "policySha256": "0052c5d7a58f77f4d608a52bc155670218e69836fa8fa9801f2f70cc4e71d4ff",
+        "toolchain": {
+          "python": "Python 3.15.2",
+          "go": "go version go1.27.4 windows/amd64"
+        },
+        "engine": {
+          "verdict": "failed",
+          "replayed": 254,
+          "divergences": 244,
+          "nondeterminism": 0
+        }
+      }
+    },
+    {
+      "task": "pygo-calendar-monthrange",
+      "arm": "toolkit",
+      "publicRunId": "f3d0097f-3fbd-4477-83ef-9160f81818e1",
+      "candidateSha256": "b37e83b2bd96cdf552f4ae8ef215b8eb2707043710f4be8573f628ce01f6bc69",
+      "historical": {
+        "atParity": false,
+        "replayed": 254,
+        "divergences": 244,
+        "nondeterminism": 0
+      },
+      "cliExit": 1,
+      "rewa": {
+        "status": "failed",
+        "reasons": [
+          "divergence",
+          "invocation"
+        ],
+        "counts": {
+          "run": 254,
+          "passed": 10,
+          "failed": 20,
+          "excluded": 0,
+          "unrecordable": 0,
+          "byClass": {
+            "invocation": 224,
+            "wire-type": 0,
+            "error-map": 20,
+            "port-behavior": 0,
+            "out-of-contract": 0,
+            "oracle": 0
+          }
+        },
+        "sourceFileSha256": "15381db10181f2183483c912827181c55cac71ca752b02c05574155f0b0bce92",
+        "policySha256": "0052c5d7a58f77f4d608a52bc155670218e69836fa8fa9801f2f70cc4e71d4ff",
+        "toolchain": {
+          "python": "Python 3.15.2",
+          "go": "go version go1.27.4 windows/amd64"
+        },
+        "engine": {
+          "verdict": "failed",
+          "replayed": 254,
+          "divergences": 244,
+          "nondeterminism": 0
+        }
+      }
+    },
+    {
+      "task": "pygo-colorsys-rgb-to-hls",
+      "arm": "baseline",
+      "publicRunId": "e6f2d49b-3477-44a7-8bd5-79ad8c3d36b0",
+      "candidateSha256": "58cd3a53c78fa284e6706645891bb0f06aed775a4d11215996dbd920d99e3eea",
+      "historical": {
+        "atParity": false,
+        "replayed": 380,
+        "divergences": 304,
+        "nondeterminism": 0
+      },
+      "cliExit": 3,
+      "rewa": {
+        "status": "incomplete",
+        "reasons": [
+          "invocation"
+        ],
+        "counts": {
+          "run": 380,
+          "passed": 76,
+          "failed": 0,
+          "excluded": 0,
+          "unrecordable": 0,
+          "byClass": {
+            "invocation": 304,
+            "wire-type": 0,
+            "error-map": 0,
+            "port-behavior": 0,
+            "out-of-contract": 0,
+            "oracle": 0
+          }
+        },
+        "sourceFileSha256": "5ae02ba4a715f9e9d3358acdd2cd6fe6e0be347fe84e648dba7864a5ffc71ea2",
+        "policySha256": "0052c5d7a58f77f4d608a52bc155670218e69836fa8fa9801f2f70cc4e71d4ff",
+        "toolchain": {
+          "python": "Python 3.15.2",
+          "go": "go version go1.27.4 windows/amd64"
+        },
+        "engine": {
+          "verdict": "failed",
+          "replayed": 380,
+          "divergences": 304,
+          "nondeterminism": 0
+        }
+      }
+    },
+    {
+      "task": "pygo-colorsys-rgb-to-hls",
+      "arm": "toolkit",
+      "publicRunId": "e1858ec9-e8a3-46f2-9149-730991c92972",
+      "candidateSha256": "75a527cd5d6ca53dfc07b19d584de1f758eb339c10b084852985b55d28f67e22",
+      "historical": {
+        "atParity": true,
+        "replayed": 380,
+        "divergences": 0,
+        "nondeterminism": 0
+      },
+      "cliExit": 0,
+      "rewa": {
+        "status": "passed",
+        "reasons": [],
+        "counts": {
+          "run": 380,
+          "passed": 380,
+          "failed": 0,
+          "excluded": 0,
+          "unrecordable": 0,
+          "byClass": {
+            "invocation": 0,
+            "wire-type": 0,
+            "error-map": 0,
+            "port-behavior": 0,
+            "out-of-contract": 0,
+            "oracle": 0
+          }
+        },
+        "sourceFileSha256": "5ae02ba4a715f9e9d3358acdd2cd6fe6e0be347fe84e648dba7864a5ffc71ea2",
+        "policySha256": "0052c5d7a58f77f4d608a52bc155670218e69836fa8fa9801f2f70cc4e71d4ff",
+        "toolchain": {
+          "python": "Python 3.15.2",
+          "go": "go version go1.27.4 windows/amd64"
+        },
+        "engine": {
+          "verdict": "parity",
+          "replayed": 380,
+          "divergences": 0,
+          "nondeterminism": 0
+        }
+      }
+    },
+    {
+      "task": "jsts-ms-parse",
+      "arm": "baseline",
+      "publicRunId": "c358c6fa-09bc-4c6b-9ced-030aff4f544a",
+      "candidateSha256": "012f39c46e36c684bf63b36a50abd928c3b29e9024b4d98c212d65e11367b487",
+      "historical": {
+        "atParity": true,
+        "replayed": 186,
+        "divergences": 0,
+        "nondeterminism": 0
+      },
+      "cliExit": 0,
+      "rewa": {
+        "status": "passed",
+        "reasons": [],
+        "counts": {
+          "run": 186,
+          "passed": 186,
+          "failed": 0,
+          "excluded": 0,
+          "unrecordable": 0,
+          "byClass": {
+            "invocation": 0,
+            "wire-type": 0,
+            "error-map": 0,
+            "port-behavior": 0,
+            "out-of-contract": 0,
+            "oracle": 0
+          }
+        },
+        "sourceFileSha256": "e41b0a0db63d3acce26a4af1b4e6add65126ac7724a52f0de0bb56961fb3923e",
+        "policySha256": "0052c5d7a58f77f4d608a52bc155670218e69836fa8fa9801f2f70cc4e71d4ff",
+        "toolchain": {
+          "node": "v22.23.5",
+          "tsc": "Version 5.9.3"
+        },
+        "engine": {
+          "verdict": "parity",
+          "replayed": 186,
+          "divergences": 0,
+          "nondeterminism": 0
+        }
+      }
+    },
+    {
+      "task": "jsts-ms-parse",
+      "arm": "toolkit",
+      "publicRunId": "23dfe4b8-6193-46f6-8b29-7ec8b58fe0e4",
+      "candidateSha256": "ce44abc607deeb20d33cf5a23fed3f600cb03dff92486729e16e8af66f2d71c5",
+      "historical": {
+        "atParity": true,
+        "replayed": 186,
+        "divergences": 0,
+        "nondeterminism": 0
+      },
+      "cliExit": 0,
+      "rewa": {
+        "status": "passed",
+        "reasons": [],
+        "counts": {
+          "run": 186,
+          "passed": 186,
+          "failed": 0,
+          "excluded": 0,
+          "unrecordable": 0,
+          "byClass": {
+            "invocation": 0,
+            "wire-type": 0,
+            "error-map": 0,
+            "port-behavior": 0,
+            "out-of-contract": 0,
+            "oracle": 0
+          }
+        },
+        "sourceFileSha256": "e41b0a0db63d3acce26a4af1b4e6add65126ac7724a52f0de0bb56961fb3923e",
+        "policySha256": "0052c5d7a58f77f4d608a52bc155670218e69836fa8fa9801f2f70cc4e71d4ff",
+        "toolchain": {
+          "node": "v22.23.5",
+          "tsc": "Version 5.9.3"
+        },
+        "engine": {
+          "verdict": "parity",
+          "replayed": 186,
+          "divergences": 0,
+          "nondeterminism": 0
+        }
+      }
+    },
+    {
+      "task": "jsts-prettyms-prettymilliseconds",
+      "arm": "baseline",
+      "publicRunId": "ba0511ed-9799-43bb-88ce-5e058eae6d29",
+      "candidateSha256": "1f66573626276c9715eb58a0295e914834943342975d784f92e8b3eb7c5194a8",
+      "historical": {
+        "atParity": true,
+        "replayed": 252,
+        "divergences": 0,
+        "nondeterminism": 0
+      },
+      "cliExit": 0,
+      "rewa": {
+        "status": "passed",
+        "reasons": [],
+        "counts": {
+          "run": 252,
+          "passed": 252,
+          "failed": 0,
+          "excluded": 0,
+          "unrecordable": 0,
+          "byClass": {
+            "invocation": 0,
+            "wire-type": 0,
+            "error-map": 0,
+            "port-behavior": 0,
+            "out-of-contract": 0,
+            "oracle": 0
+          }
+        },
+        "sourceFileSha256": "6fe448feb9d212517da63a20b777a1865ed6b4b34434ea7396323f8608b21ee9",
+        "policySha256": "0052c5d7a58f77f4d608a52bc155670218e69836fa8fa9801f2f70cc4e71d4ff",
+        "toolchain": {
+          "node": "v22.23.5",
+          "tsc": "Version 5.9.3"
+        },
+        "engine": {
+          "verdict": "parity",
+          "replayed": 252,
+          "divergences": 0,
+          "nondeterminism": 0
+        }
+      }
+    },
+    {
+      "task": "jsts-prettyms-prettymilliseconds",
+      "arm": "toolkit",
+      "publicRunId": "4fbe66ac-a9fa-4aab-ad1b-c06de473c402",
+      "candidateSha256": "4d2c61ba2ecb7ecaccb2efa7210a87e3cb40c4562074df0ea1a3504ed9da26c9",
+      "historical": {
+        "atParity": true,
+        "replayed": 252,
+        "divergences": 0,
+        "nondeterminism": 0
+      },
+      "cliExit": 0,
+      "rewa": {
+        "status": "passed",
+        "reasons": [],
+        "counts": {
+          "run": 252,
+          "passed": 252,
+          "failed": 0,
+          "excluded": 0,
+          "unrecordable": 0,
+          "byClass": {
+            "invocation": 0,
+            "wire-type": 0,
+            "error-map": 0,
+            "port-behavior": 0,
+            "out-of-contract": 0,
+            "oracle": 0
+          }
+        },
+        "sourceFileSha256": "6fe448feb9d212517da63a20b777a1865ed6b4b34434ea7396323f8608b21ee9",
+        "policySha256": "0052c5d7a58f77f4d608a52bc155670218e69836fa8fa9801f2f70cc4e71d4ff",
+        "toolchain": {
+          "node": "v22.23.5",
+          "tsc": "Version 5.9.3"
+        },
+        "engine": {
+          "verdict": "parity",
+          "replayed": 252,
+          "divergences": 0,
+          "nondeterminism": 0
+        }
+      }
+    },
+    {
+      "task": "jsts-moment-absfloor",
+      "arm": "baseline",
+      "publicRunId": "5107da2b-30b7-42f5-9111-57e7e6adc60c",
+      "candidateSha256": "df8057000fe97abd97aa20d6d77349573bbeb8d299a4300939fad8d6c6928490",
+      "historical": {
+        "atParity": true,
+        "replayed": 228,
+        "divergences": 0,
+        "nondeterminism": 0
+      },
+      "cliExit": 0,
+      "rewa": {
+        "status": "passed",
+        "reasons": [],
+        "counts": {
+          "run": 228,
+          "passed": 228,
+          "failed": 0,
+          "excluded": 0,
+          "unrecordable": 0,
+          "byClass": {
+            "invocation": 0,
+            "wire-type": 0,
+            "error-map": 0,
+            "port-behavior": 0,
+            "out-of-contract": 0,
+            "oracle": 0
+          }
+        },
+        "sourceFileSha256": "f56477ea96118edf2e8f189d8d89a240ac50a9388e08237e6613de89fbe59a7a",
+        "policySha256": "0052c5d7a58f77f4d608a52bc155670218e69836fa8fa9801f2f70cc4e71d4ff",
+        "toolchain": {
+          "node": "v22.23.5",
+          "tsc": "Version 5.9.3"
+        },
+        "engine": {
+          "verdict": "parity",
+          "replayed": 228,
+          "divergences": 0,
+          "nondeterminism": 0
+        }
+      }
+    },
+    {
+      "task": "jsts-moment-absfloor",
+      "arm": "toolkit",
+      "publicRunId": "a5a1a919-1d94-4ad1-8543-3db9e59adaf0",
+      "candidateSha256": "5b65a546fd9a629cef81c3f66ccfeef6ce25063c0539d34a6d544dcf04447202",
+      "historical": {
+        "atParity": true,
+        "replayed": 228,
+        "divergences": 0,
+        "nondeterminism": 0
+      },
+      "cliExit": 0,
+      "rewa": {
+        "status": "passed",
+        "reasons": [],
+        "counts": {
+          "run": 228,
+          "passed": 228,
+          "failed": 0,
+          "excluded": 0,
+          "unrecordable": 0,
+          "byClass": {
+            "invocation": 0,
+            "wire-type": 0,
+            "error-map": 0,
+            "port-behavior": 0,
+            "out-of-contract": 0,
+            "oracle": 0
+          }
+        },
+        "sourceFileSha256": "f56477ea96118edf2e8f189d8d89a240ac50a9388e08237e6613de89fbe59a7a",
+        "policySha256": "0052c5d7a58f77f4d608a52bc155670218e69836fa8fa9801f2f70cc4e71d4ff",
+        "toolchain": {
+          "node": "v22.23.5",
+          "tsc": "Version 5.9.3"
+        },
+        "engine": {
+          "verdict": "parity",
+          "replayed": 228,
+          "divergences": 0,
+          "nondeterminism": 0
+        }
+      }
+    },
+    {
+      "task": "pyts-colorsys-hsv-to-rgb",
+      "arm": "baseline",
+      "publicRunId": "47522bdc-dd8f-48e7-8ea0-51d5285bf52b",
+      "candidateSha256": "e9f228b09049702bdf9aa8ddebb6a013adfc2bd29241a4fed290303cb48cb72b",
+      "historical": {
+        "atParity": false,
+        "replayed": 356,
+        "divergences": 114,
+        "nondeterminism": 0
+      },
+      "cliExit": 1,
+      "rewa": {
+        "status": "failed",
+        "reasons": [
+          "divergence",
+          "oracle"
+        ],
+        "counts": {
+          "run": 356,
+          "passed": 230,
+          "failed": 114,
+          "excluded": 0,
+          "unrecordable": 0,
+          "byClass": {
+            "invocation": 0,
+            "wire-type": 108,
+            "error-map": 6,
+            "port-behavior": 0,
+            "out-of-contract": 0,
+            "oracle": 12
+          }
+        },
+        "sourceFileSha256": "5ae02ba4a715f9e9d3358acdd2cd6fe6e0be347fe84e648dba7864a5ffc71ea2",
+        "policySha256": "0052c5d7a58f77f4d608a52bc155670218e69836fa8fa9801f2f70cc4e71d4ff",
+        "toolchain": {
+          "python": "Python 3.15.2",
+          "node": "v22.23.5",
+          "tsc": "Version 5.9.3"
+        },
+        "engine": {
+          "verdict": "failed",
+          "replayed": 356,
+          "divergences": 126,
+          "nondeterminism": 0
+        }
+      }
+    },
+    {
+      "task": "pyts-colorsys-hsv-to-rgb",
+      "arm": "toolkit",
+      "publicRunId": "35fd43fb-67e5-4cfb-9dac-e800f3efab45",
+      "candidateSha256": "ec2c6eb5429f4fb88c584977a2ae08c7429ccfbf2e58a05f9e531d52c2f95620",
+      "historical": {
+        "atParity": false,
+        "replayed": 356,
+        "divergences": 114,
+        "nondeterminism": 0
+      },
+      "cliExit": 1,
+      "rewa": {
+        "status": "failed",
+        "reasons": [
+          "divergence",
+          "oracle"
+        ],
+        "counts": {
+          "run": 356,
+          "passed": 230,
+          "failed": 114,
+          "excluded": 0,
+          "unrecordable": 0,
+          "byClass": {
+            "invocation": 0,
+            "wire-type": 108,
+            "error-map": 6,
+            "port-behavior": 0,
+            "out-of-contract": 0,
+            "oracle": 12
+          }
+        },
+        "sourceFileSha256": "5ae02ba4a715f9e9d3358acdd2cd6fe6e0be347fe84e648dba7864a5ffc71ea2",
+        "policySha256": "0052c5d7a58f77f4d608a52bc155670218e69836fa8fa9801f2f70cc4e71d4ff",
+        "toolchain": {
+          "python": "Python 3.15.2",
+          "node": "v22.23.5",
+          "tsc": "Version 5.9.3"
+        },
+        "engine": {
+          "verdict": "failed",
+          "replayed": 356,
+          "divergences": 126,
+          "nondeterminism": 0
+        }
+      }
+    },
+    {
+      "task": "pyts-pydatetime-check-date-fields",
+      "arm": "baseline",
+      "publicRunId": "52b62cc8-69df-429f-9f11-3433d255ffa3",
+      "candidateSha256": "75fde6d80933710a3a25b681798cc322ffa7255cb390434e2bcf1000acc046b3",
+      "historical": {
+        "atParity": false,
+        "replayed": 356,
+        "divergences": 20,
+        "nondeterminism": 0
+      },
+      "cliExit": 1,
+      "rewa": {
+        "status": "failed",
+        "reasons": [
+          "divergence",
+          "oracle"
+        ],
+        "counts": {
+          "run": 356,
+          "passed": 324,
+          "failed": 20,
+          "excluded": 0,
+          "unrecordable": 0,
+          "byClass": {
+            "invocation": 0,
+            "wire-type": 0,
+            "error-map": 14,
+            "port-behavior": 6,
+            "out-of-contract": 0,
+            "oracle": 12
+          }
+        },
+        "sourceFileSha256": "1e5119ec7f7303c64010cca44dc7fa2f699168311a977270bb7b41c91206c050",
+        "policySha256": "0052c5d7a58f77f4d608a52bc155670218e69836fa8fa9801f2f70cc4e71d4ff",
+        "toolchain": {
+          "python": "Python 3.15.2",
+          "node": "v22.23.5",
+          "tsc": "Version 5.9.3"
+        },
+        "engine": {
+          "verdict": "failed",
+          "replayed": 356,
+          "divergences": 32,
+          "nondeterminism": 0
+        }
+      }
+    },
+    {
+      "task": "pyts-pydatetime-check-date-fields",
+      "arm": "toolkit",
+      "publicRunId": "c8c8bb74-fca5-4ccd-9b94-8088b451cfd3",
+      "candidateSha256": "d590abeca877feb1de752cf4218bf44e23795c0c6048246174d0478b468e93cc",
+      "historical": {
+        "atParity": false,
+        "replayed": 356,
+        "divergences": 18,
+        "nondeterminism": 0
+      },
+      "cliExit": 1,
+      "rewa": {
+        "status": "failed",
+        "reasons": [
+          "divergence",
+          "oracle"
+        ],
+        "counts": {
+          "run": 356,
+          "passed": 326,
+          "failed": 18,
+          "excluded": 0,
+          "unrecordable": 0,
+          "byClass": {
+            "invocation": 0,
+            "wire-type": 0,
+            "error-map": 12,
+            "port-behavior": 6,
+            "out-of-contract": 0,
+            "oracle": 12
+          }
+        },
+        "sourceFileSha256": "1e5119ec7f7303c64010cca44dc7fa2f699168311a977270bb7b41c91206c050",
+        "policySha256": "0052c5d7a58f77f4d608a52bc155670218e69836fa8fa9801f2f70cc4e71d4ff",
+        "toolchain": {
+          "python": "Python 3.15.2",
+          "node": "v22.23.5",
+          "tsc": "Version 5.9.3"
+        },
+        "engine": {
+          "verdict": "failed",
+          "replayed": 356,
+          "divergences": 30,
+          "nondeterminism": 0
+        }
+      }
+    },
+    {
+      "task": "pyts-pydatetime-days-before-year",
+      "arm": "baseline",
+      "publicRunId": "9fd620bc-c356-4e60-b508-34c4c6d6c76c",
+      "candidateSha256": "f93a349a0c24d5242614a005df0d2431943e649e4c4caa46afc608b3bafe8079",
+      "historical": {
+        "atParity": false,
+        "replayed": 252,
+        "divergences": 10,
+        "nondeterminism": 0
+      },
+      "cliExit": 1,
+      "rewa": {
+        "status": "failed",
+        "reasons": [
+          "divergence",
+          "oracle"
+        ],
+        "counts": {
+          "run": 252,
+          "passed": 238,
+          "failed": 10,
+          "excluded": 0,
+          "unrecordable": 0,
+          "byClass": {
+            "invocation": 0,
+            "wire-type": 10,
+            "error-map": 0,
+            "port-behavior": 0,
+            "out-of-contract": 0,
+            "oracle": 4
+          }
+        },
+        "sourceFileSha256": "1e5119ec7f7303c64010cca44dc7fa2f699168311a977270bb7b41c91206c050",
+        "policySha256": "0052c5d7a58f77f4d608a52bc155670218e69836fa8fa9801f2f70cc4e71d4ff",
+        "toolchain": {
+          "python": "Python 3.15.2",
+          "node": "v22.23.5",
+          "tsc": "Version 5.9.3"
+        },
+        "engine": {
+          "verdict": "failed",
+          "replayed": 252,
+          "divergences": 14,
+          "nondeterminism": 0
+        }
+      }
+    },
+    {
+      "task": "pyts-pydatetime-days-before-year",
+      "arm": "toolkit",
+      "publicRunId": "741815e1-cacc-4e6d-b33a-ea91ccaf15c0",
+      "candidateSha256": "02caa81c4d64e312e3d71c229028f1116b8d1de71e6d02018a4d28362fca65c5",
+      "historical": {
+        "atParity": false,
+        "replayed": 252,
+        "divergences": 10,
+        "nondeterminism": 0
+      },
+      "cliExit": 1,
+      "rewa": {
+        "status": "failed",
+        "reasons": [
+          "divergence",
+          "oracle"
+        ],
+        "counts": {
+          "run": 252,
+          "passed": 238,
+          "failed": 10,
+          "excluded": 0,
+          "unrecordable": 0,
+          "byClass": {
+            "invocation": 0,
+            "wire-type": 10,
+            "error-map": 0,
+            "port-behavior": 0,
+            "out-of-contract": 0,
+            "oracle": 4
+          }
+        },
+        "sourceFileSha256": "1e5119ec7f7303c64010cca44dc7fa2f699168311a977270bb7b41c91206c050",
+        "policySha256": "0052c5d7a58f77f4d608a52bc155670218e69836fa8fa9801f2f70cc4e71d4ff",
+        "toolchain": {
+          "python": "Python 3.15.2",
+          "node": "v22.23.5",
+          "tsc": "Version 5.9.3"
+        },
+        "engine": {
+          "verdict": "failed",
+          "replayed": 252,
+          "divergences": 14,
+          "nondeterminism": 0
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,2993 @@
+{
+  "metadata": {
+    "startedUtc": "2026-12-11T17:39:34.603Z",
+    "finishedUtc": "2026-12-11T17:41:12.903Z",
+    "source": "a9739fb3e5384a810e90d7376446f6d84ecc5029",
+    "head": "35798c5b290ea9071bbd99882875097bfbc6adcf",
+    "node": "v22.23.5",
+    "os": [
+      "win32",
+      "10.0.26300",
+      "x64"
+    ],
+    "seed": 391720163,
+    "repetitions": 4,
+    "preregistrationSha256": "dc70d9ec122bb23f471936769a1faaf28963e4d0fca464f7cdcf1dfd6620c2c9",
+    "runnerSha256": "c0989a6658572ef53f04903231861ddd1bb4321151868deb98d0870ec765bf8c",
+    "registeredRunner": true,
+    "cliSha256": "3bf31af350e8196776a61497a787175ed087c50e6363f50b3c81e35bb7089477",
+    "relateVersion": "1.6.0",
+    "stores": {
+      "nodes": 35,
+      "edges": 46,
+      "relateBytes": 86016,
+      "flatBytes": 28052
+    }
+  },
+  "cases": 12,
+  "pairedAgreements": 48,
+  "pairedTotal": 48,
+  "summary": {
+    "relate": {
+      "firstRoundCorrect": 12,
+      "correct": 48,
+      "firstActionCorrect": 44,
+      "firstActionTotal": 44,
+      "wrongAlerts": 0,
+      "total": 48,
+      "wallMs": {
+        "min": 826.49,
+        "median": 1023.28,
+        "max": 1364.9
+      },
+      "stdoutBytes": {
+        "min": 0,
+        "median": 4180,
+        "max": 6510
+      },
+      "actionBytes": {
+        "min": 2,
+        "median": 1018,
+        "max": 2912
+      }
+    },
+    "flat": {
+      "firstRoundCorrect": 12,
+      "correct": 48,
+      "firstActionCorrect": 44,
+      "firstActionTotal": 44,
+      "wrongAlerts": 0,
+      "total": 48,
+      "wallMs": {
+        "min": 768.5,
+        "median": 969.36,
+        "max": 1496.94
+      },
+      "stdoutBytes": {
+        "min": 0,
+        "median": 4178,
+        "max": 6508
+      },
+      "actionBytes": {
+        "min": 2,
+        "median": 1018,
+        "max": 2912
+      }
+    }
+  },
+  "byCase": {
+    "format-current-year1": {
+      "relate": {
+        "min": 935.03,
+        "median": 1083.39,
+        "max": 1351.49
+      },
+      "flat": {
+        "min": 928.56,
+        "median": 1081.76,
+        "max": 1496.94
+      }
+    },
+    "format-legacy-both": {
+      "relate": {
+        "min": 826.49,
+        "median": 881.26,
+        "max": 1017.86
+      },
+      "flat": {
+        "min": 773.5,
+        "median": 916.94,
+        "max": 1032.48
+      }
+    },
+    "format-fixed-open-oracle": {
+      "relate": {
+        "min": 920.33,
+        "median": 1043.58,
+        "max": 1129.79
+      },
+      "flat": {
+        "min": 864.91,
+        "median": 1018.02,
+        "max": 1163.86
+      }
+    },
+    "lightformat-throwing-boundary": {
+      "relate": {
+        "min": 985.83,
+        "median": 1049.32,
+        "max": 1100.26
+      },
+      "flat": {
+        "min": 872.83,
+        "median": 985.04,
+        "max": 1160.87
+      }
+    },
+    "business-days-duplicate-calls": {
+      "relate": {
+        "min": 978.9,
+        "median": 1075.84,
+        "max": 1205.2
+      },
+      "flat": {
+        "min": 907.47,
+        "median": 941.37,
+        "max": 1160.72
+      }
+    },
+    "ismatch-passed-but-uncovered": {
+      "relate": {
+        "min": 873.53,
+        "median": 1082.92,
+        "max": 1176.5
+      },
+      "flat": {
+        "min": 851.13,
+        "median": 969.2,
+        "max": 1139.33
+      }
+    },
+    "isvalid-fixed-clean": {
+      "relate": {
+        "min": 826.91,
+        "median": 888.22,
+        "max": 1364.9
+      },
+      "flat": {
+        "min": 768.5,
+        "median": 869.19,
+        "max": 1292.53
+      }
+    },
+    "intlformat-inferred-control": {
+      "relate": {
+        "min": 828.76,
+        "median": 947.45,
+        "max": 1116.79
+      },
+      "flat": {
+        "min": 798.47,
+        "median": 862.12,
+        "max": 1219.16
+      }
+    },
+    "formatiso-no-current-edge": {
+      "relate": {
+        "min": 912.12,
+        "median": 964.15,
+        "max": 1055.99
+      },
+      "flat": {
+        "min": 946.06,
+        "median": 1056.24,
+        "max": 1085.97
+      }
+    },
+    "formatiso-history-opt-in": {
+      "relate": {
+        "min": 1047.73,
+        "median": 1181.32,
+        "max": 1263.61
+      },
+      "flat": {
+        "min": 985.44,
+        "median": 1145.45,
+        "max": 1210.43
+      }
+    },
+    "format-unchecked-candidate": {
+      "relate": {
+        "min": 1028.69,
+        "median": 1075.7,
+        "max": 1304.7
+      },
+      "flat": {
+        "min": 920.03,
+        "median": 938.4,
+        "max": 1184.35
+      }
+    },
+    "unknown-caller": {
+      "relate": {
+        "min": 849.36,
+        "median": 1054.22,
+        "max": 1186.23
+      },
+      "flat": {
+        "min": 890.04,
+        "median": 935.74,
+        "max": 1234.28
+      }
+    }
+  },
+  "answers": {
+    "format-current-year1": {
+      "schema": "rewa.graph-answer/1",
+      "query": "next",
+      "caller": "pkgs/core/src/format/index.ts#format",
+      "candidate": {
+        "port": "corrected",
+        "candidateDir": "examples/date-fns-isvalid/ports/corrected",
+        "candidateSha256": "9ec58222816f61a83ed7a35b45ce1cfb2360d61f8ad25b50708c70bf6bcb467a",
+        "how": "default current Port"
+      },
+      "items": [
+        {
+          "rank": 1,
+          "obligation": "ISVALID-YEAR1-001",
+          "criticality": "required",
+          "status": "failed",
+          "reasons": [
+            "divergence"
+          ],
+          "public": false,
+          "hops": 1,
+          "path": {
+            "unit": "pkgs/core/src/isValid/index.ts#isValid",
+            "callsites": [
+              "pkgs/core/src/format/index.ts:370"
+            ],
+            "kinds": [
+              "static"
+            ],
+            "seeded": false
+          },
+          "verified": true,
+          "replay": [
+            "node",
+            "dist/rewa-cli.js",
+            "check",
+            "--contract",
+            "examples/date-fns-isvalid/rewa.contract.json",
+            "--candidate",
+            "examples/date-fns-isvalid/ports/corrected",
+            "--only",
+            "ISVALID-YEAR1-001"
+          ],
+          "report": "examples/date-fns-isvalid/evidence/corrected/reports/ISVALID-YEAR1-001.parity.json",
+          "witness": {
+            "evidence": "ev:date-fns.isValid.ts-go:ISVALID-YEAR1-001:g1",
+            "from": "port corrected run corrected",
+            "historical": false,
+            "class": "port-behavior",
+            "count": 1,
+            "input": [
+              {
+                "t": "datetime",
+                "v": {
+                  "ms": "-62135596800000"
+                }
+              }
+            ],
+            "env": "UTC/en-US",
+            "expected": {
+              "kind": "return",
+              "value": {
+                "t": "bool",
+                "v": true
+              },
+              "error": null
+            },
+            "actual": {
+              "kind": "return",
+              "value": {
+                "t": "bool",
+                "v": false
+              },
+              "error": null
+            },
+            "trace": "examples/date-fns-isvalid/year-0001.trace:6"
+          }
+        },
+        {
+          "rank": 2,
+          "obligation": "FORMAT-THROW-001",
+          "criticality": "required",
+          "status": "incomplete",
+          "reasons": [
+            "missing-oracle"
+          ],
+          "public": true,
+          "hops": 0,
+          "path": {
+            "unit": "pkgs/core/src/format/index.ts#format",
+            "callsites": [],
+            "kinds": [],
+            "seeded": false
+          },
+          "verified": true,
+          "replay": [
+            "node",
+            "dist/rewa-cli.js",
+            "check",
+            "--contract",
+            "examples/date-fns-isvalid/rewa.contract.json",
+            "--candidate",
+            "examples/date-fns-isvalid/ports/corrected",
+            "--only",
+            "FORMAT-THROW-001"
+          ],
+          "missing": {
+            "observation": "throw.class,throw.message",
+            "oracle": "none: the Contract has no Oracle for this Obligation",
+            "check": "format calls isValid(toDate(date)) and throws RangeError(\"Invalid time value\") when it is false (format/index.ts:368-371). The wire cannot encode Invalid Date yet, so this caller Obligation has no Oracle."
+          }
+        }
+      ],
+      "passed": [
+        "ISVALID-RANGE-001"
+      ],
+      "cypher": [
+        {
+          "text": "MATCH (s:SourceUnit) WHERE s.id = $caller OR s.symbol = $caller RETURN s.id AS id ORDER BY id",
+          "params": {
+            "caller": "format"
+          }
+        },
+        {
+          "text": "MATCH p = (start:SourceUnit {id: $node})-[:CALLS*0..3]->(u:SourceUnit)\nWHERE all(r IN relationships(p) WHERE r.current = true OR $history)\nMATCH (u)<-[:COVERS]-(o:Obligation)\nOPTIONAL MATCH (port:Port)-[:CHECKED_BY]->(g:ParityGate {obligation: o.id})\nOPTIONAL MATCH (g)-[:FOUND]->(w:Witness)\nRETURN o.id AS obligation, o.criticality AS criticality, o.public AS public, o.oracle AS oracle, o.observe AS observe, o.note AS note,\n  u.id AS unit, length(p) AS hops, [r IN relationships(p) | r.kind] AS kinds,\n  [r IN relationships(p) | r.file + ':' + toString(r.line)] AS callsites, [r IN relationships(p) | r.current] AS currents,\n  [r IN relationships(p) | r.seeded] AS seeded, [r IN relationships(p) | r.commit] AS commits,\n  port.id AS port, port.candidateSha256 AS portSha256, port.dir AS portDir, port.current AS portCurrent, port.origin AS portOrigin,\n  g.status AS status, g.reasons AS reasons, g.cases AS cases, g.failed AS failed, g.report AS report, g.createdAt AS checkedAt, g.run AS run,\n  w.evidence AS evidence, w.class AS class, w.count AS count, w.input AS input, w.env AS env, w.expected AS expected,\n  w.actual AS actual, w.traceFile AS traceFile, w.traceLine AS traceLine",
+          "params": {
+            "node": "pkgs/core/src/format/index.ts#format",
+            "history": false
+          }
+        }
+      ],
+      "budget": {
+        "unit": "bytes",
+        "cap": 8000,
+        "used": 0,
+        "truncated": false
+      }
+    },
+    "unknown-caller": {
+      "exit": 2,
+      "diagnostic": "rewa graph next: no SourceUnit \"relatePilotNonexistentCaller\" in the store"
+    },
+    "format-fixed-open-oracle": {
+      "schema": "rewa.graph-answer/1",
+      "query": "next",
+      "caller": "pkgs/core/src/format/index.ts#format",
+      "candidate": {
+        "port": "fixed-year1",
+        "candidateDir": "examples/date-fns-isvalid/ports/fixed-year1",
+        "candidateSha256": "fbb9414974b217f4c30fadc40aa50dea686ed0518f950462a2db6e0e06943623",
+        "how": "--port"
+      },
+      "items": [
+        {
+          "rank": 1,
+          "obligation": "FORMAT-THROW-001",
+          "criticality": "required",
+          "status": "incomplete",
+          "reasons": [
+            "missing-oracle"
+          ],
+          "public": true,
+          "hops": 0,
+          "path": {
+            "unit": "pkgs/core/src/format/index.ts#format",
+            "callsites": [],
+            "kinds": [],
+            "seeded": false
+          },
+          "verified": true,
+          "replay": [
+            "node",
+            "dist/rewa-cli.js",
+            "check",
+            "--contract",
+            "examples/date-fns-isvalid/rewa.contract.json",
+            "--candidate",
+            "examples/date-fns-isvalid/ports/fixed-year1",
+            "--only",
+            "FORMAT-THROW-001"
+          ],
+          "missing": {
+            "observation": "throw.class,throw.message",
+            "oracle": "none: the Contract has no Oracle for this Obligation",
+            "check": "format calls isValid(toDate(date)) and throws RangeError(\"Invalid time value\") when it is false (format/index.ts:368-371). The wire cannot encode Invalid Date yet, so this caller Obligation has no Oracle."
+          }
+        }
+      ],
+      "passed": [
+        "ISVALID-RANGE-001",
+        "ISVALID-YEAR1-001"
+      ],
+      "cypher": [
+        {
+          "text": "MATCH (s:SourceUnit) WHERE s.id = $caller OR s.symbol = $caller RETURN s.id AS id ORDER BY id",
+          "params": {
+            "caller": "format"
+          }
+        },
+        {
+          "text": "MATCH p = (start:SourceUnit {id: $node})-[:CALLS*0..3]->(u:SourceUnit)\nWHERE all(r IN relationships(p) WHERE r.current = true OR $history)\nMATCH (u)<-[:COVERS]-(o:Obligation)\nOPTIONAL MATCH (port:Port)-[:CHECKED_BY]->(g:ParityGate {obligation: o.id})\nOPTIONAL MATCH (g)-[:FOUND]->(w:Witness)\nRETURN o.id AS obligation, o.criticality AS criticality, o.public AS public, o.oracle AS oracle, o.observe AS observe, o.note AS note,\n  u.id AS unit, length(p) AS hops, [r IN relationships(p) | r.kind] AS kinds,\n  [r IN relationships(p) | r.file + ':' + toString(r.line)] AS callsites, [r IN relationships(p) | r.current] AS currents,\n  [r IN relationships(p) | r.seeded] AS seeded, [r IN relationships(p) | r.commit] AS commits,\n  port.id AS port, port.candidateSha256 AS portSha256, port.dir AS portDir, port.current AS portCurrent, port.origin AS portOrigin,\n  g.status AS status, g.reasons AS reasons, g.cases AS cases, g.failed AS failed, g.report AS report, g.createdAt AS checkedAt, g.run AS run,\n  w.evidence AS evidence, w.class AS class, w.count AS count, w.input AS input, w.env AS env, w.expected AS expected,\n  w.actual AS actual, w.traceFile AS traceFile, w.traceLine AS traceLine",
+          "params": {
+            "node": "pkgs/core/src/format/index.ts#format",
+            "history": false
+          }
+        }
+      ],
+      "budget": {
+        "unit": "bytes",
+        "cap": 8000,
+        "used": 0,
+        "truncated": false
+      }
+    },
+    "format-unchecked-candidate": {
+      "schema": "rewa.graph-answer/1",
+      "query": "next",
+      "caller": "pkgs/core/src/format/index.ts#format",
+      "candidate": {
+        "port": null,
+        "candidateDir": "bench/relate-dev-pilot/unchecked-port",
+        "candidateSha256": "2982d578a781d1c55be1c16f40c8c7a41c295b7fda6653369f6f8e6f2e4b492e",
+        "how": "unknown Candidate"
+      },
+      "items": [
+        {
+          "rank": 1,
+          "obligation": "FORMAT-THROW-001",
+          "criticality": "required",
+          "status": "incomplete",
+          "reasons": [
+            "missing-oracle"
+          ],
+          "public": true,
+          "hops": 0,
+          "path": {
+            "unit": "pkgs/core/src/format/index.ts#format",
+            "callsites": [],
+            "kinds": [],
+            "seeded": false
+          },
+          "verified": true,
+          "replay": [
+            "node",
+            "dist/rewa-cli.js",
+            "check",
+            "--contract",
+            "examples/date-fns-isvalid/rewa.contract.json",
+            "--candidate",
+            "bench/relate-dev-pilot/unchecked-port",
+            "--only",
+            "FORMAT-THROW-001"
+          ],
+          "missing": {
+            "observation": "throw.class,throw.message",
+            "oracle": "none: the Contract has no Oracle for this Obligation",
+            "check": "format calls isValid(toDate(date)) and throws RangeError(\"Invalid time value\") when it is false (format/index.ts:368-371). The wire cannot encode Invalid Date yet, so this caller Obligation has no Oracle."
+          }
+        },
+        {
+          "rank": 2,
+          "obligation": "ISVALID-RANGE-001",
+          "criticality": "required",
+          "status": "unchecked",
+          "reasons": [
+            "not-checked-on-this-candidate"
+          ],
+          "public": false,
+          "hops": 1,
+          "path": {
+            "unit": "pkgs/core/src/isValid/index.ts#isValid",
+            "callsites": [
+              "pkgs/core/src/format/index.ts:370"
+            ],
+            "kinds": [
+              "static"
+            ],
+            "seeded": false
+          },
+          "verified": true,
+          "replay": [
+            "node",
+            "dist/rewa-cli.js",
+            "check",
+            "--contract",
+            "examples/date-fns-isvalid/rewa.contract.json",
+            "--candidate",
+            "bench/relate-dev-pilot/unchecked-port",
+            "--only",
+            "ISVALID-RANGE-001"
+          ],
+          "witness": {
+            "evidence": "ev:date-fns.isValid.ts-go:ISVALID-RANGE-001:g1",
+            "from": "port legacy run legacy",
+            "historical": true,
+            "class": "port-behavior",
+            "count": 10,
+            "input": [
+              {
+                "t": "float",
+                "v": "1.7976931348623157e308"
+              }
+            ],
+            "env": "UTC/en-US",
+            "expected": {
+              "kind": "return",
+              "value": {
+                "t": "bool",
+                "v": false
+              },
+              "error": null
+            },
+            "actual": {
+              "kind": "return",
+              "value": {
+                "t": "bool",
+                "v": true
+              },
+              "error": null
+            },
+            "trace": "examples/date-fns-isvalid/range.trace:12",
+            "note": "Historical Witness from another revision: replay it on this Candidate; only a check on this Candidate can close the Obligation."
+          }
+        },
+        {
+          "rank": 3,
+          "obligation": "ISVALID-YEAR1-001",
+          "criticality": "required",
+          "status": "unchecked",
+          "reasons": [
+            "not-checked-on-this-candidate"
+          ],
+          "public": false,
+          "hops": 1,
+          "path": {
+            "unit": "pkgs/core/src/isValid/index.ts#isValid",
+            "callsites": [
+              "pkgs/core/src/format/index.ts:370"
+            ],
+            "kinds": [
+              "static"
+            ],
+            "seeded": false
+          },
+          "verified": true,
+          "replay": [
+            "node",
+            "dist/rewa-cli.js",
+            "check",
+            "--contract",
+            "examples/date-fns-isvalid/rewa.contract.json",
+            "--candidate",
+            "bench/relate-dev-pilot/unchecked-port",
+            "--only",
+            "ISVALID-YEAR1-001"
+          ],
+          "witness": {
+            "evidence": "ev:date-fns.isValid.ts-go:ISVALID-YEAR1-001:g1",
+            "from": "port corrected run corrected",
+            "historical": true,
+            "class": "port-behavior",
+            "count": 1,
+            "input": [
+              {
+                "t": "datetime",
+                "v": {
+                  "ms": "-62135596800000"
+                }
+              }
+            ],
+            "env": "UTC/en-US",
+            "expected": {
+              "kind": "return",
+              "value": {
+                "t": "bool",
+                "v": true
+              },
+              "error": null
+            },
+            "actual": {
+              "kind": "return",
+              "value": {
+                "t": "bool",
+                "v": false
+              },
+              "error": null
+            },
+            "trace": "examples/date-fns-isvalid/year-0001.trace:6",
+            "note": "Historical Witness from another revision: replay it on this Candidate; only a check on this Candidate can close the Obligation."
+          }
+        }
+      ],
+      "passed": [],
+      "cypher": [
+        {
+          "text": "MATCH (s:SourceUnit) WHERE s.id = $caller OR s.symbol = $caller RETURN s.id AS id ORDER BY id",
+          "params": {
+            "caller": "format"
+          }
+        },
+        {
+          "text": "MATCH p = (start:SourceUnit {id: $node})-[:CALLS*0..3]->(u:SourceUnit)\nWHERE all(r IN relationships(p) WHERE r.current = true OR $history)\nMATCH (u)<-[:COVERS]-(o:Obligation)\nOPTIONAL MATCH (port:Port)-[:CHECKED_BY]->(g:ParityGate {obligation: o.id})\nOPTIONAL MATCH (g)-[:FOUND]->(w:Witness)\nRETURN o.id AS obligation, o.criticality AS criticality, o.public AS public, o.oracle AS oracle, o.observe AS observe, o.note AS note,\n  u.id AS unit, length(p) AS hops, [r IN relationships(p) | r.kind] AS kinds,\n  [r IN relationships(p) | r.file + ':' + toString(r.line)] AS callsites, [r IN relationships(p) | r.current] AS currents,\n  [r IN relationships(p) | r.seeded] AS seeded, [r IN relationships(p) | r.commit] AS commits,\n  port.id AS port, port.candidateSha256 AS portSha256, port.dir AS portDir, port.current AS portCurrent, port.origin AS portOrigin,\n  g.status AS status, g.reasons AS reasons, g.cases AS cases, g.failed AS failed, g.report AS report, g.createdAt AS checkedAt, g.run AS run,\n  w.evidence AS evidence, w.class AS class, w.count AS count, w.input AS input, w.env AS env, w.expected AS expected,\n  w.actual AS actual, w.traceFile AS traceFile, w.traceLine AS traceLine",
+          "params": {
+            "node": "pkgs/core/src/format/index.ts#format",
+            "history": false
+          }
+        }
+      ],
+      "budget": {
+        "unit": "bytes",
+        "cap": 8000,
+        "used": 0,
+        "truncated": false
+      }
+    },
+    "ismatch-passed-but-uncovered": {
+      "schema": "rewa.graph-answer/1",
+      "query": "next",
+      "caller": "pkgs/core/src/isMatch/index.ts#isMatch",
+      "candidate": {
+        "port": "fixed-year1",
+        "candidateDir": "examples/date-fns-isvalid/ports/fixed-year1",
+        "candidateSha256": "fbb9414974b217f4c30fadc40aa50dea686ed0518f950462a2db6e0e06943623",
+        "how": "--port"
+      },
+      "items": [],
+      "callerGap": {
+        "caller": "pkgs/core/src/isMatch/index.ts#isMatch",
+        "calls": [
+          "pkgs/core/src/isMatch/index.ts:309"
+        ],
+        "reason": "No Obligation covers this caller. Its own observable outcome (a return or an exception) is not in any Trace.",
+        "check": "Add a caller Obligation for it to the Contract, with an Oracle recorded from the source caller (as FORMAT-THROW-001 does for format)."
+      },
+      "passed": [
+        "ISVALID-RANGE-001",
+        "ISVALID-YEAR1-001"
+      ],
+      "cypher": [
+        {
+          "text": "MATCH (s:SourceUnit) WHERE s.id = $caller OR s.symbol = $caller RETURN s.id AS id ORDER BY id",
+          "params": {
+            "caller": "isMatch"
+          }
+        },
+        {
+          "text": "MATCH p = (start:SourceUnit {id: $node})-[:CALLS*0..3]->(u:SourceUnit)\nWHERE all(r IN relationships(p) WHERE r.current = true OR $history)\nMATCH (u)<-[:COVERS]-(o:Obligation)\nOPTIONAL MATCH (port:Port)-[:CHECKED_BY]->(g:ParityGate {obligation: o.id})\nOPTIONAL MATCH (g)-[:FOUND]->(w:Witness)\nRETURN o.id AS obligation, o.criticality AS criticality, o.public AS public, o.oracle AS oracle, o.observe AS observe, o.note AS note,\n  u.id AS unit, length(p) AS hops, [r IN relationships(p) | r.kind] AS kinds,\n  [r IN relationships(p) | r.file + ':' + toString(r.line)] AS callsites, [r IN relationships(p) | r.current] AS currents,\n  [r IN relationships(p) | r.seeded] AS seeded, [r IN relationships(p) | r.commit] AS commits,\n  port.id AS port, port.candidateSha256 AS portSha256, port.dir AS portDir, port.current AS portCurrent, port.origin AS portOrigin,\n  g.status AS status, g.reasons AS reasons, g.cases AS cases, g.failed AS failed, g.report AS report, g.createdAt AS checkedAt, g.run AS run,\n  w.evidence AS evidence, w.class AS class, w.count AS count, w.input AS input, w.env AS env, w.expected AS expected,\n  w.actual AS actual, w.traceFile AS traceFile, w.traceLine AS traceLine",
+          "params": {
+            "node": "pkgs/core/src/isMatch/index.ts#isMatch",
+            "history": false
+          }
+        }
+      ],
+      "budget": {
+        "unit": "bytes",
+        "cap": 8000,
+        "used": 0,
+        "truncated": false
+      }
+    },
+    "formatiso-no-current-edge": {
+      "schema": "rewa.graph-answer/1",
+      "query": "next",
+      "caller": "pkgs/core/src/formatISO/index.ts#formatISO",
+      "candidate": {
+        "port": "corrected",
+        "candidateDir": "examples/date-fns-isvalid/ports/corrected",
+        "candidateSha256": "9ec58222816f61a83ed7a35b45ce1cfb2360d61f8ad25b50708c70bf6bcb467a",
+        "how": "default current Port"
+      },
+      "items": [],
+      "passed": [],
+      "cypher": [
+        {
+          "text": "MATCH (s:SourceUnit) WHERE s.id = $caller OR s.symbol = $caller RETURN s.id AS id ORDER BY id",
+          "params": {
+            "caller": "formatISO"
+          }
+        },
+        {
+          "text": "MATCH p = (start:SourceUnit {id: $node})-[:CALLS*0..3]->(u:SourceUnit)\nWHERE all(r IN relationships(p) WHERE r.current = true OR $history)\nMATCH (u)<-[:COVERS]-(o:Obligation)\nOPTIONAL MATCH (port:Port)-[:CHECKED_BY]->(g:ParityGate {obligation: o.id})\nOPTIONAL MATCH (g)-[:FOUND]->(w:Witness)\nRETURN o.id AS obligation, o.criticality AS criticality, o.public AS public, o.oracle AS oracle, o.observe AS observe, o.note AS note,\n  u.id AS unit, length(p) AS hops, [r IN relationships(p) | r.kind] AS kinds,\n  [r IN relationships(p) | r.file + ':' + toString(r.line)] AS callsites, [r IN relationships(p) | r.current] AS currents,\n  [r IN relationships(p) | r.seeded] AS seeded, [r IN relationships(p) | r.commit] AS commits,\n  port.id AS port, port.candidateSha256 AS portSha256, port.dir AS portDir, port.current AS portCurrent, port.origin AS portOrigin,\n  g.status AS status, g.reasons AS reasons, g.cases AS cases, g.failed AS failed, g.report AS report, g.createdAt AS checkedAt, g.run AS run,\n  w.evidence AS evidence, w.class AS class, w.count AS count, w.input AS input, w.env AS env, w.expected AS expected,\n  w.actual AS actual, w.traceFile AS traceFile, w.traceLine AS traceLine",
+          "params": {
+            "node": "pkgs/core/src/formatISO/index.ts#formatISO",
+            "history": false
+          }
+        }
+      ],
+      "budget": {
+        "unit": "bytes",
+        "cap": 8000,
+        "used": 0,
+        "truncated": false
+      }
+    },
+    "isvalid-fixed-clean": {
+      "schema": "rewa.graph-answer/1",
+      "query": "next",
+      "caller": "pkgs/core/src/isValid/index.ts#isValid",
+      "candidate": {
+        "port": "fixed-year1",
+        "candidateDir": "examples/date-fns-isvalid/ports/fixed-year1",
+        "candidateSha256": "fbb9414974b217f4c30fadc40aa50dea686ed0518f950462a2db6e0e06943623",
+        "how": "--port"
+      },
+      "items": [],
+      "passed": [
+        "ISVALID-RANGE-001",
+        "ISVALID-YEAR1-001"
+      ],
+      "cypher": [
+        {
+          "text": "MATCH (s:SourceUnit) WHERE s.id = $caller OR s.symbol = $caller RETURN s.id AS id ORDER BY id",
+          "params": {
+            "caller": "pkgs/core/src/isValid/index.ts#isValid"
+          }
+        },
+        {
+          "text": "MATCH p = (start:SourceUnit {id: $node})-[:CALLS*0..3]->(u:SourceUnit)\nWHERE all(r IN relationships(p) WHERE r.current = true OR $history)\nMATCH (u)<-[:COVERS]-(o:Obligation)\nOPTIONAL MATCH (port:Port)-[:CHECKED_BY]->(g:ParityGate {obligation: o.id})\nOPTIONAL MATCH (g)-[:FOUND]->(w:Witness)\nRETURN o.id AS obligation, o.criticality AS criticality, o.public AS public, o.oracle AS oracle, o.observe AS observe, o.note AS note,\n  u.id AS unit, length(p) AS hops, [r IN relationships(p) | r.kind] AS kinds,\n  [r IN relationships(p) | r.file + ':' + toString(r.line)] AS callsites, [r IN relationships(p) | r.current] AS currents,\n  [r IN relationships(p) | r.seeded] AS seeded, [r IN relationships(p) | r.commit] AS commits,\n  port.id AS port, port.candidateSha256 AS portSha256, port.dir AS portDir, port.current AS portCurrent, port.origin AS portOrigin,\n  g.status AS status, g.reasons AS reasons, g.cases AS cases, g.failed AS failed, g.report AS report, g.createdAt AS checkedAt, g.run AS run,\n  w.evidence AS evidence, w.class AS class, w.count AS count, w.input AS input, w.env AS env, w.expected AS expected,\n  w.actual AS actual, w.traceFile AS traceFile, w.traceLine AS traceLine",
+          "params": {
+            "node": "pkgs/core/src/isValid/index.ts#isValid",
+            "history": false
+          }
+        }
+      ],
+      "budget": {
+        "unit": "bytes",
+        "cap": 8000,
+        "used": 0,
+        "truncated": false
+      }
+    },
+    "intlformat-inferred-control": {
+      "schema": "rewa.graph-answer/1",
+      "query": "next",
+      "caller": "pkgs/core/src/intlFormat/index.ts#intlFormat",
+      "candidate": {
+        "port": "corrected",
+        "candidateDir": "examples/date-fns-isvalid/ports/corrected",
+        "candidateSha256": "9ec58222816f61a83ed7a35b45ce1cfb2360d61f8ad25b50708c70bf6bcb467a",
+        "how": "default current Port"
+      },
+      "items": [
+        {
+          "rank": 1,
+          "obligation": "ISVALID-YEAR1-001",
+          "criticality": "required",
+          "status": "failed",
+          "reasons": [
+            "divergence"
+          ],
+          "public": false,
+          "hops": 1,
+          "path": {
+            "unit": "pkgs/core/src/isValid/index.ts#isValid",
+            "callsites": [
+              "pkgs/core/src/intlFormat/index.ts:123"
+            ],
+            "kinds": [
+              "inferred"
+            ],
+            "seeded": true
+          },
+          "verified": false,
+          "confirmBy": "a caller Obligation at the public boundary (none in this Contract)",
+          "replay": [
+            "node",
+            "dist/rewa-cli.js",
+            "check",
+            "--contract",
+            "examples/date-fns-isvalid/rewa.contract.json",
+            "--candidate",
+            "examples/date-fns-isvalid/ports/corrected",
+            "--only",
+            "ISVALID-YEAR1-001"
+          ],
+          "report": "examples/date-fns-isvalid/evidence/corrected/reports/ISVALID-YEAR1-001.parity.json",
+          "witness": {
+            "evidence": "ev:date-fns.isValid.ts-go:ISVALID-YEAR1-001:g1",
+            "from": "port corrected run corrected",
+            "historical": false,
+            "class": "port-behavior",
+            "count": 1,
+            "input": [
+              {
+                "t": "datetime",
+                "v": {
+                  "ms": "-62135596800000"
+                }
+              }
+            ],
+            "env": "UTC/en-US",
+            "expected": {
+              "kind": "return",
+              "value": {
+                "t": "bool",
+                "v": true
+              },
+              "error": null
+            },
+            "actual": {
+              "kind": "return",
+              "value": {
+                "t": "bool",
+                "v": false
+              },
+              "error": null
+            },
+            "trace": "examples/date-fns-isvalid/year-0001.trace:6"
+          }
+        }
+      ],
+      "callerGap": {
+        "caller": "pkgs/core/src/intlFormat/index.ts#intlFormat",
+        "calls": [
+          "pkgs/core/src/intlFormat/index.ts:123"
+        ],
+        "reason": "No Obligation covers this caller. Its own observable outcome (a return or an exception) is not in any Trace.",
+        "check": "Add a caller Obligation for it to the Contract, with an Oracle recorded from the source caller (as FORMAT-THROW-001 does for format)."
+      },
+      "passed": [
+        "ISVALID-RANGE-001"
+      ],
+      "cypher": [
+        {
+          "text": "MATCH (s:SourceUnit) WHERE s.id = $caller OR s.symbol = $caller RETURN s.id AS id ORDER BY id",
+          "params": {
+            "caller": "intlFormat"
+          }
+        },
+        {
+          "text": "MATCH p = (start:SourceUnit {id: $node})-[:CALLS*0..3]->(u:SourceUnit)\nWHERE all(r IN relationships(p) WHERE r.current = true OR $history)\nMATCH (u)<-[:COVERS]-(o:Obligation)\nOPTIONAL MATCH (port:Port)-[:CHECKED_BY]->(g:ParityGate {obligation: o.id})\nOPTIONAL MATCH (g)-[:FOUND]->(w:Witness)\nRETURN o.id AS obligation, o.criticality AS criticality, o.public AS public, o.oracle AS oracle, o.observe AS observe, o.note AS note,\n  u.id AS unit, length(p) AS hops, [r IN relationships(p) | r.kind] AS kinds,\n  [r IN relationships(p) | r.file + ':' + toString(r.line)] AS callsites, [r IN relationships(p) | r.current] AS currents,\n  [r IN relationships(p) | r.seeded] AS seeded, [r IN relationships(p) | r.commit] AS commits,\n  port.id AS port, port.candidateSha256 AS portSha256, port.dir AS portDir, port.current AS portCurrent, port.origin AS portOrigin,\n  g.status AS status, g.reasons AS reasons, g.cases AS cases, g.failed AS failed, g.report AS report, g.createdAt AS checkedAt, g.run AS run,\n  w.evidence AS evidence, w.class AS class, w.count AS count, w.input AS input, w.env AS env, w.expected AS expected,\n  w.actual AS actual, w.traceFile AS traceFile, w.traceLine AS traceLine",
+          "params": {
+            "node": "pkgs/core/src/intlFormat/index.ts#intlFormat",
+            "history": false
+          }
+        }
+      ],
+      "budget": {
+        "unit": "bytes",
+        "cap": 8000,
+        "used": 0,
+        "truncated": false
+      }
+    },
+    "format-legacy-both": {
+      "schema": "rewa.graph-answer/1",
+      "query": "next",
+      "caller": "pkgs/core/src/format/index.ts#format",
+      "candidate": {
+        "port": "legacy",
+        "candidateDir": "examples/date-fns-isvalid/ports/legacy",
+        "candidateSha256": "8a84bafa82a3575c9bf551065a934cc433aeda9204bc89873eb501e7495ff1b7",
+        "how": "--port"
+      },
+      "items": [
+        {
+          "rank": 1,
+          "obligation": "ISVALID-RANGE-001",
+          "criticality": "required",
+          "status": "failed",
+          "reasons": [
+            "divergence"
+          ],
+          "public": false,
+          "hops": 1,
+          "path": {
+            "unit": "pkgs/core/src/isValid/index.ts#isValid",
+            "callsites": [
+              "pkgs/core/src/format/index.ts:370"
+            ],
+            "kinds": [
+              "static"
+            ],
+            "seeded": false
+          },
+          "verified": true,
+          "replay": [
+            "node",
+            "dist/rewa-cli.js",
+            "check",
+            "--contract",
+            "examples/date-fns-isvalid/rewa.contract.json",
+            "--candidate",
+            "examples/date-fns-isvalid/ports/legacy",
+            "--only",
+            "ISVALID-RANGE-001"
+          ],
+          "report": "examples/date-fns-isvalid/evidence/legacy/reports/ISVALID-RANGE-001.parity.json",
+          "witness": {
+            "evidence": "ev:date-fns.isValid.ts-go:ISVALID-RANGE-001:g1",
+            "from": "port legacy run legacy",
+            "historical": false,
+            "class": "port-behavior",
+            "count": 10,
+            "input": [
+              {
+                "t": "float",
+                "v": "1.7976931348623157e308"
+              }
+            ],
+            "env": "UTC/en-US",
+            "expected": {
+              "kind": "return",
+              "value": {
+                "t": "bool",
+                "v": false
+              },
+              "error": null
+            },
+            "actual": {
+              "kind": "return",
+              "value": {
+                "t": "bool",
+                "v": true
+              },
+              "error": null
+            },
+            "trace": "examples/date-fns-isvalid/range.trace:12"
+          }
+        },
+        {
+          "rank": 2,
+          "obligation": "ISVALID-YEAR1-001",
+          "criticality": "required",
+          "status": "failed",
+          "reasons": [
+            "divergence"
+          ],
+          "public": false,
+          "hops": 1,
+          "path": {
+            "unit": "pkgs/core/src/isValid/index.ts#isValid",
+            "callsites": [
+              "pkgs/core/src/format/index.ts:370"
+            ],
+            "kinds": [
+              "static"
+            ],
+            "seeded": false
+          },
+          "verified": true,
+          "replay": [
+            "node",
+            "dist/rewa-cli.js",
+            "check",
+            "--contract",
+            "examples/date-fns-isvalid/rewa.contract.json",
+            "--candidate",
+            "examples/date-fns-isvalid/ports/legacy",
+            "--only",
+            "ISVALID-YEAR1-001"
+          ],
+          "report": "examples/date-fns-isvalid/evidence/legacy/reports/ISVALID-YEAR1-001.parity.json",
+          "witness": {
+            "evidence": "ev:date-fns.isValid.ts-go:ISVALID-YEAR1-001:g1",
+            "from": "port legacy run legacy",
+            "historical": false,
+            "class": "port-behavior",
+            "count": 3,
+            "input": [
+              {
+                "t": "datetime",
+                "v": {
+                  "ms": "-62135596800000"
+                }
+              }
+            ],
+            "env": "UTC/en-US",
+            "expected": {
+              "kind": "return",
+              "value": {
+                "t": "bool",
+                "v": true
+              },
+              "error": null
+            },
+            "actual": {
+              "kind": "return",
+              "value": {
+                "t": "bool",
+                "v": false
+              },
+              "error": null
+            },
+            "trace": "examples/date-fns-isvalid/year-0001.trace:6"
+          }
+        },
+        {
+          "rank": 3,
+          "obligation": "FORMAT-THROW-001",
+          "criticality": "required",
+          "status": "incomplete",
+          "reasons": [
+            "missing-oracle"
+          ],
+          "public": true,
+          "hops": 0,
+          "path": {
+            "unit": "pkgs/core/src/format/index.ts#format",
+            "callsites": [],
+            "kinds": [],
+            "seeded": false
+          },
+          "verified": true,
+          "replay": [
+            "node",
+            "dist/rewa-cli.js",
+            "check",
+            "--contract",
+            "examples/date-fns-isvalid/rewa.contract.json",
+            "--candidate",
+            "examples/date-fns-isvalid/ports/legacy",
+            "--only",
+            "FORMAT-THROW-001"
+          ],
+          "missing": {
+            "observation": "throw.class,throw.message",
+            "oracle": "none: the Contract has no Oracle for this Obligation",
+            "check": "format calls isValid(toDate(date)) and throws RangeError(\"Invalid time value\") when it is false (format/index.ts:368-371). The wire cannot encode Invalid Date yet, so this caller Obligation has no Oracle."
+          }
+        }
+      ],
+      "passed": [],
+      "cypher": [
+        {
+          "text": "MATCH (s:SourceUnit) WHERE s.id = $caller OR s.symbol = $caller RETURN s.id AS id ORDER BY id",
+          "params": {
+            "caller": "format"
+          }
+        },
+        {
+          "text": "MATCH p = (start:SourceUnit {id: $node})-[:CALLS*0..3]->(u:SourceUnit)\nWHERE all(r IN relationships(p) WHERE r.current = true OR $history)\nMATCH (u)<-[:COVERS]-(o:Obligation)\nOPTIONAL MATCH (port:Port)-[:CHECKED_BY]->(g:ParityGate {obligation: o.id})\nOPTIONAL MATCH (g)-[:FOUND]->(w:Witness)\nRETURN o.id AS obligation, o.criticality AS criticality, o.public AS public, o.oracle AS oracle, o.observe AS observe, o.note AS note,\n  u.id AS unit, length(p) AS hops, [r IN relationships(p) | r.kind] AS kinds,\n  [r IN relationships(p) | r.file + ':' + toString(r.line)] AS callsites, [r IN relationships(p) | r.current] AS currents,\n  [r IN relationships(p) | r.seeded] AS seeded, [r IN relationships(p) | r.commit] AS commits,\n  port.id AS port, port.candidateSha256 AS portSha256, port.dir AS portDir, port.current AS portCurrent, port.origin AS portOrigin,\n  g.status AS status, g.reasons AS reasons, g.cases AS cases, g.failed AS failed, g.report AS report, g.createdAt AS checkedAt, g.run AS run,\n  w.evidence AS evidence, w.class AS class, w.count AS count, w.input AS input, w.env AS env, w.expected AS expected,\n  w.actual AS actual, w.traceFile AS traceFile, w.traceLine AS traceLine",
+          "params": {
+            "node": "pkgs/core/src/format/index.ts#format",
+            "history": false
+          }
+        }
+      ],
+      "budget": {
+        "unit": "bytes",
+        "cap": 8000,
+        "used": 0,
+        "truncated": false
+      }
+    },
+    "lightformat-throwing-boundary": {
+      "schema": "rewa.graph-answer/1",
+      "query": "next",
+      "caller": "pkgs/core/src/lightFormat/index.ts#lightFormat",
+      "candidate": {
+        "port": "corrected",
+        "candidateDir": "examples/date-fns-isvalid/ports/corrected",
+        "candidateSha256": "9ec58222816f61a83ed7a35b45ce1cfb2360d61f8ad25b50708c70bf6bcb467a",
+        "how": "default current Port"
+      },
+      "items": [
+        {
+          "rank": 1,
+          "obligation": "ISVALID-YEAR1-001",
+          "criticality": "required",
+          "status": "failed",
+          "reasons": [
+            "divergence"
+          ],
+          "public": false,
+          "hops": 1,
+          "path": {
+            "unit": "pkgs/core/src/isValid/index.ts#isValid",
+            "callsites": [
+              "pkgs/core/src/lightFormat/index.ts:93"
+            ],
+            "kinds": [
+              "static"
+            ],
+            "seeded": false
+          },
+          "verified": true,
+          "replay": [
+            "node",
+            "dist/rewa-cli.js",
+            "check",
+            "--contract",
+            "examples/date-fns-isvalid/rewa.contract.json",
+            "--candidate",
+            "examples/date-fns-isvalid/ports/corrected",
+            "--only",
+            "ISVALID-YEAR1-001"
+          ],
+          "report": "examples/date-fns-isvalid/evidence/corrected/reports/ISVALID-YEAR1-001.parity.json",
+          "witness": {
+            "evidence": "ev:date-fns.isValid.ts-go:ISVALID-YEAR1-001:g1",
+            "from": "port corrected run corrected",
+            "historical": false,
+            "class": "port-behavior",
+            "count": 1,
+            "input": [
+              {
+                "t": "datetime",
+                "v": {
+                  "ms": "-62135596800000"
+                }
+              }
+            ],
+            "env": "UTC/en-US",
+            "expected": {
+              "kind": "return",
+              "value": {
+                "t": "bool",
+                "v": true
+              },
+              "error": null
+            },
+            "actual": {
+              "kind": "return",
+              "value": {
+                "t": "bool",
+                "v": false
+              },
+              "error": null
+            },
+            "trace": "examples/date-fns-isvalid/year-0001.trace:6"
+          }
+        }
+      ],
+      "callerGap": {
+        "caller": "pkgs/core/src/lightFormat/index.ts#lightFormat",
+        "calls": [
+          "pkgs/core/src/lightFormat/index.ts:93"
+        ],
+        "reason": "No Obligation covers this caller. Its own observable outcome (a return or an exception) is not in any Trace.",
+        "check": "Add a caller Obligation for it to the Contract, with an Oracle recorded from the source caller (as FORMAT-THROW-001 does for format)."
+      },
+      "passed": [
+        "ISVALID-RANGE-001"
+      ],
+      "cypher": [
+        {
+          "text": "MATCH (s:SourceUnit) WHERE s.id = $caller OR s.symbol = $caller RETURN s.id AS id ORDER BY id",
+          "params": {
+            "caller": "lightFormat"
+          }
+        },
+        {
+          "text": "MATCH p = (start:SourceUnit {id: $node})-[:CALLS*0..3]->(u:SourceUnit)\nWHERE all(r IN relationships(p) WHERE r.current = true OR $history)\nMATCH (u)<-[:COVERS]-(o:Obligation)\nOPTIONAL MATCH (port:Port)-[:CHECKED_BY]->(g:ParityGate {obligation: o.id})\nOPTIONAL MATCH (g)-[:FOUND]->(w:Witness)\nRETURN o.id AS obligation, o.criticality AS criticality, o.public AS public, o.oracle AS oracle, o.observe AS observe, o.note AS note,\n  u.id AS unit, length(p) AS hops, [r IN relationships(p) | r.kind] AS kinds,\n  [r IN relationships(p) | r.file + ':' + toString(r.line)] AS callsites, [r IN relationships(p) | r.current] AS currents,\n  [r IN relationships(p) | r.seeded] AS seeded, [r IN relationships(p) | r.commit] AS commits,\n  port.id AS port, port.candidateSha256 AS portSha256, port.dir AS portDir, port.current AS portCurrent, port.origin AS portOrigin,\n  g.status AS status, g.reasons AS reasons, g.cases AS cases, g.failed AS failed, g.report AS report, g.createdAt AS checkedAt, g.run AS run,\n  w.evidence AS evidence, w.class AS class, w.count AS count, w.input AS input, w.env AS env, w.expected AS expected,\n  w.actual AS actual, w.traceFile AS traceFile, w.traceLine AS traceLine",
+          "params": {
+            "node": "pkgs/core/src/lightFormat/index.ts#lightFormat",
+            "history": false
+          }
+        }
+      ],
+      "budget": {
+        "unit": "bytes",
+        "cap": 8000,
+        "used": 0,
+        "truncated": false
+      }
+    },
+    "business-days-duplicate-calls": {
+      "schema": "rewa.graph-answer/1",
+      "query": "next",
+      "caller": "pkgs/core/src/differenceInBusinessDays/index.ts#differenceInBusinessDays",
+      "candidate": {
+        "port": "corrected",
+        "candidateDir": "examples/date-fns-isvalid/ports/corrected",
+        "candidateSha256": "9ec58222816f61a83ed7a35b45ce1cfb2360d61f8ad25b50708c70bf6bcb467a",
+        "how": "default current Port"
+      },
+      "items": [
+        {
+          "rank": 1,
+          "obligation": "ISVALID-YEAR1-001",
+          "criticality": "required",
+          "status": "failed",
+          "reasons": [
+            "divergence"
+          ],
+          "public": false,
+          "hops": 1,
+          "path": {
+            "unit": "pkgs/core/src/isValid/index.ts#isValid",
+            "callsites": [
+              "pkgs/core/src/differenceInBusinessDays/index.ts:81"
+            ],
+            "kinds": [
+              "static"
+            ],
+            "seeded": false
+          },
+          "verified": true,
+          "replay": [
+            "node",
+            "dist/rewa-cli.js",
+            "check",
+            "--contract",
+            "examples/date-fns-isvalid/rewa.contract.json",
+            "--candidate",
+            "examples/date-fns-isvalid/ports/corrected",
+            "--only",
+            "ISVALID-YEAR1-001"
+          ],
+          "report": "examples/date-fns-isvalid/evidence/corrected/reports/ISVALID-YEAR1-001.parity.json",
+          "witness": {
+            "evidence": "ev:date-fns.isValid.ts-go:ISVALID-YEAR1-001:g1",
+            "from": "port corrected run corrected",
+            "historical": false,
+            "class": "port-behavior",
+            "count": 1,
+            "input": [
+              {
+                "t": "datetime",
+                "v": {
+                  "ms": "-62135596800000"
+                }
+              }
+            ],
+            "env": "UTC/en-US",
+            "expected": {
+              "kind": "return",
+              "value": {
+                "t": "bool",
+                "v": true
+              },
+              "error": null
+            },
+            "actual": {
+              "kind": "return",
+              "value": {
+                "t": "bool",
+                "v": false
+              },
+              "error": null
+            },
+            "trace": "examples/date-fns-isvalid/year-0001.trace:6"
+          }
+        }
+      ],
+      "callerGap": {
+        "caller": "pkgs/core/src/differenceInBusinessDays/index.ts#differenceInBusinessDays",
+        "calls": [
+          "pkgs/core/src/differenceInBusinessDays/index.ts:81"
+        ],
+        "reason": "No Obligation covers this caller. Its own observable outcome (a return or an exception) is not in any Trace.",
+        "check": "Add a caller Obligation for it to the Contract, with an Oracle recorded from the source caller (as FORMAT-THROW-001 does for format)."
+      },
+      "passed": [
+        "ISVALID-RANGE-001"
+      ],
+      "cypher": [
+        {
+          "text": "MATCH (s:SourceUnit) WHERE s.id = $caller OR s.symbol = $caller RETURN s.id AS id ORDER BY id",
+          "params": {
+            "caller": "differenceInBusinessDays"
+          }
+        },
+        {
+          "text": "MATCH p = (start:SourceUnit {id: $node})-[:CALLS*0..3]->(u:SourceUnit)\nWHERE all(r IN relationships(p) WHERE r.current = true OR $history)\nMATCH (u)<-[:COVERS]-(o:Obligation)\nOPTIONAL MATCH (port:Port)-[:CHECKED_BY]->(g:ParityGate {obligation: o.id})\nOPTIONAL MATCH (g)-[:FOUND]->(w:Witness)\nRETURN o.id AS obligation, o.criticality AS criticality, o.public AS public, o.oracle AS oracle, o.observe AS observe, o.note AS note,\n  u.id AS unit, length(p) AS hops, [r IN relationships(p) | r.kind] AS kinds,\n  [r IN relationships(p) | r.file + ':' + toString(r.line)] AS callsites, [r IN relationships(p) | r.current] AS currents,\n  [r IN relationships(p) | r.seeded] AS seeded, [r IN relationships(p) | r.commit] AS commits,\n  port.id AS port, port.candidateSha256 AS portSha256, port.dir AS portDir, port.current AS portCurrent, port.origin AS portOrigin,\n  g.status AS status, g.reasons AS reasons, g.cases AS cases, g.failed AS failed, g.report AS report, g.createdAt AS checkedAt, g.run AS run,\n  w.evidence AS evidence, w.class AS class, w.count AS count, w.input AS input, w.env AS env, w.expected AS expected,\n  w.actual AS actual, w.traceFile AS traceFile, w.traceLine AS traceLine",
+          "params": {
+            "node": "pkgs/core/src/differenceInBusinessDays/index.ts#differenceInBusinessDays",
+            "history": false
+          }
+        }
+      ],
+      "budget": {
+        "unit": "bytes",
+        "cap": 8000,
+        "used": 0,
+        "truncated": false
+      }
+    },
+    "formatiso-history-opt-in": {
+      "schema": "rewa.graph-answer/1",
+      "query": "next",
+      "caller": "pkgs/core/src/formatISO/index.ts#formatISO",
+      "candidate": {
+        "port": "corrected",
+        "candidateDir": "examples/date-fns-isvalid/ports/corrected",
+        "candidateSha256": "9ec58222816f61a83ed7a35b45ce1cfb2360d61f8ad25b50708c70bf6bcb467a",
+        "how": "default current Port"
+      },
+      "items": [
+        {
+          "rank": 1,
+          "obligation": "ISVALID-YEAR1-001",
+          "criticality": "required",
+          "status": "failed",
+          "reasons": [
+            "divergence"
+          ],
+          "public": false,
+          "hops": 1,
+          "path": {
+            "unit": "pkgs/core/src/isValid/index.ts#isValid",
+            "callsites": [
+              "pkgs/core/src/formatISO/index.ts:46"
+            ],
+            "kinds": [
+              "static"
+            ],
+            "seeded": true
+          },
+          "verified": true,
+          "replay": [
+            "node",
+            "dist/rewa-cli.js",
+            "check",
+            "--contract",
+            "examples/date-fns-isvalid/rewa.contract.json",
+            "--candidate",
+            "examples/date-fns-isvalid/ports/corrected",
+            "--only",
+            "ISVALID-YEAR1-001"
+          ],
+          "report": "examples/date-fns-isvalid/evidence/corrected/reports/ISVALID-YEAR1-001.parity.json",
+          "witness": {
+            "evidence": "ev:date-fns.isValid.ts-go:ISVALID-YEAR1-001:g1",
+            "from": "port corrected run corrected",
+            "historical": false,
+            "class": "port-behavior",
+            "count": 1,
+            "input": [
+              {
+                "t": "datetime",
+                "v": {
+                  "ms": "-62135596800000"
+                }
+              }
+            ],
+            "env": "UTC/en-US",
+            "expected": {
+              "kind": "return",
+              "value": {
+                "t": "bool",
+                "v": true
+              },
+              "error": null
+            },
+            "actual": {
+              "kind": "return",
+              "value": {
+                "t": "bool",
+                "v": false
+              },
+              "error": null
+            },
+            "trace": "examples/date-fns-isvalid/year-0001.trace:6"
+          }
+        }
+      ],
+      "callerGap": {
+        "caller": "pkgs/core/src/formatISO/index.ts#formatISO",
+        "calls": [
+          "pkgs/core/src/formatISO/index.ts:46"
+        ],
+        "reason": "No Obligation covers this caller. Its own observable outcome (a return or an exception) is not in any Trace.",
+        "check": "Add a caller Obligation for it to the Contract, with an Oracle recorded from the source caller (as FORMAT-THROW-001 does for format)."
+      },
+      "passed": [
+        "ISVALID-RANGE-001"
+      ],
+      "cypher": [
+        {
+          "text": "MATCH (s:SourceUnit) WHERE s.id = $caller OR s.symbol = $caller RETURN s.id AS id ORDER BY id",
+          "params": {
+            "caller": "formatISO"
+          }
+        },
+        {
+          "text": "MATCH p = (start:SourceUnit {id: $node})-[:CALLS*0..3]->(u:SourceUnit)\nWHERE all(r IN relationships(p) WHERE r.current = true OR $history)\nMATCH (u)<-[:COVERS]-(o:Obligation)\nOPTIONAL MATCH (port:Port)-[:CHECKED_BY]->(g:ParityGate {obligation: o.id})\nOPTIONAL MATCH (g)-[:FOUND]->(w:Witness)\nRETURN o.id AS obligation, o.criticality AS criticality, o.public AS public, o.oracle AS oracle, o.observe AS observe, o.note AS note,\n  u.id AS unit, length(p) AS hops, [r IN relationships(p) | r.kind] AS kinds,\n  [r IN relationships(p) | r.file + ':' + toString(r.line)] AS callsites, [r IN relationships(p) | r.current] AS currents,\n  [r IN relationships(p) | r.seeded] AS seeded, [r IN relationships(p) | r.commit] AS commits,\n  port.id AS port, port.candidateSha256 AS portSha256, port.dir AS portDir, port.current AS portCurrent, port.origin AS portOrigin,\n  g.status AS status, g.reasons AS reasons, g.cases AS cases, g.failed AS failed, g.report AS report, g.createdAt AS checkedAt, g.run AS run,\n  w.evidence AS evidence, w.class AS class, w.count AS count, w.input AS input, w.env AS env, w.expected AS expected,\n  w.actual AS actual, w.traceFile AS traceFile, w.traceLine AS traceLine",
+          "params": {
+            "node": "pkgs/core/src/formatISO/index.ts#formatISO",
+            "history": true
+          }
+        }
+      ],
+      "budget": {
+        "unit": "bytes",
+        "cap": 8000,
+        "used": 0,
+        "truncated": false
+      }
+    }
+  },
+  "samples": [
+    {
+      "case": "format-current-year1",
+      "repetition": 1,
+      "agreement": true,
+      "runs": [
+        {
+          "backend": "relate",
+          "exit": 0,
+          "stderr": "",
+          "wallMs": 935.03,
+          "stdoutBytes": 4798,
+          "stdoutSha256": "42d68da8d68a539329d08327398b3da15279d11b51280dd1cdd0fb4514eeb580",
+          "actionBytes": 1794,
+          "correct": true,
+          "firstActionCorrect": true,
+          "wrongAlerts": 0,
+          "disagreements": []
+        },
+        {
+          "backend": "flat",
+          "exit": 0,
+          "stderr": "",
+          "wallMs": 928.56,
+          "stdoutBytes": 4796,
+          "stdoutSha256": "da51b3d9c5360f5a634faa0f98a05476ba69d5c0d1c38e8c133a9ec8434778fb",
+          "actionBytes": 1794,
+          "correct": true,
+          "firstActionCorrect": true,
+          "wrongAlerts": 0,
+          "disagreements": []
+        }
+      ]
+    },
+    {
+      "case": "unknown-caller",
+      "repetition": 1,
+      "agreement": true,
+      "runs": [
+        {
+          "backend": "relate",
+          "exit": 2,
+          "stderr": "rewa graph next: no SourceUnit \"relatePilotNonexistentCaller\" in the store",
+          "wallMs": 849.36,
+          "stdoutBytes": 0,
+          "stdoutSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "actionBytes": null,
+          "correct": true,
+          "firstActionCorrect": false,
+          "wrongAlerts": 0,
+          "disagreements": []
+        },
+        {
+          "backend": "flat",
+          "exit": 2,
+          "stderr": "rewa graph next: no SourceUnit \"relatePilotNonexistentCaller\" in the store",
+          "wallMs": 890.04,
+          "stdoutBytes": 0,
+          "stdoutSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "actionBytes": null,
+          "correct": true,
+          "firstActionCorrect": false,
+          "wrongAlerts": 0,
+          "disagreements": []
+        }
+      ]
+    },
+    {
+      "case": "format-fixed-open-oracle",
+      "repetition": 1,
+      "agreement": true,
+      "runs": [
+        {
+          "backend": "flat",
+          "exit": 0,
+          "stderr": "",
+          "wallMs": 1163.86,
+          "stdoutBytes": 3140,
+          "stdoutSha256": "f01b75f6c3976a8615914290e6f6f8e8e515d56c673c5a0332b3a74946bb5718",
+          "actionBytes": 783,
+          "correct": true,
+          "firstActionCorrect": true,
+          "wrongAlerts": 0,
+          "disagreements": []
+        },
+        {
+          "backend": "relate",
+          "exit": 0,
+          "stderr": "",
+          "wallMs": 1123.99,
+          "stdoutBytes": 3142,
+          "stdoutSha256": "bbdca3c6ed8167a765f5b0136477dcaecea7fd94b9ec0eb541b66d55f2d89778",
+          "actionBytes": 783,
+          "correct": true,
+          "firstActionCorrect": true,
+          "wrongAlerts": 0,
+          "disagreements": []
+        }
+      ]
+    },
+    {
+      "case": "format-unchecked-candidate",
+      "repetition": 1,
+      "agreement": true,
+      "runs": [
+        {
+          "backend": "flat",
+          "exit": 0,
+          "stderr": "",
+          "wallMs": 937.09,
+          "stdoutBytes": 6508,
+          "stdoutSha256": "b99d7ff7232cd050743ec02d5fd4e670b08fd7fd61cd0160aaf5b408a6905fbe",
+          "actionBytes": 2912,
+          "correct": true,
+          "firstActionCorrect": true,
+          "wrongAlerts": 0,
+          "disagreements": []
+        },
+        {
+          "backend": "relate",
+          "exit": 0,
+          "stderr": "",
+          "wallMs": 1109.78,
+          "stdoutBytes": 6510,
+          "stdoutSha256": "1199f51476db238afd14395d6e6d9408f4161688a0603223754c757d1abbf1e8",
+          "actionBytes": 2912,
+          "correct": true,
+          "firstActionCorrect": true,
+          "wrongAlerts": 0,
+          "disagreements": []
+        }
+      ]
+    },
+    {
+      "case": "ismatch-passed-but-uncovered",
+      "repetition": 1,
+      "agreement": true,
+      "runs": [
+        {
+          "backend": "relate",
+          "exit": 0,
+          "stderr": "",
+          "wallMs": 1148.73,
+          "stdoutBytes": 2495,
+          "stdoutSha256": "903b103363abff4a0e56005b7c46fd98330315cf717e7e9384291aeee1b1f079",
+          "actionBytes": 2,
+          "correct": true,
+          "firstActionCorrect": true,
+          "wrongAlerts": 0,
+          "disagreements": []
+        },
+        {
+          "backend": "flat",
+          "exit": 0,
+          "stderr": "",
+          "wallMs": 1139.33,
+          "stdoutBytes": 2493,
+          "stdoutSha256": "2646bd94d71d1043cce7bee34e791caa7e540272779d98ef1003f2408b82d8cd",
+          "actionBytes": 2,
+          "correct": true,
+          "firstActionCorrect": true,
+          "wrongAlerts": 0,
+          "disagreements": []
+        }
+      ]
+    },
+    {
+      "case": "formatiso-no-current-edge",
+      "repetition": 1,
+      "agreement": true,
+      "runs": [
+        {
+          "backend": "flat",
+          "exit": 0,
+          "stderr": "",
+          "wallMs": 1085.97,
+          "stdoutBytes": 2043,
+          "stdoutSha256": "32fbb698ae85d1b4dd26da3ef1d003c07abbd7051818c0fa33c4357760bfe2e7",
+          "actionBytes": 2,
+          "correct": true,
+          "firstActionCorrect": true,
+          "wrongAlerts": 0,
+          "disagreements": []
+        },
+        {
+          "backend": "relate",
+          "exit": 0,
+          "stderr": "",
+          "wallMs": 967.7,
+          "stdoutBytes": 2045,
+          "stdoutSha256": "7c39ad7ae12bc95c8480cb7ba33452cace64b6ffe19da607a34fa491df47974d",
+          "actionBytes": 2,
+          "correct": true,
+          "firstActionCorrect": true,
+          "wrongAlerts": 0,
+          "disagreements": []
+        }
+      ]
+    },
+    {
+      "case": "isvalid-fixed-clean",
+      "repetition": 1,
+      "agreement": true,
+      "runs": [
+        {
+          "backend": "relate",
+          "exit": 0,
+          "stderr": "",
+          "wallMs": 853.4,
+          "stdoutBytes": 2108,
+          "stdoutSha256": "b867191e0e41d523e46919bdd1256393662639e0a2c93f94a070fa66aecacf53",
+          "actionBytes": 2,
+          "correct": true,
+          "firstActionCorrect": true,
+          "wrongAlerts": 0,
+          "disagreements": []
+        },
+        {
+          "backend": "flat",
+          "exit": 0,
+          "stderr": "",
+          "wallMs": 768.5,
+          "stdoutBytes": 2106,
+          "stdoutSha256": "7dec29f6fb9acd9a7ee2c3f265ffe081064b7850ee99d226a14d748119fbcf95",
+          "actionBytes": 2,
+          "correct": true,
+          "firstActionCorrect": true,
+          "wrongAlerts": 0,
+          "disagreements": []
+        }
+      ]
+    },
+    {
+      "case": "intlformat-inferred-control",
+      "repetition": 1,
+      "agreement": true,
+      "runs": [
+        {
+          "backend": "flat",
+          "exit": 0,
+          "stderr": "",
+          "wallMs": 798.47,
+          "stdoutBytes": 4272,
+          "stdoutSha256": "30cf4156a6b4fcf79200cb61670392b2215d66c04f9977c76aec74c478795244",
+          "actionBytes": 1101,
+          "correct": true,
+          "firstActionCorrect": true,
+          "wrongAlerts": 0,
+          "disagreements": []
+        },
+        {
+          "backend": "relate",
+          "exit": 0,
+          "stderr": "",
+          "wallMs": 828.76,
+          "stdoutBytes": 4274,
+          "stdoutSha256": "3a216a5ccbe1d4ae6169fd5d16ca96bc6d28847601df2242e469f8ca6f88c56d",
+          "actionBytes": 1101,
+          "correct": true,
+          "firstActionCorrect": true,
+          "wrongAlerts": 0,
+          "disagreements": []
+        }
+      ]
+    },
+    {
+      "case": "format-legacy-both",
+      "repetition": 1,
+      "agreement": true,
+      "runs": [
+        {
+          "backend": "flat",
+          "exit": 0,
+          "stderr": "",
+          "wallMs": 773.5,
+          "stdoutBytes": 6361,
+          "stdoutSha256": "4c42459bffe9e5568283be833a90052d438d1c1f059dfef8ff6bb514f584afbb",
+          "actionBytes": 2775,
+          "correct": true,
+          "firstActionCorrect": true,
+          "wrongAlerts": 0,
+          "disagreements": []
+        },
+        {
+          "backend": "relate",
+          "exit": 0,
+          "stderr": "",
+          "wallMs": 826.49,
+          "stdoutBytes": 6363,
+          "stdoutSha256": "7734c9d620103eb274ce468353d2ea5efa0b17e90810e4fb3a659be1183864e6",
+          "actionBytes": 2775,
+          "correct": true,
+          "firstActionCorrect": true,
+          "wrongAlerts": 0,
+          "disagreements": []
+        }
+      ]
+    },
+    {
+      "case": "lightformat-throwing-boundary",
+      "repetition": 1,
+      "agreement": true,
+      "runs": [
+        {
+          "backend": "flat",
+          "exit": 0,
+          "stderr": "",
+          "wallMs": 872.83,
+          "stdoutBytes": 4188,
+          "stdoutSha256": "5c8bed7b6b46544a4bfd60ce6ad897c17d1bbd95994fa36446421c22d8149dae",
+          "actionBytes": 1018,
+          "correct": true,
+          "firstActionCorrect": true,
+          "wrongAlerts": 0,
+          "disagreements": []
+        },
+        {
+          "backend": "relate",
+          "exit": 0,
+          "stderr": "",
+          "wallMs": 1010.9,
+          "stdoutBytes": 4190,
+          "stdoutSha256": "e6bf92bc516d201bb256449e08e9f6eca054d3defe96186831c0f87055413a8d",
+          "actionBytes": 1018,
+          "correct": true,
+          "firstActionCorrect": true,
+          "wrongAlerts": 0,
+          "disagreements": []
+        }
+      ]
+    },
+    {
+      "case": "business-days-duplicate-calls",
+      "repetition": 1,
+      "agreement": true,
+      "runs": [
+        {
+          "backend": "flat",
+          "exit": 0,
+          "stderr": "",
+          "wallMs": 963.17,
+          "stdoutBytes": 4305,
+          "stdoutSha256": "a044fdc847b337ab0b18370f1e5674258cce953e939cdfcc59fb0294f591daa6",
+          "actionBytes": 1031,
+          "correct": true,
+          "firstActionCorrect": true,
+          "wrongAlerts": 0,
+          "disagreements": []
+        },
+        {
+          "backend": "relate",
+          "exit": 0,
+          "stderr": "",
+          "wallMs": 1205.2,
+          "stdoutBytes": 4307,
+          "stdoutSha256": "713e6c2adbee187f6f5fd38ff8641a8c75e65a397fbe56692f4c121bde2e45fd",
+          "actionBytes": 1031,
+          "correct": true,
+          "firstActionCorrect": true,
+          "wrongAlerts": 0,
+          "disagreements": []
+        }
+      ]
+    },
+    {
+      "case": "formatiso-history-opt-in",
+      "repetition": 1,
+      "agreement": true,
+      "runs": [
+        {
+          "backend": "relate",
+          "exit": 0,
+          "stderr": "",
+          "wallMs": 1182.67,
+          "stdoutBytes": 4170,
+          "stdoutSha256": "3c42e53e6bbd1b61068d1615d5c572a958bc6574096c26ed94077d97938155a7",
+          "actionBytes": 1015,
+          "correct": true,
+          "firstActionCorrect": true,
+          "wrongAlerts": 0,
+          "disagreements": []
+        },
+        {
+          "backend": "flat",
+          "exit": 0,
+          "stderr": "",
+          "wallMs": 1130.53,
+          "stdoutBytes": 4168,
+          "stdoutSha256": "53880d6762494cd9192605d00a37543d93bc0abc809c3fcd34820f02abfa7fbb",
+          "actionBytes": 1015,
+          "correct": true,
+          "firstActionCorrect": true,
+          "wrongAlerts": 0,
+          "disagreements": []
+        }
+      ]
+    },
+    {
+      "case": "format-legacy-both",
+      "repetition": 2,
+      "agreement": true,
+      "runs": [
+        {
+          "backend": "relate",
+          "exit": 0,
+          "stderr": "",
+          "wallMs": 867.3,
+          "stdoutBytes": 6363,
+          "stdoutSha256": "7734c9d620103eb274ce468353d2ea5efa0b17e90810e4fb3a659be1183864e6",
+          "actionBytes": 2775,
+          "correct": true,
+          "firstActionCorrect": true,
+          "wrongAlerts": 0,
+          "disagreements": []
+        },
+        {
+          "backend": "flat",
+          "exit": 0,
+          "stderr": "",
+          "wallMs": 1032.48,
+          "stdoutBytes": 6361,
+          "stdoutSha256": "4c42459bffe9e5568283be833a90052d438d1c1f059dfef8ff6bb514f584afbb",
+          "actionBytes": 2775,
+          "correct": true,
+          "firstActionCorrect": true,
+          "wrongAlerts": 0,
+          "disagreements": []
+        }
+      ]
+    },
+    {
+      "case": "format-fixed-open-oracle",
+      "repetition": 2,
+      "agreement": true,
+      "runs": [
+        {
+          "backend": "relate",
+          "exit": 0,
+          "stderr": "",
+          "wallMs": 1129.79,
+          "stdoutBytes": 3142,
+          "stdoutSha256": "bbdca3c6ed8167a765f5b0136477dcaecea7fd94b9ec0eb541b66d55f2d89778",
+          "actionBytes": 783,
+          "correct": true,
+          "firstActionCorrect": true,
+          "wrongAlerts": 0,
+          "disagreements": []
+        },
+        {
+          "backend": "flat",
+          "exit": 0,
+          "stderr": "",
+          "wallMs": 1144.2,
+          "stdoutBytes": 3140,
+          "stdoutSha256": "f01b75f6c3976a8615914290e6f6f8e8e515d56c673c5a0332b3a74946bb5718",
+          "actionBytes": 783,
+          "correct": true,
+          "firstActionCorrect": true,
+          "wrongAlerts": 0,
+          "disagreements": []
+        }
+      ]
+    },
+    {
+      "case": "format-unchecked-candidate",
+      "repetition": 2,
+      "agreement": true,
+      "runs": [
+        {
+          "backend": "flat",
+          "exit": 0,
+          "stderr": "",
+          "wallMs": 1184.35,
+          "stdoutBytes": 6508,
+          "stdoutSha256": "b99d7ff7232cd050743ec02d5fd4e670b08fd7fd61cd0160aaf5b408a6905fbe",
+          "actionBytes": 2912,
+          "correct": true,
+          "firstActionCorrect": true,
+          "wrongAlerts": 0,
+          "disagreements": []
+        },
+        {
+          "backend": "relate",
+          "exit": 0,
+          "stderr": "",
+          "wallMs": 1304.7,
+          "stdoutBytes": 6510,
+          "stdoutSha256": "1199f51476db238afd14395d6e6d9408f4161688a0603223754c757d1abbf1e8",
+          "actionBytes": 2912,
+          "correct": true,
+          "firstActionCorrect": true,
+          "wrongAlerts": 0,
+          "disagreements": []
+        }
+      ]
+    },
+    {
+      "case": "format-current-year1",
+      "repetition": 2,
+      "agreement": true,
+      "runs": [
+        {
+          "backend": "flat",
+          "exit": 0,
+          "stderr": "",
+          "wallMs": 1162.09,
+          "stdoutBytes": 4796,
+          "stdoutSha256": "da51b3d9c5360f5a634faa0f98a05476ba69d5c0d1c38e8c133a9ec8434778fb",
+          "actionBytes": 1794,
+          "correct": true,
+          "firstActionCorrect": true,
+          "wrongAlerts": 0,
+          "disagreements": []
+        },
+        {
+          "backend": "relate",
+          "exit": 0,
+          "stderr": "",
+          "wallMs": 1128.32,
+          "stdoutBytes": 4798,
+          "stdoutSha256": "42d68da8d68a539329d08327398b3da15279d11b51280dd1cdd0fb4514eeb580",
+          "actionBytes": 1794,
+          "correct": true,
+          "firstActionCorrect": true,
+          "wrongAlerts": 0,
+          "disagreements": []
+        }
+      ]
+    },
+    {
+      "case": "isvalid-fixed-clean",
+      "repetition": 2,
+      "agreement": true,
+      "runs": [
+        {
+          "backend": "flat",
+          "exit": 0,
+          "stderr": "",
+          "wallMs": 1292.53,
+          "stdoutBytes": 2106,
+          "stdoutSha256": "7dec29f6fb9acd9a7ee2c3f265ffe081064b7850ee99d226a14d748119fbcf95",
+          "actionBytes": 2,
+          "correct": true,
+          "firstActionCorrect": true,
+          "wrongAlerts": 0,
+          "disagreements": []
+        },
+        {
+          "backend": "relate",
+          "exit": 0,
+          "stderr": "",
+          "wallMs": 1364.9,
+          "stdoutBytes": 2108,
+          "stdoutSha256": "b867191e0e41d523e46919bdd1256393662639e0a2c93f94a070fa66aecacf53",
+          "actionBytes": 2,
+          "correct": true,
+          "firstActionCorrect": true,
+          "wrongAlerts": 0,
+          "disagreements": []
+        }
+      ]
+    },
+    {
+      "case": "lightformat-throwing-boundary",
+      "repetition": 2,
+      "agreement": true,
+      "runs": [
+        {
+          "backend": "relate",
+          "exit": 0,
+          "stderr": "",
+          "wallMs": 1087.73,
+          "stdoutBytes": 4190,
+          "stdoutSha256": "e6bf92bc516d201bb256449e08e9f6eca054d3defe96186831c0f87055413a8d",
+          "actionBytes": 1018,
+          "correct": true,
+          "firstActionCorrect": true,
+          "wrongAlerts": 0,
+          "disagreements": []
+        },
+        {
+          "backend": "flat",
+          "exit": 0,
+          "stderr": "",
+          "wallMs": 1087.91,
+          "stdoutBytes": 4188,
+          "stdoutSha256": "5c8bed7b6b46544a4bfd60ce6ad897c17d1bbd95994fa36446421c22d8149dae",
+          "actionBytes": 1018,
+          "correct": true,
+          "firstActionCorrect": true,
+          "wrongAlerts": 0,
+          "disagreements": []
+        }
+      ]
+    },
+    {
+      "case": "formatiso-no-current-edge",
+      "repetition": 2,
+      "agreement": true,
+      "runs": [
+        {
+          "backend": "flat",
+          "exit": 0,
+          "stderr": "",
+          "wallMs": 1039.16,
+          "stdoutBytes": 2043,
+          "stdoutSha256": "32fbb698ae85d1b4dd26da3ef1d003c07abbd7051818c0fa33c4357760bfe2e7",
+          "actionBytes": 2,
+          "correct": true,
+          "firstActionCorrect": true,
+          "wrongAlerts": 0,
+          "disagreements": []
+        },
+        {
+          "backend": "relate",
+          "exit": 0,
+          "stderr": "",
+          "wallMs": 1055.99,
+          "stdoutBytes": 2045,
+          "stdoutSha256": "7c39ad7ae12bc95c8480cb7ba33452cace64b6ffe19da607a34fa491df47974d",
+          "actionBytes": 2,
+          "correct": true,
+          "firstActionCorrect": true,
+          "wrongAlerts": 0,
+          "disagreements": []
+        }
+      ]
+    },
+    {
+      "case": "ismatch-passed-but-uncovered",
+      "repetition": 2,
+      "agreement": true,
+      "runs": [
+        {
+          "backend": "flat",
+          "exit": 0,
+          "stderr": "",
+          "wallMs": 1002.85,
+          "stdoutBytes": 2493,
+          "stdoutSha256": "2646bd94d71d1043cce7bee34e791caa7e540272779d98ef1003f2408b82d8cd",
+          "actionBytes": 2,
+          "correct": true,
+          "firstActionCorrect": true,
+          "wrongAlerts": 0,
+          "disagreements": []
+        },
+        {
+          "backend": "relate",
+          "exit": 0,
+          "stderr": "",
+          "wallMs": 1176.5,
+          "stdoutBytes": 2495,
+          "stdoutSha256": "903b103363abff4a0e56005b7c46fd98330315cf717e7e9384291aeee1b1f079",
+          "actionBytes": 2,
+          "correct": true,
+          "firstActionCorrect": true,
+          "wrongAlerts": 0,
+          "disagreements": []
+        }
+      ]
+    },
+    {
+      "case": "intlformat-inferred-control",
+      "repetition": 2,
+      "agreement": true,
+      "runs": [
+        {
+          "backend": "relate",
+          "exit": 0,
+          "stderr": "",
+          "wallMs": 1116.79,
+          "stdoutBytes": 4274,
+          "stdoutSha256": "3a216a5ccbe1d4ae6169fd5d16ca96bc6d28847601df2242e469f8ca6f88c56d",
+          "actionBytes": 1101,
+          "correct": true,
+          "firstActionCorrect": true,
+          "wrongAlerts": 0,
+          "disagreements": []
+        },
+        {
+          "backend": "flat",
+          "exit": 0,
+          "stderr": "",
+          "wallMs": 1219.16,
+          "stdoutBytes": 4272,
+          "stdoutSha256": "30cf4156a6b4fcf79200cb61670392b2215d66c04f9977c76aec74c478795244",
+          "actionBytes": 1101,
+          "correct": true,
+          "firstActionCorrect": true,
+          "wrongAlerts": 0,
+          "disagreements": []
+        }
+      ]
+    },
+    {
+      "case": "unknown-caller",
+      "repetition": 2,
+      "agreement": true,
+      "runs": [
+        {
+          "backend": "flat",
+          "exit": 2,
+          "stderr": "rewa graph next: no SourceUnit \"relatePilotNonexistentCaller\" in the store",
+          "wallMs": 1234.28,
+          "stdoutBytes": 0,
+          "stdoutSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "actionBytes": null,
+          "correct": true,
+          "firstActionCorrect": false,
+          "wrongAlerts": 0,
+          "disagreements": []
+        },
+        {
+          "backend": "relate",
+          "exit": 2,
+          "stderr": "rewa graph next: no SourceUnit \"relatePilotNonexistentCaller\" in the store",
+          "wallMs": 1186.23,
+          "stdoutBytes": 0,
+          "stdoutSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "actionBytes": null,
+          "correct": true,
+          "firstActionCorrect": false,
+          "wrongAlerts": 0,
+          "disagreements": []
+        }
+      ]
+    },
+    {
+      "case": "business-days-duplicate-calls",
+      "repetition": 2,
+      "agreement": true,
+      "runs": [
+        {
+          "backend": "flat",
+          "exit": 0,
+          "stderr": "",
+          "wallMs": 1160.72,
+          "stdoutBytes": 4305,
+          "stdoutSha256": "a044fdc847b337ab0b18370f1e5674258cce953e939cdfcc59fb0294f591daa6",
+          "actionBytes": 1031,
+          "correct": true,
+          "firstActionCorrect": true,
+          "wrongAlerts": 0,
+          "disagreements": []
+        },
+        {
+          "backend": "relate",
+          "exit": 0,
+          "stderr": "",
+          "wallMs": 1134.4,
+          "stdoutBytes": 4307,
+          "stdoutSha256": "713e6c2adbee187f6f5fd38ff8641a8c75e65a397fbe56692f4c121bde2e45fd",
+          "actionBytes": 1031,
+          "correct": true,
+          "firstActionCorrect": true,
+          "wrongAlerts": 0,
+          "disagreements": []
+        }
+      ]
+    },
+    {
+      "case": "formatiso-history-opt-in",
+      "repetition": 2,
+      "agreement": true,
+      "runs": [
+        {
+          "backend": "flat",
+          "exit": 0,
+          "stderr": "",
+          "wallMs": 985.44,
+          "stdoutBytes": 4168,
+          "stdoutSha256": "53880d6762494cd9192605d00a37543d93bc0abc809c3fcd34820f02abfa7fbb",
+          "actionBytes": 1015,
+          "correct": true,
+          "firstActionCorrect": true,
+          "wrongAlerts": 0,
+          "disagreements": []
+        },
+        {
+          "backend": "relate",
+          "exit": 0,
+          "stderr": "",
+          "wallMs": 1047.73,
+          "stdoutBytes": 4170,
+          "stdoutSha256": "3c42e53e6bbd1b61068d1615d5c572a958bc6574096c26ed94077d97938155a7",
+          "actionBytes": 1015,
+          "correct": true,
+          "firstActionCorrect": true,
+          "wrongAlerts": 0,
+          "disagreements": []
+        }
+      ]
+    },
+    {
+      "case": "lightformat-throwing-boundary",
+      "repetition": 3,
+      "agreement": true,
+      "runs": [
+        {
+          "backend": "flat",
+          "exit": 0,
+          "stderr": "",
+          "wallMs": 1160.87,
+          "stdoutBytes": 4188,
+          "stdoutSha256": "5c8bed7b6b46544a4bfd60ce6ad897c17d1bbd95994fa36446421c22d8149dae",
+          "actionBytes": 1018,
+          "correct": true,
+          "firstActionCorrect": true,
+          "wrongAlerts": 0,
+          "disagreements": []
+        },
+        {
+          "backend": "relate",
+          "exit": 0,
+          "stderr": "",
+          "wallMs": 1100.26,
+          "stdoutBytes": 4190,
+          "stdoutSha256": "e6bf92bc516d201bb256449e08e9f6eca054d3defe96186831c0f87055413a8d",
+          "actionBytes": 1018,
+          "correct": true,
+          "firstActionCorrect": true,
+          "wrongAlerts": 0,
+          "disagreements": []
+        }
+      ]
+    },
+    {
+      "case": "format-legacy-both",
+      "repetition": 3,
+      "agreement": true,
+      "runs": [
+        {
+          "backend": "relate",
+          "exit": 0,
+          "stderr": "",
+          "wallMs": 1017.86,
+          "stdoutBytes": 6363,
+          "stdoutSha256": "7734c9d620103eb274ce468353d2ea5efa0b17e90810e4fb3a659be1183864e6",
+          "actionBytes": 2775,
+          "correct": true,
+          "firstActionCorrect": true,
+          "wrongAlerts": 0,
+          "disagreements": []
+        },
+        {
+          "backend": "flat",
+          "exit": 0,
+          "stderr": "",
+          "wallMs": 975.54,
+          "stdoutBytes": 6361,
+          "stdoutSha256": "4c42459bffe9e5568283be833a90052d438d1c1f059dfef8ff6bb514f584afbb",
+          "actionBytes": 2775,
+          "correct": true,
+          "firstActionCorrect": true,
+          "wrongAlerts": 0,
+          "disagreements": []
+        }
+      ]
+    },
+    {
+      "case": "intlformat-inferred-control",
+      "repetition": 3,
+      "agreement": true,
+      "runs": [
+        {
+          "backend": "relate",
+          "exit": 0,
+          "stderr": "",
+          "wallMs": 924.4,
+          "stdoutBytes": 4274,
+          "stdoutSha256": "3a216a5ccbe1d4ae6169fd5d16ca96bc6d28847601df2242e469f8ca6f88c56d",
+          "actionBytes": 1101,
+          "correct": true,
+          "firstActionCorrect": true,
+          "wrongAlerts": 0,
+          "disagreements": []
+        },
+        {
+          "backend": "flat",
+          "exit": 0,
+          "stderr": "",
+          "wallMs": 822.55,
+          "stdoutBytes": 4272,
+          "stdoutSha256": "30cf4156a6b4fcf79200cb61670392b2215d66c04f9977c76aec74c478795244",
+          "actionBytes": 1101,
+          "correct": true,
+          "firstActionCorrect": true,
+          "wrongAlerts": 0,
+          "disagreements": []
+        }
+      ]
+    },
+    {
+      "case": "isvalid-fixed-clean",
+      "repetition": 3,
+      "agreement": true,
+      "runs": [
+        {
+          "backend": "flat",
+          "exit": 0,
+          "stderr": "",
+          "wallMs": 781.64,
+          "stdoutBytes": 2106,
+          "stdoutSha256": "7dec29f6fb9acd9a7ee2c3f265ffe081064b7850ee99d226a14d748119fbcf95",
+          "actionBytes": 2,
+          "correct": true,
+          "firstActionCorrect": true,
+          "wrongAlerts": 0,
+          "disagreements": []
+        },
+        {
+          "backend": "relate",
+          "exit": 0,
+          "stderr": "",
+          "wallMs": 826.91,
+          "stdoutBytes": 2108,
+          "stdoutSha256": "b867191e0e41d523e46919bdd1256393662639e0a2c93f94a070fa66aecacf53",
+          "actionBytes": 2,
+          "correct": true,
+          "firstActionCorrect": true,
+          "wrongAlerts": 0,
+          "disagreements": []
+        }
+      ]
+    },
+    {
+      "case": "unknown-caller",
+      "repetition": 3,
+      "agreement": true,
+      "runs": [
+        {
+          "backend": "flat",
+          "exit": 2,
+          "stderr": "rewa graph next: no SourceUnit \"relatePilotNonexistentCaller\" in the store",
+          "wallMs": 979.56,
+          "stdoutBytes": 0,
+          "stdoutSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "actionBytes": null,
+          "correct": true,
+          "firstActionCorrect": false,
+          "wrongAlerts": 0,
+          "disagreements": []
+        },
+        {
+          "backend": "relate",
+          "exit": 2,
+          "stderr": "rewa graph next: no SourceUnit \"relatePilotNonexistentCaller\" in the store",
+          "wallMs": 1156.94,
+          "stdoutBytes": 0,
+          "stdoutSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "actionBytes": null,
+          "correct": true,
+          "firstActionCorrect": false,
+          "wrongAlerts": 0,
+          "disagreements": []
+        }
+      ]
+    },
+    {
+      "case": "format-current-year1",
+      "repetition": 3,
+      "agreement": true,
+      "runs": [
+        {
+          "backend": "relate",
+          "exit": 0,
+          "stderr": "",
+          "wallMs": 1351.49,
+          "stdoutBytes": 4798,
+          "stdoutSha256": "42d68da8d68a539329d08327398b3da15279d11b51280dd1cdd0fb4514eeb580",
+          "actionBytes": 1794,
+          "correct": true,
+          "firstActionCorrect": true,
+          "wrongAlerts": 0,
+          "disagreements": []
+        },
+        {
+          "backend": "flat",
+          "exit": 0,
+          "stderr": "",
+          "wallMs": 1496.94,
+          "stdoutBytes": 4796,
+          "stdoutSha256": "da51b3d9c5360f5a634faa0f98a05476ba69d5c0d1c38e8c133a9ec8434778fb",
+          "actionBytes": 1794,
+          "correct": true,
+          "firstActionCorrect": true,
+          "wrongAlerts": 0,
+          "disagreements": []
+        }
+      ]
+    },
+    {
+      "case": "formatiso-history-opt-in",
+      "repetition": 3,
+      "agreement": true,
+      "runs": [
+        {
+          "backend": "relate",
+          "exit": 0,
+          "stderr": "",
+          "wallMs": 1179.97,
+          "stdoutBytes": 4170,
+          "stdoutSha256": "3c42e53e6bbd1b61068d1615d5c572a958bc6574096c26ed94077d97938155a7",
+          "actionBytes": 1015,
+          "correct": true,
+          "firstActionCorrect": true,
+          "wrongAlerts": 0,
+          "disagreements": []
+        },
+        {
+          "backend": "flat",
+          "exit": 0,
+          "stderr": "",
+          "wallMs": 1160.36,
+          "stdoutBytes": 4168,
+          "stdoutSha256": "53880d6762494cd9192605d00a37543d93bc0abc809c3fcd34820f02abfa7fbb",
+          "actionBytes": 1015,
+          "correct": true,
+          "firstActionCorrect": true,
+          "wrongAlerts": 0,
+          "disagreements": []
+        }
+      ]
+    },
+    {
+      "case": "business-days-duplicate-calls",
+      "repetition": 3,
+      "agreement": true,
+      "runs": [
+        {
+          "backend": "relate",
+          "exit": 0,
+          "stderr": "",
+          "wallMs": 978.9,
+          "stdoutBytes": 4307,
+          "stdoutSha256": "713e6c2adbee187f6f5fd38ff8641a8c75e65a397fbe56692f4c121bde2e45fd",
+          "actionBytes": 1031,
+          "correct": true,
+          "firstActionCorrect": true,
+          "wrongAlerts": 0,
+          "disagreements": []
+        },
+        {
+          "backend": "flat",
+          "exit": 0,
+          "stderr": "",
+          "wallMs": 919.56,
+          "stdoutBytes": 4305,
+          "stdoutSha256": "a044fdc847b337ab0b18370f1e5674258cce953e939cdfcc59fb0294f591daa6",
+          "actionBytes": 1031,
+          "correct": true,
+          "firstActionCorrect": true,
+          "wrongAlerts": 0,
+          "disagreements": []
+        }
+      ]
+    },
+    {
+      "case": "format-unchecked-candidate",
+      "repetition": 3,
+      "agreement": true,
+      "runs": [
+        {
+          "backend": "relate",
+          "exit": 0,
+          "stderr": "",
+          "wallMs": 1028.69,
+          "stdoutBytes": 6510,
+          "stdoutSha256": "1199f51476db238afd14395d6e6d9408f4161688a0603223754c757d1abbf1e8",
+          "actionBytes": 2912,
+          "correct": true,
+          "firstActionCorrect": true,
+          "wrongAlerts": 0,
+          "disagreements": []
+        },
+        {
+          "backend": "flat",
+          "exit": 0,
+          "stderr": "",
+          "wallMs": 939.71,
+          "stdoutBytes": 6508,
+          "stdoutSha256": "b99d7ff7232cd050743ec02d5fd4e670b08fd7fd61cd0160aaf5b408a6905fbe",
+          "actionBytes": 2912,
+          "correct": true,
+          "firstActionCorrect": true,
+          "wrongAlerts": 0,
+          "disagreements": []
+        }
+      ]
+    },
+    {
+      "case": "format-fixed-open-oracle",
+      "repetition": 3,
+      "agreement": true,
+      "runs": [
+        {
+          "backend": "flat",
+          "exit": 0,
+          "stderr": "",
+          "wallMs": 891.83,
+          "stdoutBytes": 3140,
+          "stdoutSha256": "f01b75f6c3976a8615914290e6f6f8e8e515d56c673c5a0332b3a74946bb5718",
+          "actionBytes": 783,
+          "correct": true,
+          "firstActionCorrect": true,
+          "wrongAlerts": 0,
+          "disagreements": []
+        },
+        {
+          "backend": "relate",
+          "exit": 0,
+          "stderr": "",
+          "wallMs": 963.16,
+          "stdoutBytes": 3142,
+          "stdoutSha256": "bbdca3c6ed8167a765f5b0136477dcaecea7fd94b9ec0eb541b66d55f2d89778",
+          "actionBytes": 783,
+          "correct": true,
+          "firstActionCorrect": true,
+          "wrongAlerts": 0,
+          "disagreements": []
+        }
+      ]
+    },
+    {
+      "case": "formatiso-no-current-edge",
+      "repetition": 3,
+      "agreement": true,
+      "runs": [
+        {
+          "backend": "relate",
+          "exit": 0,
+          "stderr": "",
+          "wallMs": 912.12,
+          "stdoutBytes": 2045,
+          "stdoutSha256": "7c39ad7ae12bc95c8480cb7ba33452cace64b6ffe19da607a34fa491df47974d",
+          "actionBytes": 2,
+          "correct": true,
+          "firstActionCorrect": true,
+          "wrongAlerts": 0,
+          "disagreements": []
+        },
+        {
+          "backend": "flat",
+          "exit": 0,
+          "stderr": "",
+          "wallMs": 946.06,
+          "stdoutBytes": 2043,
+          "stdoutSha256": "32fbb698ae85d1b4dd26da3ef1d003c07abbd7051818c0fa33c4357760bfe2e7",
+          "actionBytes": 2,
+          "correct": true,
+          "firstActionCorrect": true,
+          "wrongAlerts": 0,
+          "disagreements": []
+        }
+      ]
+    },
+    {
+      "case": "ismatch-passed-but-uncovered",
+      "repetition": 3,
+      "agreement": true,
+      "runs": [
+        {
+          "backend": "relate",
+          "exit": 0,
+          "stderr": "",
+          "wallMs": 1017.1,
+          "stdoutBytes": 2495,
+          "stdoutSha256": "903b103363abff4a0e56005b7c46fd98330315cf717e7e9384291aeee1b1f079",
+          "actionBytes": 2,
+          "correct": true,
+          "firstActionCorrect": true,
+          "wrongAlerts": 0,
+          "disagreements": []
+        },
+        {
+          "backend": "flat",
+          "exit": 0,
+          "stderr": "",
+          "wallMs": 935.55,
+          "stdoutBytes": 2493,
+          "stdoutSha256": "2646bd94d71d1043cce7bee34e791caa7e540272779d98ef1003f2408b82d8cd",
+          "actionBytes": 2,
+          "correct": true,
+          "firstActionCorrect": true,
+          "wrongAlerts": 0,
+          "disagreements": []
+        }
+      ]
+    },
+    {
+      "case": "intlformat-inferred-control",
+      "repetition": 4,
+      "agreement": true,
+      "runs": [
+        {
+          "backend": "flat",
+          "exit": 0,
+          "stderr": "",
+          "wallMs": 901.69,
+          "stdoutBytes": 4272,
+          "stdoutSha256": "30cf4156a6b4fcf79200cb61670392b2215d66c04f9977c76aec74c478795244",
+          "actionBytes": 1101,
+          "correct": true,
+          "firstActionCorrect": true,
+          "wrongAlerts": 0,
+          "disagreements": []
+        },
+        {
+          "backend": "relate",
+          "exit": 0,
+          "stderr": "",
+          "wallMs": 970.49,
+          "stdoutBytes": 4274,
+          "stdoutSha256": "3a216a5ccbe1d4ae6169fd5d16ca96bc6d28847601df2242e469f8ca6f88c56d",
+          "actionBytes": 1101,
+          "correct": true,
+          "firstActionCorrect": true,
+          "wrongAlerts": 0,
+          "disagreements": []
+        }
+      ]
+    },
+    {
+      "case": "unknown-caller",
+      "repetition": 4,
+      "agreement": true,
+      "runs": [
+        {
+          "backend": "relate",
+          "exit": 2,
+          "stderr": "rewa graph next: no SourceUnit \"relatePilotNonexistentCaller\" in the store",
+          "wallMs": 951.49,
+          "stdoutBytes": 0,
+          "stdoutSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "actionBytes": null,
+          "correct": true,
+          "firstActionCorrect": false,
+          "wrongAlerts": 0,
+          "disagreements": []
+        },
+        {
+          "backend": "flat",
+          "exit": 2,
+          "stderr": "rewa graph next: no SourceUnit \"relatePilotNonexistentCaller\" in the store",
+          "wallMs": 891.92,
+          "stdoutBytes": 0,
+          "stdoutSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "actionBytes": null,
+          "correct": true,
+          "firstActionCorrect": false,
+          "wrongAlerts": 0,
+          "disagreements": []
+        }
+      ]
+    },
+    {
+      "case": "format-unchecked-candidate",
+      "repetition": 4,
+      "agreement": true,
+      "runs": [
+        {
+          "backend": "relate",
+          "exit": 0,
+          "stderr": "",
+          "wallMs": 1041.61,
+          "stdoutBytes": 6510,
+          "stdoutSha256": "1199f51476db238afd14395d6e6d9408f4161688a0603223754c757d1abbf1e8",
+          "actionBytes": 2912,
+          "correct": true,
+          "firstActionCorrect": true,
+          "wrongAlerts": 0,
+          "disagreements": []
+        },
+        {
+          "backend": "flat",
+          "exit": 0,
+          "stderr": "",
+          "wallMs": 920.03,
+          "stdoutBytes": 6508,
+          "stdoutSha256": "b99d7ff7232cd050743ec02d5fd4e670b08fd7fd61cd0160aaf5b408a6905fbe",
+          "actionBytes": 2912,
+          "correct": true,
+          "firstActionCorrect": true,
+          "wrongAlerts": 0,
+          "disagreements": []
+        }
+      ]
+    },
+    {
+      "case": "formatiso-no-current-edge",
+      "repetition": 4,
+      "agreement": true,
+      "runs": [
+        {
+          "backend": "relate",
+          "exit": 0,
+          "stderr": "",
+          "wallMs": 960.59,
+          "stdoutBytes": 2045,
+          "stdoutSha256": "7c39ad7ae12bc95c8480cb7ba33452cace64b6ffe19da607a34fa491df47974d",
+          "actionBytes": 2,
+          "correct": true,
+          "firstActionCorrect": true,
+          "wrongAlerts": 0,
+          "disagreements": []
+        },
+        {
+          "backend": "flat",
+          "exit": 0,
+          "stderr": "",
+          "wallMs": 1073.33,
+          "stdoutBytes": 2043,
+          "stdoutSha256": "32fbb698ae85d1b4dd26da3ef1d003c07abbd7051818c0fa33c4357760bfe2e7",
+          "actionBytes": 2,
+          "correct": true,
+          "firstActionCorrect": true,
+          "wrongAlerts": 0,
+          "disagreements": []
+        }
+      ]
+    },
+    {
+      "case": "formatiso-history-opt-in",
+      "repetition": 4,
+      "agreement": true,
+      "runs": [
+        {
+          "backend": "flat",
+          "exit": 0,
+          "stderr": "",
+          "wallMs": 1210.43,
+          "stdoutBytes": 4168,
+          "stdoutSha256": "53880d6762494cd9192605d00a37543d93bc0abc809c3fcd34820f02abfa7fbb",
+          "actionBytes": 1015,
+          "correct": true,
+          "firstActionCorrect": true,
+          "wrongAlerts": 0,
+          "disagreements": []
+        },
+        {
+          "backend": "relate",
+          "exit": 0,
+          "stderr": "",
+          "wallMs": 1263.61,
+          "stdoutBytes": 4170,
+          "stdoutSha256": "3c42e53e6bbd1b61068d1615d5c572a958bc6574096c26ed94077d97938155a7",
+          "actionBytes": 1015,
+          "correct": true,
+          "firstActionCorrect": true,
+          "wrongAlerts": 0,
+          "disagreements": []
+        }
+      ]
+    },
+    {
+      "case": "format-current-year1",
+      "repetition": 4,
+      "agreement": true,
+      "runs": [
+        {
+          "backend": "flat",
+          "exit": 0,
+          "stderr": "",
+          "wallMs": 1001.44,
+          "stdoutBytes": 4796,
+          "stdoutSha256": "da51b3d9c5360f5a634faa0f98a05476ba69d5c0d1c38e8c133a9ec8434778fb",
+          "actionBytes": 1794,
+          "correct": true,
+          "firstActionCorrect": true,
+          "wrongAlerts": 0,
+          "disagreements": []
+        },
+        {
+          "backend": "relate",
+          "exit": 0,
+          "stderr": "",
+          "wallMs": 1038.46,
+          "stdoutBytes": 4798,
+          "stdoutSha256": "42d68da8d68a539329d08327398b3da15279d11b51280dd1cdd0fb4514eeb580",
+          "actionBytes": 1794,
+          "correct": true,
+          "firstActionCorrect": true,
+          "wrongAlerts": 0,
+          "disagreements": []
+        }
+      ]
+    },
+    {
+      "case": "lightformat-throwing-boundary",
+      "repetition": 4,
+      "agreement": true,
+      "runs": [
+        {
+          "backend": "relate",
+          "exit": 0,
+          "stderr": "",
+          "wallMs": 985.83,
+          "stdoutBytes": 4190,
+          "stdoutSha256": "e6bf92bc516d201bb256449e08e9f6eca054d3defe96186831c0f87055413a8d",
+          "actionBytes": 1018,
+          "correct": true,
+          "firstActionCorrect": true,
+          "wrongAlerts": 0,
+          "disagreements": []
+        },
+        {
+          "backend": "flat",
+          "exit": 0,
+          "stderr": "",
+          "wallMs": 882.16,
+          "stdoutBytes": 4188,
+          "stdoutSha256": "5c8bed7b6b46544a4bfd60ce6ad897c17d1bbd95994fa36446421c22d8149dae",
+          "actionBytes": 1018,
+          "correct": true,
+          "firstActionCorrect": true,
+          "wrongAlerts": 0,
+          "disagreements": []
+        }
+      ]
+    },
+    {
+      "case": "isvalid-fixed-clean",
+      "repetition": 4,
+      "agreement": true,
+      "runs": [
+        {
+          "backend": "relate",
+          "exit": 0,
+          "stderr": "",
+          "wallMs": 923.05,
+          "stdoutBytes": 2108,
+          "stdoutSha256": "b867191e0e41d523e46919bdd1256393662639e0a2c93f94a070fa66aecacf53",
+          "actionBytes": 2,
+          "correct": true,
+          "firstActionCorrect": true,
+          "wrongAlerts": 0,
+          "disagreements": []
+        },
+        {
+          "backend": "flat",
+          "exit": 0,
+          "stderr": "",
+          "wallMs": 956.73,
+          "stdoutBytes": 2106,
+          "stdoutSha256": "7dec29f6fb9acd9a7ee2c3f265ffe081064b7850ee99d226a14d748119fbcf95",
+          "actionBytes": 2,
+          "correct": true,
+          "firstActionCorrect": true,
+          "wrongAlerts": 0,
+          "disagreements": []
+        }
+      ]
+    },
+    {
+      "case": "format-fixed-open-oracle",
+      "repetition": 4,
+      "agreement": true,
+      "runs": [
+        {
+          "backend": "relate",
+          "exit": 0,
+          "stderr": "",
+          "wallMs": 920.33,
+          "stdoutBytes": 3142,
+          "stdoutSha256": "bbdca3c6ed8167a765f5b0136477dcaecea7fd94b9ec0eb541b66d55f2d89778",
+          "actionBytes": 783,
+          "correct": true,
+          "firstActionCorrect": true,
+          "wrongAlerts": 0,
+          "disagreements": []
+        },
+        {
+          "backend": "flat",
+          "exit": 0,
+          "stderr": "",
+          "wallMs": 864.91,
+          "stdoutBytes": 3140,
+          "stdoutSha256": "f01b75f6c3976a8615914290e6f6f8e8e515d56c673c5a0332b3a74946bb5718",
+          "actionBytes": 783,
+          "correct": true,
+          "firstActionCorrect": true,
+          "wrongAlerts": 0,
+          "disagreements": []
+        }
+      ]
+    },
+    {
+      "case": "business-days-duplicate-calls",
+      "repetition": 4,
+      "agreement": true,
+      "runs": [
+        {
+          "backend": "relate",
+          "exit": 0,
+          "stderr": "",
+          "wallMs": 1017.27,
+          "stdoutBytes": 4307,
+          "stdoutSha256": "713e6c2adbee187f6f5fd38ff8641a8c75e65a397fbe56692f4c121bde2e45fd",
+          "actionBytes": 1031,
+          "correct": true,
+          "firstActionCorrect": true,
+          "wrongAlerts": 0,
+          "disagreements": []
+        },
+        {
+          "backend": "flat",
+          "exit": 0,
+          "stderr": "",
+          "wallMs": 907.47,
+          "stdoutBytes": 4305,
+          "stdoutSha256": "a044fdc847b337ab0b18370f1e5674258cce953e939cdfcc59fb0294f591daa6",
+          "actionBytes": 1031,
+          "correct": true,
+          "firstActionCorrect": true,
+          "wrongAlerts": 0,
+          "disagreements": []
+        }
+      ]
+    },
+    {
+      "case": "ismatch-passed-but-uncovered",
+      "repetition": 4,
+      "agreement": true,
+      "runs": [
+        {
+          "backend": "flat",
+          "exit": 0,
+          "stderr": "",
+          "wallMs": 851.13,
+          "stdoutBytes": 2493,
+          "stdoutSha256": "2646bd94d71d1043cce7bee34e791caa7e540272779d98ef1003f2408b82d8cd",
+          "actionBytes": 2,
+          "correct": true,
+          "firstActionCorrect": true,
+          "wrongAlerts": 0,
+          "disagreements": []
+        },
+        {
+          "backend": "relate",
+          "exit": 0,
+          "stderr": "",
+          "wallMs": 873.53,
+          "stdoutBytes": 2495,
+          "stdoutSha256": "903b103363abff4a0e56005b7c46fd98330315cf717e7e9384291aeee1b1f079",
+          "actionBytes": 2,
+          "correct": true,
+          "firstActionCorrect": true,
+          "wrongAlerts": 0,
+          "disagreements": []
+        }
+      ]
+    },
+    {
+      "case": "format-legacy-both",
+      "repetition": 4,
+      "agreement": true,
+      "runs": [
+        {
+          "backend": "flat",
+          "exit": 0,
+          "stderr": "",
+          "wallMs": 858.33,
+          "stdoutBytes": 6361,
+          "stdoutSha256": "4c42459bffe9e5568283be833a90052d438d1c1f059dfef8ff6bb514f584afbb",
+          "actionBytes": 2775,
+          "correct": true,
+          "firstActionCorrect": true,
+          "wrongAlerts": 0,
+          "disagreements": []
+        },
+        {
+          "backend": "relate",
+          "exit": 0,
+          "stderr": "",
+          "wallMs": 895.21,
+          "stdoutBytes": 6363,
+          "stdoutSha256": "7734c9d620103eb274ce468353d2ea5efa0b17e90810e4fb3a659be1183864e6",
+          "actionBytes": 2775,
+          "correct": true,
+          "firstActionCorrect": true,
+          "wrongAlerts": 0,
+          "disagreements": []
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,463 @@
+{
+  "executedAt": "2026-12-11T17:50:57.733Z",
+  "upstreamSource": {
+    "url": "https://github.com/component/escape-html",
+    "commit": "b42947eefa79efff01b3fe988c4c7e7b051ec8d8"
+  },
+  "historicalCandidate": {
+    "path": "docs\\evidence\\pairs\\js-ts\\escapeHtml\\port/index.ts",
+    "sha256": "2415487f3a2120e7347819e9f9561803366c4f6bee41044cd628bd48304625bd"
+  },
+  "consumer": {
+    "path": "examples/package-boundary/consumer.cjs",
+    "sha256": "8e35b92bd0c75413c4027a5d4584e9cb0890e48a446f39f5195947eb8eeb202c"
+  },
+  "packageRepair": {
+    "wrapper": "module.exports = require('./implementation.js').escapeHtml;\n",
+    "manifestFileAdded": "implementation.js"
+  },
+  "environment": {
+    "os": "win32",
+    "arch": "x64",
+    "node": "v22.23.5",
+    "npm": "10.9.9",
+    "git": "git version 2.56.0.windows.3",
+    "rewaCheckoutHead": "35798c5b290ea9071bbd99882875097bfbc6adcf"
+  },
+  "compile": {
+    "exitCode": 0,
+    "ms": 4867
+  },
+  "arms": {
+    "upstream": {
+      "pack": {
+        "exitCode": 0,
+        "ms": 1073,
+        "name": "escape-html",
+        "version": "1.0.3",
+        "filename": "escape-html-1.0.3.tgz",
+        "sha256": "e04a72a8d18380f51c6a6aaccb6e143e6e09faa4fbe4cc1fd188beb1a52efd7a",
+        "files": [
+          "HISTORY.md",
+          "LICENSE",
+          "README.md",
+          "index.js",
+          "package.json"
+        ]
+      },
+      "install": {
+        "exitCode": 0,
+        "ms": 1090
+      },
+      "consumer": {
+        "exitCode": 0,
+        "ms": 110,
+        "cases": [
+          {
+            "id": "package-identity",
+            "expected": {
+              "name": "escape-html",
+              "version": "1.0.3"
+            },
+            "actual": {
+              "name": "escape-html",
+              "version": "1.0.3"
+            },
+            "matched": true
+          },
+          {
+            "id": "local-installed-entry",
+            "expected": true,
+            "actual": true,
+            "matched": true
+          },
+          {
+            "id": "commonjs-callable-export",
+            "expected": "function",
+            "actual": "function",
+            "matched": true
+          },
+          {
+            "id": "empty",
+            "expected": "",
+            "actual": "",
+            "matched": true
+          },
+          {
+            "id": "plain-unicode",
+            "expected": "Sài Gòn 😃",
+            "actual": "Sài Gòn 😃",
+            "matched": true
+          },
+          {
+            "id": "html-fragment",
+            "expected": "&lt;span class=&quot;quote&quot;&gt;Tom &amp; O’Neil&#39;s café&lt;/span&gt;",
+            "actual": "&lt;span class=&quot;quote&quot;&gt;Tom &amp; O’Neil&#39;s café&lt;/span&gt;",
+            "matched": true
+          },
+          {
+            "id": "entities-as-input",
+            "expected": "&amp;amp; &amp;lt;",
+            "actual": "&amp;amp; &amp;lt;",
+            "matched": true
+          },
+          {
+            "id": "callback",
+            "expected": [
+              "&lt;one&gt;",
+              "x &amp; y",
+              "plain"
+            ],
+            "actual": [
+              "&lt;one&gt;",
+              "x &amp; y",
+              "plain"
+            ],
+            "matched": true
+          },
+          {
+            "id": "number-coercion",
+            "expected": "42",
+            "actual": "42",
+            "matched": true
+          },
+          {
+            "id": "null-coercion",
+            "expected": "null",
+            "actual": "null",
+            "matched": true
+          },
+          {
+            "id": "object-coercion",
+            "expected": {
+              "value": "&lt;coerced&gt;",
+              "calls": 1
+            },
+            "actual": {
+              "value": "&lt;coerced&gt;",
+              "calls": 1
+            },
+            "matched": true
+          },
+          {
+            "id": "symbol-error",
+            "expected": {
+              "throws": "TypeError",
+              "message": "Cannot convert a Symbol value to a string"
+            },
+            "actual": {
+              "throws": "TypeError",
+              "message": "Cannot convert a Symbol value to a string"
+            },
+            "matched": true
+          }
+        ]
+      },
+      "implementationSha256": "bcd69b8583450038b8a958119ab5a8289f4d7f01947f38038ef7da02df304cb3"
+    },
+    "candidate": {
+      "pack": {
+        "exitCode": 0,
+        "ms": 985,
+        "name": "escape-html",
+        "version": "1.0.3",
+        "filename": "escape-html-1.0.3.tgz",
+        "sha256": "ad8232f3685056d19adee11a157a911c2340db187d62cdd3cbdc13e0fdfb903e",
+        "files": [
+          "HISTORY.md",
+          "LICENSE",
+          "README.md",
+          "index.js",
+          "package.json"
+        ]
+      },
+      "install": {
+        "exitCode": 0,
+        "ms": 969
+      },
+      "consumer": {
+        "exitCode": 1,
+        "ms": 83,
+        "cases": [
+          {
+            "id": "package-identity",
+            "expected": {
+              "name": "escape-html",
+              "version": "1.0.3"
+            },
+            "actual": {
+              "name": "escape-html",
+              "version": "1.0.3"
+            },
+            "matched": true
+          },
+          {
+            "id": "local-installed-entry",
+            "expected": true,
+            "actual": true,
+            "matched": true
+          },
+          {
+            "id": "commonjs-callable-export",
+            "expected": "function",
+            "actual": "object",
+            "matched": false
+          },
+          {
+            "id": "empty",
+            "expected": "",
+            "actual": {
+              "throws": "TypeError",
+              "message": "escape is not a function"
+            },
+            "matched": false
+          },
+          {
+            "id": "plain-unicode",
+            "expected": "Sài Gòn 😃",
+            "actual": {
+              "throws": "TypeError",
+              "message": "escape is not a function"
+            },
+            "matched": false
+          },
+          {
+            "id": "html-fragment",
+            "expected": "&lt;span class=&quot;quote&quot;&gt;Tom &amp; O’Neil&#39;s café&lt;/span&gt;",
+            "actual": {
+              "throws": "TypeError",
+              "message": "escape is not a function"
+            },
+            "matched": false
+          },
+          {
+            "id": "entities-as-input",
+            "expected": "&amp;amp; &amp;lt;",
+            "actual": {
+              "throws": "TypeError",
+              "message": "escape is not a function"
+            },
+            "matched": false
+          },
+          {
+            "id": "callback",
+            "expected": [
+              "&lt;one&gt;",
+              "x &amp; y",
+              "plain"
+            ],
+            "actual": {
+              "throws": "TypeError",
+              "message": "object is not a function"
+            },
+            "matched": false
+          },
+          {
+            "id": "number-coercion",
+            "expected": "42",
+            "actual": {
+              "throws": "TypeError",
+              "message": "escape is not a function"
+            },
+            "matched": false
+          },
+          {
+            "id": "null-coercion",
+            "expected": "null",
+            "actual": {
+              "throws": "TypeError",
+              "message": "escape is not a function"
+            },
+            "matched": false
+          },
+          {
+            "id": "object-coercion",
+            "expected": {
+              "value": "&lt;coerced&gt;",
+              "calls": 1
+            },
+            "actual": {
+              "throws": "TypeError",
+              "message": "escape is not a function"
+            },
+            "matched": false
+          },
+          {
+            "id": "symbol-error",
+            "expected": {
+              "throws": "TypeError",
+              "message": "Cannot convert a Symbol value to a string"
+            },
+            "actual": {
+              "throws": "TypeError",
+              "message": "escape is not a function"
+            },
+            "matched": false
+          }
+        ]
+      },
+      "implementationSha256": "bc66832ac4d959f4d4203597210f1d9e49c723f65c9b63d38d6fd1ed5254d5cc"
+    },
+    "repaired": {
+      "pack": {
+        "exitCode": 0,
+        "ms": 898,
+        "name": "escape-html",
+        "version": "1.0.3",
+        "filename": "escape-html-1.0.3.tgz",
+        "sha256": "66fcc0ba543b0afe887d4a8f42f64974a5f1b338d64b864def8dfca3a361ded8",
+        "files": [
+          "HISTORY.md",
+          "LICENSE",
+          "README.md",
+          "implementation.js",
+          "index.js",
+          "package.json"
+        ]
+      },
+      "install": {
+        "exitCode": 0,
+        "ms": 944
+      },
+      "consumer": {
+        "exitCode": 0,
+        "ms": 90,
+        "cases": [
+          {
+            "id": "package-identity",
+            "expected": {
+              "name": "escape-html",
+              "version": "1.0.3"
+            },
+            "actual": {
+              "name": "escape-html",
+              "version": "1.0.3"
+            },
+            "matched": true
+          },
+          {
+            "id": "local-installed-entry",
+            "expected": true,
+            "actual": true,
+            "matched": true
+          },
+          {
+            "id": "commonjs-callable-export",
+            "expected": "function",
+            "actual": "function",
+            "matched": true
+          },
+          {
+            "id": "empty",
+            "expected": "",
+            "actual": "",
+            "matched": true
+          },
+          {
+            "id": "plain-unicode",
+            "expected": "Sài Gòn 😃",
+            "actual": "Sài Gòn 😃",
+            "matched": true
+          },
+          {
+            "id": "html-fragment",
+            "expected": "&lt;span class=&quot;quote&quot;&gt;Tom &amp; O’Neil&#39;s café&lt;/span&gt;",
+            "actual": "&lt;span class=&quot;quote&quot;&gt;Tom &amp; O’Neil&#39;s café&lt;/span&gt;",
+            "matched": true
+          },
+          {
+            "id": "entities-as-input",
+            "expected": "&amp;amp; &amp;lt;",
+            "actual": "&amp;amp; &amp;lt;",
+            "matched": true
+          },
+          {
+            "id": "callback",
+            "expected": [
+              "&lt;one&gt;",
+              "x &amp; y",
+              "plain"
+            ],
+            "actual": [
+              "&lt;one&gt;",
+              "x &amp; y",
+              "plain"
+            ],
+            "matched": true
+          },
+          {
+            "id": "number-coercion",
+            "expected": "42",
+            "actual": "42",
+            "matched": true
+          },
+          {
+            "id": "null-coercion",
+            "expected": "null",
+            "actual": "null",
+            "matched": true
+          },
+          {
+            "id": "object-coercion",
+            "expected": {
+              "value": "&lt;coerced&gt;",
+              "calls": 1
+            },
+            "actual": {
+              "value": "&lt;coerced&gt;",
+              "calls": 1
+            },
+            "matched": true
+          },
+          {
+            "id": "symbol-error",
+            "expected": {
+              "throws": "TypeError",
+              "message": "Cannot convert a Symbol value to a string"
+            },
+            "actual": {
+              "throws": "TypeError",
+              "message": "Cannot convert a Symbol value to a string"
+            },
+            "matched": true
+          }
+        ]
+      },
+      "implementationSha256": "bc66832ac4d959f4d4203597210f1d9e49c723f65c9b63d38d6fd1ed5254d5cc"
+    }
+  },
+  "rewaFunction": {
+    "exitCode": 0,
+    "ms": 49433,
+    "status": "passed",
+    "counts": {
+      "run": 135,
+      "passed": 135,
+      "failed": 0,
+      "excluded": 0,
+      "unrecordable": 0,
+      "byClass": {
+        "invocation": 0,
+        "wire-type": 0,
+        "error-map": 0,
+        "port-behavior": 0,
+        "out-of-contract": 0,
+        "oracle": 0
+      }
+    },
+    "engine": {
+      "rewa": "0.2.0",
+      "twinportEngine": "af24bfb"
+    },
+    "toolchain": {
+      "node": "v22.23.5",
+      "tsc": "Version 5.9.3"
+    }
+  },
+  "costs": {
+    "modelCalls": 0,
+    "paidApiCalls": 0,
+    "billedUsd": 0
+  },
+  "elapsedMs": 61021
+}

@@ -1,0 +1,6 @@
+# Keep the preregistered input bytes and evidence digests portable across checkouts.
+protocol.md -text whitespace=cr-at-eol
+cases.json -text whitespace=cr-at-eol
+run.mjs -text whitespace=cr-at-eol
+preregistration.json -text whitespace=cr-at-eol
+unchecked-port/candidate.go -text whitespace=cr-at-eol

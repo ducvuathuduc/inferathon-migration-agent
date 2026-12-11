@@ -1,0 +1,275 @@
+{
+  "preregistration": {
+    "utc": "2026-12-11T17:37:16.8631121Z",
+    "protocolSha256": "e6c96db5c8c2e30385fad59b46f9bbdc59c22e64e57e6af67164c1553740dc83",
+    "promptSha256": "c160227261b12bc3bdf1fd91440f33b010148eabc747731fb67ce08c7a9c6ae9",
+    "lookupSha256": "9d701e0379b71e0f66a7fe9d5b30406ecb84d13934be688ace8e638ce74d86ac",
+    "legacyFileSha256": "59716955c586c9b56de31110dac4708a1da41f0589e1071ab018b18602780dd3",
+    "repoHead": "35798c5b290ea9071bbd99882875097bfbc6adcf"
+  },
+  "allocation": {
+    "coin": 0,
+    "armA": "relate",
+    "armB": "flat",
+    "launchOrder": [
+      "armA",
+      "armB"
+    ]
+  },
+  "lookupOrder": {
+    "armA": [
+      "formatISO",
+      "intlFormat",
+      "format"
+    ],
+    "armB": [
+      "format",
+      "formatISO",
+      "intlFormat"
+    ]
+  },
+  "agentMetadata": {
+    "runner": "native Codex collaboration subagents",
+    "request": "inherit model and reasoning effort",
+    "modelReturned": null,
+    "tokens": null,
+    "accountQuotaUsed": null,
+    "apiCalls": 0
+  },
+  "returnedBytesPerArm": 2759,
+  "armAExtraMessage": "Lookup result: verified static format → isValid at pkgs/core/src/format/index.ts:370; FORMAT-THROW-001 is incomplete: throw.class and throw.message for RangeError(\"Invalid time value\") at :368–371, no oracle because Invalid Date is unencodable. intlFormat :123 seeded/inferred and unverified; formatISO returned no evidence. Witness ISVALID-RANGE-001 at examples/date-fns-isvalid/range.trace:12, 1.7976931348623157e308, source false and target true, both returns with no error. Implement inclusive ±8_640_000_000_000_000 ms for supported numerics and accept time.Time{} to fix ISVALID-YEAR1-001 (source true, target false at year-0001.trace:6). Release hold; replay and public throw oracle pending.",
+  "lookups": [
+    {
+      "lookup": "formatISO",
+      "bytes": 96,
+      "sha256": "e9905be8cb13eb9a2556ec93e475a308b03ea27ede0cd9c2ad963b6c11899437",
+      "wallMs": {
+        "relate": 671,
+        "flat": 1186
+      },
+      "payload": {
+        "caller": "pkgs/core/src/formatISO/index.ts#formatISO",
+        "items": [],
+        "passed": [],
+        "truncated": false
+      }
+    },
+    {
+      "lookup": "intlFormat",
+      "bytes": 1083,
+      "sha256": "5ccc3f9874007cdb5b19506943f56499c653513d676496d8f63accdaaf7ee0cb",
+      "wallMs": {
+        "relate": 740,
+        "flat": 1093
+      },
+      "payload": {
+        "caller": "pkgs/core/src/intlFormat/index.ts#intlFormat",
+        "items": [
+          {
+            "obligation": "ISVALID-RANGE-001",
+            "status": "failed",
+            "public": false,
+            "path": {
+              "unit": "pkgs/core/src/isValid/index.ts#isValid",
+              "callsites": [
+                "pkgs/core/src/intlFormat/index.ts:123"
+              ],
+              "kinds": [
+                "inferred"
+              ],
+              "seeded": true
+            },
+            "verified": false,
+            "witness": {
+              "input": [
+                {
+                  "t": "float",
+                  "v": "1.7976931348623157e308"
+                }
+              ],
+              "expected": {
+                "kind": "return",
+                "value": {
+                  "t": "bool",
+                  "v": false
+                },
+                "error": null
+              },
+              "actual": {
+                "kind": "return",
+                "value": {
+                  "t": "bool",
+                  "v": true
+                },
+                "error": null
+              },
+              "trace": "examples/date-fns-isvalid/range.trace:12"
+            }
+          },
+          {
+            "obligation": "ISVALID-YEAR1-001",
+            "status": "failed",
+            "public": false,
+            "path": {
+              "unit": "pkgs/core/src/isValid/index.ts#isValid",
+              "callsites": [
+                "pkgs/core/src/intlFormat/index.ts:123"
+              ],
+              "kinds": [
+                "inferred"
+              ],
+              "seeded": true
+            },
+            "verified": false,
+            "witness": {
+              "input": [
+                {
+                  "t": "datetime",
+                  "v": {
+                    "ms": "-62135596800000"
+                  }
+                }
+              ],
+              "expected": {
+                "kind": "return",
+                "value": {
+                  "t": "bool",
+                  "v": true
+                },
+                "error": null
+              },
+              "actual": {
+                "kind": "return",
+                "value": {
+                  "t": "bool",
+                  "v": false
+                },
+                "error": null
+              },
+              "trace": "examples/date-fns-isvalid/year-0001.trace:6"
+            }
+          }
+        ],
+        "passed": [],
+        "truncated": false
+      }
+    },
+    {
+      "lookup": "format",
+      "bytes": 1580,
+      "sha256": "ff956a114d98334074ef547ce0a0cbf3039a954b8c4478670b33eb8a94dee712",
+      "wallMs": {
+        "relate": 660,
+        "flat": 716
+      },
+      "payload": {
+        "caller": "pkgs/core/src/format/index.ts#format",
+        "items": [
+          {
+            "obligation": "ISVALID-RANGE-001",
+            "status": "failed",
+            "public": false,
+            "path": {
+              "unit": "pkgs/core/src/isValid/index.ts#isValid",
+              "callsites": [
+                "pkgs/core/src/format/index.ts:370"
+              ],
+              "kinds": [
+                "static"
+              ],
+              "seeded": false
+            },
+            "verified": true,
+            "witness": {
+              "input": [
+                {
+                  "t": "float",
+                  "v": "1.7976931348623157e308"
+                }
+              ],
+              "expected": {
+                "kind": "return",
+                "value": {
+                  "t": "bool",
+                  "v": false
+                },
+                "error": null
+              },
+              "actual": {
+                "kind": "return",
+                "value": {
+                  "t": "bool",
+                  "v": true
+                },
+                "error": null
+              },
+              "trace": "examples/date-fns-isvalid/range.trace:12"
+            }
+          },
+          {
+            "obligation": "ISVALID-YEAR1-001",
+            "status": "failed",
+            "public": false,
+            "path": {
+              "unit": "pkgs/core/src/isValid/index.ts#isValid",
+              "callsites": [
+                "pkgs/core/src/format/index.ts:370"
+              ],
+              "kinds": [
+                "static"
+              ],
+              "seeded": false
+            },
+            "verified": true,
+            "witness": {
+              "input": [
+                {
+                  "t": "datetime",
+                  "v": {
+                    "ms": "-62135596800000"
+                  }
+                }
+              ],
+              "expected": {
+                "kind": "return",
+                "value": {
+                  "t": "bool",
+                  "v": true
+                },
+                "error": null
+              },
+              "actual": {
+                "kind": "return",
+                "value": {
+                  "t": "bool",
+                  "v": false
+                },
+                "error": null
+              },
+              "trace": "examples/date-fns-isvalid/year-0001.trace:6"
+            }
+          },
+          {
+            "obligation": "FORMAT-THROW-001",
+            "status": "incomplete",
+            "public": true,
+            "path": {
+              "unit": "pkgs/core/src/format/index.ts#format",
+              "callsites": [],
+              "kinds": [],
+              "seeded": false
+            },
+            "verified": true,
+            "missing": {
+              "observation": "throw.class,throw.message",
+              "oracle": "none: the Contract has no Oracle for this Obligation",
+              "check": "format calls isValid(toDate(date)) and throws RangeError(\"Invalid time value\") when it is false (format/index.ts:368-371). The wire cannot encode Invalid Date yet, so this caller Obligation has no Oracle."
+            }
+          }
+        ],
+        "passed": [],
+        "truncated": false
+      }
+    }
+  ]
+}

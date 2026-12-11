@@ -1,0 +1,218 @@
+{
+  "host": {
+    "platform": "win32",
+    "arch": "x64",
+    "node": "v22.23.5",
+    "go": "go version go1.27.4 windows/amd64",
+    "git": "git version 2.56.0.windows.3"
+  },
+  "inputs": {
+    "source": "vendor/date-fns",
+    "sourceCommit": "a9739fb3e5384a810e90d7376446f6d84ecc5029",
+    "baseContract": "examples/date-fns-isvalid/rewa.contract.json",
+    "baseContractSha256": "e12bb8785f870dcfc021687e63bef3efddc86bb83c10a6323f51fe925b80fdbf",
+    "trace": {
+      "kind": "trace",
+      "path": "examples/date-fns-isvalid/year-0001.trace",
+      "sha256": "2598a0ae83d041c36742562a1036d0f58459031d0d88ea0400c5ff0fac28de28"
+    },
+    "rewaCliSha256": "3bf31af350e8196776a61497a787175ed087c50e6363f50b3c81e35bb7089477",
+    "twinportCliSha256": "d8e41fb1249b862f1ea079da5bec7afda30402636a811a006080114b83969eab",
+    "engineSha256": "9a82b49f759356162f3e590afaf045756da80c0ea09508e2764322e7fd887ade",
+    "rewaCheckSha256": "d95f3841a34bdee2d673dde8135b6c22ac3c4a347f0d2850b490cf54fc5095b0",
+    "rewaVerifySha256": "b8d64a5711424574301c76d9baaa3199067705a2e59f978853ae706efdd7175e",
+    "reviewedFile": "examples/date-fns-isvalid/ports/fixed-year1/isvalid.go",
+    "reviewedFileSha256": "cc3ea6f90cf257a379cea6ad74b15f4e0b03c063046fd23f4e76a6d44edbab03",
+    "mismatchingFile": "examples/date-fns-isvalid/ports/corrected/isvalid.go",
+    "mismatchingFileSha256": "b56786005dd77b8f91ade0bba190b6a55f2c22830ab6ee8a0010441b6dd6f484"
+  },
+  "receiptSetupMs": {
+    "genuine": 22192,
+    "scoped": 17293,
+    "failed": 15895
+  },
+  "providerCalls": 0,
+  "providerCostUsd": 0,
+  "rows": [
+    {
+      "id": "genuine-pass",
+      "checklist": {
+        "decision": "passed",
+        "reason": "all required gates passed with replay coverage",
+        "gates": [
+          {
+            "id": "ISVALID-YEAR1-001",
+            "exit": 0,
+            "verdict": "parity",
+            "failingCheck": null,
+            "replayed": 27,
+            "covered": true
+          }
+        ],
+        "ms": 14446
+      },
+      "verify": {
+        "decision": "passed",
+        "exit": 0,
+        "ms": 13432,
+        "invalidFields": [],
+        "missing": [],
+        "rerun": "passed"
+      },
+      "optionalReviewedFilePin": {
+        "matches": true,
+        "ms": 0
+      }
+    },
+    {
+      "id": "stale-one-byte",
+      "checklist": {
+        "decision": "failed",
+        "reason": "gate failed",
+        "gates": [
+          {
+            "id": "ISVALID-YEAR1-001",
+            "exit": 1,
+            "verdict": "failed",
+            "failingCheck": "build",
+            "replayed": 0,
+            "covered": false
+          }
+        ],
+        "ms": 5637
+      },
+      "verify": {
+        "decision": "invalid",
+        "exit": 4,
+        "ms": 1570,
+        "invalidFields": [
+          "candidateSha256"
+        ],
+        "missing": [],
+        "rerun": null
+      },
+      "optionalReviewedFilePin": {
+        "matches": false,
+        "ms": 1
+      }
+    },
+    {
+      "id": "stale-line-endings",
+      "checklist": {
+        "decision": "passed",
+        "reason": "all required gates passed with replay coverage",
+        "gates": [
+          {
+            "id": "ISVALID-YEAR1-001",
+            "exit": 0,
+            "verdict": "parity",
+            "failingCheck": null,
+            "replayed": 27,
+            "covered": true
+          }
+        ],
+        "ms": 11529
+      },
+      "verify": {
+        "decision": "invalid",
+        "exit": 4,
+        "ms": 1344,
+        "invalidFields": [
+          "candidateSha256"
+        ],
+        "missing": [],
+        "rerun": null
+      },
+      "optionalReviewedFilePin": {
+        "matches": false,
+        "ms": 0
+      }
+    },
+    {
+      "id": "missing-required-oracle",
+      "checklist": {
+        "decision": "incomplete",
+        "reason": "missing required oracle FORMAT-THROW-001",
+        "gates": [],
+        "ms": 135
+      },
+      "verify": {
+        "decision": "incomplete",
+        "exit": 3,
+        "ms": 1432,
+        "invalidFields": [],
+        "missing": [
+          "FORMAT-THROW-001"
+        ],
+        "rerun": null
+      },
+      "optionalReviewedFilePin": {
+        "matches": true,
+        "ms": 0
+      }
+    },
+    {
+      "id": "altered-evidence-claim",
+      "checklist": {
+        "decision": "passed",
+        "reason": "all required gates passed with replay coverage",
+        "gates": [
+          {
+            "id": "ISVALID-YEAR1-001",
+            "exit": 0,
+            "verdict": "parity",
+            "failingCheck": null,
+            "replayed": 27,
+            "covered": true
+          }
+        ],
+        "ms": 8505
+      },
+      "verify": {
+        "decision": "invalid",
+        "exit": 4,
+        "ms": 1099,
+        "invalidFields": [
+          "evidence[examples/date-fns-isvalid/year-0001.trace]",
+          "oracle[ISVALID-YEAR1-001]"
+        ],
+        "missing": [],
+        "rerun": null
+      },
+      "optionalReviewedFilePin": {
+        "matches": true,
+        "ms": 0
+      }
+    },
+    {
+      "id": "fabricated-pass",
+      "checklist": {
+        "decision": "failed",
+        "reason": "gate failed",
+        "gates": [
+          {
+            "id": "ISVALID-YEAR1-001",
+            "exit": 1,
+            "verdict": "failed",
+            "failingCheck": "divergence",
+            "replayed": 27,
+            "covered": true
+          }
+        ],
+        "ms": 7337
+      },
+      "verify": {
+        "decision": "failed",
+        "exit": 1,
+        "ms": 6955,
+        "invalidFields": [],
+        "missing": [],
+        "rerun": "failed"
+      },
+      "optionalReviewedFilePin": {
+        "matches": false,
+        "ms": 0
+      }
+    }
+  ]
+}

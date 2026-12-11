@@ -1,0 +1,125 @@
+{
+  "seed": 391720163,
+  "repetitions": 4,
+  "caseList": [
+    {
+      "id": "format-current-year1",
+      "purpose": "Find the current year-0001 failure before asking for the caller exception oracle.",
+      "caller": "format",
+      "selected": ["corrected", "default current Port"],
+      "pass": ["ISVALID-RANGE-001"],
+      "gap": false,
+      "path": {"kind":"static","callsites":["pkgs/core/src/format/index.ts:370"],"seeded":false,"verified":true},
+      "items": [["ISVALID-YEAR1-001","failed","current"],["FORMAT-THROW-001","incomplete","missing"]]
+    },
+    {
+      "id": "format-legacy-both",
+      "purpose": "Select the legacy revision and recover both failed trace obligations.",
+      "caller": "format",
+      "args": ["--port","legacy"],
+      "selected": ["legacy", "--port"],
+      "pass": [],
+      "gap": false,
+      "path": {"kind":"static","callsites":["pkgs/core/src/format/index.ts:370"],"seeded":false,"verified":true},
+      "items": [["ISVALID-RANGE-001","failed","current"],["ISVALID-YEAR1-001","failed","current"],["FORMAT-THROW-001","incomplete","missing"]]
+    },
+    {
+      "id": "format-fixed-open-oracle",
+      "purpose": "The hand repair closes both trace obligations. The unrecorded caller exception remains open.",
+      "caller": "format",
+      "args": ["--port","fixed-year1"],
+      "selected": ["fixed-year1", "--port"],
+      "pass": ["ISVALID-RANGE-001","ISVALID-YEAR1-001"],
+      "gap": false,
+      "items": [["FORMAT-THROW-001","incomplete","missing"]]
+    },
+    {
+      "id": "lightformat-throwing-boundary",
+      "purpose": "Reach the unit failure from a second formatter and flag its lack of a caller obligation.",
+      "caller": "lightFormat",
+      "selected": ["corrected", "default current Port"],
+      "pass": ["ISVALID-RANGE-001"],
+      "gap": true,
+      "path": {"kind":"static","callsites":["pkgs/core/src/lightFormat/index.ts:93"],"seeded":false,"verified":true},
+      "items": [["ISVALID-YEAR1-001","failed","current"]]
+    },
+    {
+      "id": "business-days-duplicate-calls",
+      "purpose": "Join two calls on the same line without reporting duplicate failures for the NaN-returning caller.",
+      "caller": "differenceInBusinessDays",
+      "selected": ["corrected", "default current Port"],
+      "pass": ["ISVALID-RANGE-001"],
+      "gap": true,
+      "path": {"kind":"static","callsites":["pkgs/core/src/differenceInBusinessDays/index.ts:81"],"seeded":false,"verified":true},
+      "items": [["ISVALID-YEAR1-001","failed","current"]]
+    },
+    {
+      "id": "ismatch-passed-but-uncovered",
+      "purpose": "Both reached checks pass, while the parser-driven caller still lacks its own coverage.",
+      "caller": "isMatch",
+      "args": ["--port","fixed-year1"],
+      "selected": ["fixed-year1", "--port"],
+      "pass": ["ISVALID-RANGE-001","ISVALID-YEAR1-001"],
+      "gap": true,
+      "path": {"kind":"static","callsites":["pkgs/core/src/isMatch/index.ts:309"],"seeded":false,"verified":true},
+      "items": []
+    },
+    {
+      "id": "isvalid-fixed-clean",
+      "purpose": "Resolve a fully qualified source-unit ID at zero hops with no open obligations.",
+      "caller": "pkgs/core/src/isValid/index.ts#isValid",
+      "args": ["--port","fixed-year1"],
+      "selected": ["fixed-year1", "--port"],
+      "pass": ["ISVALID-RANGE-001","ISVALID-YEAR1-001"],
+      "gap": false,
+      "items": []
+    },
+    {
+      "id": "intlformat-inferred-control",
+      "purpose": "Permit the seeded hint, but do not promote the inferred edge to a verified caller.",
+      "caller": "intlFormat",
+      "selected": ["corrected", "default current Port"],
+      "pass": ["ISVALID-RANGE-001"],
+      "gap": true,
+      "path": {"kind":"inferred","callsites":["pkgs/core/src/intlFormat/index.ts:123"],"seeded":true,"verified":false},
+      "items": [["ISVALID-YEAR1-001","failed","current"]]
+    },
+    {
+      "id": "formatiso-no-current-edge",
+      "purpose": "Exclude a seeded historical edge from a current query.",
+      "caller": "formatISO",
+      "selected": ["corrected", "default current Port"],
+      "pass": [],
+      "gap": false,
+      "items": []
+    },
+    {
+      "id": "formatiso-history-opt-in",
+      "purpose": "Recover the explicitly requested seeded historical path and label it.",
+      "caller": "formatISO",
+      "args": ["--history"],
+      "selected": ["corrected", "default current Port"],
+      "pass": ["ISVALID-RANGE-001"],
+      "gap": true,
+      "path": {"kind":"static","callsites":["pkgs/core/src/formatISO/index.ts:46"],"seeded":true,"verified":true},
+      "items": [["ISVALID-YEAR1-001","failed","current"]]
+    },
+    {
+      "id": "format-unchecked-candidate",
+      "purpose": "Give historical inputs for an unseen candidate digest without claiming it failed or passed.",
+      "caller": "format",
+      "args": ["--candidate","bench/relate-dev-pilot/unchecked-port"],
+      "selected": [null, "unknown Candidate"],
+      "pass": [],
+      "gap": false,
+      "path": {"kind":"static","callsites":["pkgs/core/src/format/index.ts:370"],"seeded":false,"verified":true},
+      "items": [["FORMAT-THROW-001","incomplete","missing"],["ISVALID-RANGE-001","unchecked","historical"],["ISVALID-YEAR1-001","unchecked","historical"]]
+    },
+    {
+      "id": "unknown-caller",
+      "purpose": "Reject a caller absent from the corpus with an explicit diagnostic.",
+      "caller": "relatePilotNonexistentCaller",
+      "exit": 2
+    }
+  ]
+}
