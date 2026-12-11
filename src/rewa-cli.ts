@@ -3,4 +3,9 @@
 import { REWA } from "./product.js";
 import { REWA_COMMANDS, runMain } from "./toolkit-cli.js";
 
-runMain(REWA, REWA_COMMANDS);
+if (process.argv[2] === "mcp") {
+  const { main } = await import("./mcp/main.js");
+  process.exitCode = await main(process.argv.slice(3));
+} else {
+  runMain(REWA, REWA_COMMANDS);
+}

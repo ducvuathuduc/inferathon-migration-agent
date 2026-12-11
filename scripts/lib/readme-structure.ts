@@ -89,7 +89,7 @@ export const EXPECTED_BADGES: ReadonlyArray<{ name: string; label: RegExp }> = [
   { name: "GitHub stars", label: /\bstars\b/ },
   { name: "Node runtime", label: /\bnode\b/i },
   { name: "license", label: /\blicen[cs]e\b/ },
-  { name: "tests", label: /\btests?\b/ },
+  { name: "X profile", label: /^x$/i },
 ];
 
 /** Query-string style every badge must carry. */
@@ -217,6 +217,7 @@ const PRE_H2_STEPS: Step[] = [
       !/^\s*(>|<|#|\*\*|\[!|[-*+]\s|\d+[.)]\s|\|)/.test(b.lines[0]) && sentenceCount(b.text) >= 1 && sentenceCount(b.text) <= 3,
   },
   { name: `badge row (style=${BADGE_STYLE})`, test: (b) => isShieldsRow(b, BADGE_STYLE) },
+  { name: "language links", optional: true, test: (b) => b.text.startsWith("<p>English · ") && b.text.includes("README.vi.md") },
   { name: `button row (style=${BUTTON_STYLE})`, test: (b) => isShieldsRow(b, BUTTON_STYLE) },
   { name: "<br />", optional: true, test: (b) => /^\s*<br\s*\/?>\s*$/i.test(b.text) },
   { name: "hero <img>", test: isSingleImg },

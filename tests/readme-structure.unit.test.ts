@@ -8,7 +8,7 @@ const BADGES = [
   badge("github/stars/owner/inferathon-migration-agent", "GitHub stars", "https://github.com/owner/inferathon-migration-agent"),
   badge("badge/node-22%2B-417346", "Node runtime", "#get-started"),
   badge("badge/license-MIT-bb9cff", "MIT license", "LICENSE"),
-  badge("badge/tests-120%20passing-2E7D32", "Tests", "CONTRIBUTING.md"),
+  badge("badge/X-vtech_studio-202020", "X profile", "CONTRIBUTING.md"),
 ];
 
 const button = (label: string, href: string, q = "style=for-the-badge"): string =>
@@ -84,7 +84,7 @@ describe("checkReadmeStructure", () => {
   it("flags a badge row with three badges, a wrong order and a flat badge", () => {
     expect(rules(readme({ badges: BADGES.slice(0, 3) }))).toContain("badge-count");
     expect(rules(readme({ badges: [BADGES[1], BADGES[0], BADGES[2], BADGES[3]] }))).toContain("badge-order");
-    const flat = [...BADGES.slice(0, 3), badge("badge/tests-120%20passing-2E7D32", "Tests", "CONTRIBUTING.md", "style=flat")];
+    const flat = [...BADGES.slice(0, 3), badge("badge/X-vtech_studio-202020", "X profile", "CONTRIBUTING.md", "style=flat")];
     expect(problems(readme({ badges: flat })).find((p) => p.rule === "badge-style")?.detail).toMatch(/badge 4 .*style=flat-square/);
   });
 
@@ -101,7 +101,7 @@ describe("checkReadmeStructure", () => {
 
   it("flags two different test counts and a passing badge when tests failed", () => {
     expect(problems(readme({ extra: "Run all 118 tests with npm test." })).filter((p) => p.rule === "test-count").length).toBeGreaterThan(0);
-    const failed = problems(readme(), { vitest: { numPassedTests: 120, numFailedTests: 2 } });
+    const failed = problems(readme({ badges: [...BADGES.slice(0, 3), badge("badge/tests-120%20passing-2E7D32", "Tests", "CONTRIBUTING.md")] }), { vitest: { numPassedTests: 120, numFailedTests: 2 } });
     expect(failed.some((p) => p.rule === "test-count" && /passing/.test(p.detail))).toBe(true);
   });
 

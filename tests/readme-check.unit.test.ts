@@ -37,7 +37,7 @@ function goodReadme(contributing = "See the [notes](docs/notes.md)."): string {
     shield("github/stars/owner/repo", "GitHub stars", "https://github.com/owner/repo"),
     shield("badge/node-22%2B-417346", "Node runtime", "#setup-and-run"),
     shield("badge/license-MIT-bb9cff", "MIT license", "LICENSE"),
-    shield("badge/tests-120%20passing-2E7D32", "Tests", "CONTRIBUTING.md"),
+    shield("badge/X-vtech_studio-202020", "X profile", "CONTRIBUTING.md"),
     "",
     [button("Get started"), button("Docs"), button("Benchmark")].join(" "),
     "",

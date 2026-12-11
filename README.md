@@ -2,16 +2,18 @@
 
 <img src="docs/assets/readme/logo.png" alt="REWA pixel mark in pink and purple on a dark rounded tile" width="200">
 
-# REWA: rewrite the code, keep the behavior
+# REWA: Rewrite Anything
 
-**Give your coding agent a failing input it can replay before you accept a rewrite.**
+**Find an input where your rewrite gives a different answer.**
 
-REWA checks a port against a behavior contract and writes a receipt that one changed byte invalidates.<br />A Relate store links each public caller to the trace, the failing case and the check that is still missing.
+REWA runs the original and the port on the same inputs. Your agent gets the expected answer, the actual answer and a command to replay the difference.
 
 [![GitHub stars](https://img.shields.io/github/stars/ducvuathuduc/twinport?style=flat-square&logo=github)](https://github.com/ducvuathuduc/twinport)
 [![Node.js runtime](https://img.shields.io/badge/node-22%2B-417346?style=flat-square)](#setup-and-run)
 [![MIT license](https://img.shields.io/badge/license-MIT-bb9cff?style=flat-square)](LICENSE)
-[![Tests](https://img.shields.io/badge/tests-1624%20passing-2E7D32?style=flat-square)](CONTRIBUTING.md)
+[![Follow on X](https://img.shields.io/badge/X-%40vtech_studio-202020?style=flat-square)](https://x.com/vtech_studio)
+
+<p>English · <a href="README.vi.md">Tiếng Việt</a> · <a href="https://x.com/vtech_studio">@vtech_studio</a></p>
 
 <a href="#get-started"><img alt="Get started" src="https://img.shields.io/badge/Get%20started-ff80d9?style=for-the-badge" height="40"></a> <a href="examples/date-fns-isvalid/README.md"><img alt="Docs" src="https://img.shields.io/badge/Docs-bb9cff?style=for-the-badge" height="40"></a> <a href="docs/evidence/bench/benchmark-table.md"><img alt="Benchmark" src="https://img.shields.io/badge/Benchmark-16151c?style=for-the-badge" height="40"></a>
 
@@ -25,9 +27,9 @@ REWA checks a port against a behavior contract and writes a receipt that one cha
 
 ## Use case
 
-You are reviewing a migration. The port builds and its tests pass. Can an existing caller still use it the same way?
+A passing build leaves one question open: does the port give existing callers the same answer?
 
-REWA is for the person who hands a rewrite to a coding agent and has to sign off on it. It answers three questions about a TypeScript to Go port: which caller still needs a test, what failed on this candidate, and whether CI should accept this exact revision.
+ It answers three questions about a TypeScript to Go port: which caller still needs a test, what failed on this candidate, and whether CI should accept this exact revision.
 
 - **`rewa check`** runs every required behavior of a contract on the candidate and prints the status, one failing case per group and the command that replays it.
 - **`rewa verify`** recomputes the digests of the contract, source, candidate, traces and toolchain, then reruns the required checks itself before it accepts a pass.
@@ -85,7 +87,7 @@ Open a new agent session and ask: **“Use REWA’s list_pairs tool and show the
 
 ### Reproduce the judge walkthrough
 
-[Open the illustrated quickstart](https://rewa-judge.twinport.pages.dev/) · [Watch the 65-second walkthrough](https://github.com/ducvuathuduc/twinport/releases/download/rewa-relate-2026/rewa-judge.mp4) or run the checks yourself.
+[Open the illustrated quickstart](https://preview.twinport.pages.dev/) · [Watch the 65-second walkthrough](https://github.com/ducvuathuduc/twinport/releases/download/rewa-relate-2026/rewa-judge.mp4) or run the checks yourself.
 
 You need [Node.js](https://nodejs.org/) 22 or later, Git, and Go 1.23 or later on your `PATH` (or set `GO_BIN`). No API key and no model call. Run one line from a folder that does not already contain a directory named `rewa`:
 
@@ -101,70 +103,9 @@ Windows (PowerShell 7):
 git clone --single-branch --branch feat/rewa-release https://github.com/ducvuathuduc/twinport.git rewa && npm.cmd --prefix ./rewa ci && npm.cmd --prefix ./rewa run rewa:demo
 ```
 
-No Go yet? The demo still runs the Relate part (step 1) and the receipt checks, and tells you which steps it skipped. Install Go with `brew install go` (macOS) or from [go.dev/dl](https://go.dev/dl/) to run all 8 steps.
+Without Go, you can still explore the Relate store. Install Go to run every replay.
 
-`npm run rewa:demo` builds the CLI, clones date-fns into `vendor/date-fns` at `a9739fb`, then runs 8 steps as separate processes and checks what they printed. Each step prints its command, the expected and actual exit code and the file it wrote, and the script stops on an unexpected exit. Everything goes to a new `runs/demo-<time>/` folder with a `manifest.json`. From a clean clone of the release commit `394d050` on Windows 11 (Node 22.23.5, Go 1.27.4, warm npm and Go caches, cloned from the local repository), `npm ci` took 6.8 s and the first `rewa:demo`, with the build and the date-fns clone, took 57.7 s. Five more runs took 43.8 to 45.6 s (median 44.8 s). In those, `graph next` took a median 0.42 s and printed 2,480 bytes, the first Witness on the corrected port took 9.7 s, and `verify` took 0.46 s. Every run also passed the script's 12 content checks on the witness, counts, replay, caller gap and stale receipt. [Timing log](docs/evidence/rewa/clean-clone-394d050.json). An earlier run at `e5ff6c3` is in [clean-clone-2026-12-11.json](docs/evidence/rewa/clean-clone-2026-12-11.json).
-
-| Step | Command | Exit |
-|---|---|---|
-| 1 | `graph next --caller format`: ISVALID-YEAR1-001 failed first, FORMAT-THROW-001 incomplete second | 0 |
-| 2 | `check` on the legacy port: ISVALID-RANGE-001 failed, 10/118 | 1 |
-| 3 | `check` on the corrected port: RANGE passed, YEAR1 failed at 0001-01-01 | 1 |
-| 4 | the printed replay command, unchanged: the same Witness | 1 |
-| 5 | `check --only ISVALID-RANGE-001,ISVALID-YEAR1-001` on the hand-edited repair | 0 |
-| 6 | `check` on the repair against the whole contract: FORMAT-THROW-001 has no Oracle | 3 |
-| 7 | `verify` of the step 5 receipt against the whole contract | 3 |
-| 8 | `verify` of the same receipt after a one-byte edit of a scratch copy | 4 |
-
-Exit codes: passed is 0, failed 1, a usage or input error 2, incomplete 3 and an invalid receipt 4.
-
-### Run each step yourself
-
-After the demo has built the CLI and cloned date-fns, every step runs on its own. Try your own candidate by copying a port and editing it:
-
-```bash
-node dist/rewa-cli.js graph next --caller format
-node dist/rewa-cli.js check --contract examples/date-fns-isvalid/rewa.contract.json --candidate examples/date-fns-isvalid/ports/corrected
-cp -R examples/date-fns-isvalid/ports/corrected my-port   # PowerShell: Copy-Item -Recurse ...
-node dist/rewa-cli.js check --contract examples/date-fns-isvalid/rewa.contract.json --candidate my-port --only ISVALID-YEAR1-001
-node dist/rewa-cli.js graph next --caller format --candidate my-port
-```
-
-A candidate the store has not seen gets status `unchecked` for every behavior, with the historical Witnesses of the stored ports proposed for replay. `check --json` prints one `rewa.check/1` document, and `rewa evidence show <evidence-id> --page 2` pages through the cases of a group. A receipt is written next to each check in `runs/<run>/receipt.json`:
-
-```bash
-node dist/rewa-cli.js verify --receipt runs/<run>/receipt.json --contract examples/date-fns-isvalid/rewa.contract.json --candidate my-port
-```
-
-### Explore the Relate store
-
-[`examples/date-fns-isvalid/rewa.rl`](examples/date-fns-isvalid/rewa.rl) holds the facts behind every answer. `graph next` prints the Cypher it ran with its parameters, and `graph query` runs your own Cypher on a read-only connection:
-
-```bash
-node dist/rewa-cli.js graph next --caller lightFormat
-node dist/rewa-cli.js graph next --caller intlFormat
-node dist/rewa-cli.js graph next --caller formatISO --history
-node dist/rewa-cli.js graph next --caller format --port legacy
-node dist/rewa-cli.js graph query --cypher "MATCH (a:SourceUnit)-[c:CALLS]->(b:SourceUnit) RETURN a.id AS caller, c.kind AS kind, c.file AS file, c.line AS line, c.current AS current, c.seeded AS seeded ORDER BY caller"
-```
-
-`lightFormat` calls `isValid` and has no behavior of its own in the contract, so the answer names that gap. The `intlFormat` edge is a seeded control from name matching, and its answers are marked unverified. The `formatISO` edge is a seeded stale edge from an older revision: it answers only with `--history`.
-
-### Connect your agent
-
-The plugins and the MCP server still install under their published Twinport IDs, so existing installs keep working. Replace `<repo>` with the absolute checkout path:
-
-```bash
-claude plugin marketplace add "<repo>" && claude plugin install twinport@twinport
-codex plugin marketplace add "<repo>" && codex plugin add twinport@twinport
-claude mcp add rewa -- node "<repo>/dist/mcp/main.js"
-```
-
-| Name today | Same thing under REWA |
-|---|---|
-| `twinport` CLI (npm package `twinport` 0.1.0) | `rewa`, with the REWA commands `check`, `verify`, `evidence show` and `graph` added. Every `twinport` command works unchanged under both names |
-| `twinport-mcp` | `rewa-mcp`, the same server |
-| plugin `twinport@twinport` | unchanged until a REWA package is published |
+The walkthrough builds REWA, fetches the pinned date-fns source and checks eight steps. A failing port is an expected step. [Step-by-step evidence](examples/date-fns-isvalid/README.md).
 
 ## Showcases
 
@@ -242,12 +183,7 @@ In the historical Twinport runs with StepFun step-5, the engine recorded parity 
 
 ## Roadmap
 
-- An Invalid Date encoding in the TypeScript adapter, so `FORMAT-THROW-001` gets an Oracle recorded from `format`.
-- MCP tools for `check`, `verify`, `evidence show` and `graph next` that return the exact command line when the transport fails, and three Skills in place of the 37.
-- `rewa graph order` and `rewa graph impact`, a probe suite per language pair, and policy versions with a rescore of the Twinport benchmark under both.
-- Module, CLI and service checks, upgrade mode with owner-approved Deltas, and an OS sandbox for candidate runs.
-- A preregistered benchmark on 100 independent repositories, with its rules fixed before the first scored run.
-
+Next: module and CLI checks, followed by platform upgrades. The current release checks functions.
 
 ## Questions
 
