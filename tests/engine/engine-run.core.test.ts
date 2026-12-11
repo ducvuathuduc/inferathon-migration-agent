@@ -12,10 +12,11 @@ import { join } from "node:path";
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
 import type { TypeMapRow } from "../../src/adapters/types.js";
 import { AuditLog } from "../../src/audit.js";
+import { int } from "../../src/engine/canonical.js";
 import { type EngineRunOptions, runEngine } from "../../src/engine/engine-run.js";
 import type { RunConfig } from "../../src/engine/run-config.js";
 import { Sandbox } from "../../src/engine/sandbox.js";
-import { parseTrace } from "../../src/engine/trace-codec.js";
+import { parseTrace, printTrace } from "../../src/engine/trace-codec.js";
 import type { PinnedEnv } from "../../src/engine/types.js";
 import {
   type FixtureProject,
@@ -170,6 +171,37 @@ describe("runEngine", () => {
     // 5 int64-only Edge_Set values per parameter, 2 parameters, 2 zones.
     expect(u).toHaveLength(20);
     expect(u[0].detail?.unrepresentable?.targetType).toBe("int32");
+  });
+
+  it.each(["correct", "mutant"] as const)("replays only the frozen cases against a %s port", async (kind) => {
+    const project = { units: [addUnit("add", { target: { kind } })] };
+    const int32 = fixtureTypeMap().map((row) =>
+      row.canonical === "int" ? { ...row, target: "int32", targetIntRange: { min: "-2147483648", max: "2147483647" } } : row,
+    );
+    const tracePath = join(root, "source", "frozen.trace");
+    const opts = options(project, "add", {
+      pair: { pair: "fixsrc->fixtgt", typeMap: int32, errorMap: fixtureErrorMap() },
+      config: config({ caseBudget: 0 }),
+      tracePath,
+      traceOnly: true,
+    });
+    const args = [int(2), int(3)];
+    const text = printTrace(
+      { commit: opts.commit, unit: "src/math.fx#add", env: ENV, seed: 7, toolchain: opts.toolchain },
+      [{ origin: "generated", seed: 7, args, zone: "UTC", locale: "vi-VN", obs: { kind: "return", value: int(5), stdout: "", mutated: [] } }],
+      { keyValues: [] },
+    );
+    writeFileSync(tracePath, text);
+
+    const r = await runEngine(opts);
+    if (r.status !== "verdict") throw new Error(r.message);
+    const divergent = kind === "mutant";
+    expect(r.verdict).toBe(divergent ? "failed" : "parity");
+    expect(r.report.counts.replayed).toBe(1);
+    expect(r.report.divergences).toHaveLength(divergent ? 1 : 0);
+    if (divergent) expect(r.report.divergences[0]).toMatchObject({ case: args, kind: "value" });
+    expect(r.report.fuzz).toBeUndefined();
+    expect(readFileSync(tracePath, "utf8")).toBe(text);
   });
 
   it("refuses a Unit with a scanner signal: no Trace_File, no patch, zero tokens", async () => {

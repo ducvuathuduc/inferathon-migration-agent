@@ -9,7 +9,7 @@
 //     Nondeterminism_Signal sends the Unit to the Refuse_Path (`./refuse.ts`)
 //     before anything is recorded and before any LLM call (Requirement 6.5).
 //  2. Plan the Fuzzer Cases (Edge_Set, integer tuples, N random) from the run
-//     configuration's seed and case budget.
+//     configuration's seed and case budget unless replay is limited to the trace.
 //  3. Record the source over the Real_Inputs and the representable Fuzzer
 //     Cases (`record`), or take the given Trace_File. Two source runs that
 //     differ send the Unit to the Refuse_Path (Requirement 6.6); zero
@@ -102,6 +102,8 @@ export interface EngineRunOptions {
   fixture?: { path: string; text: string | Uint8Array };
   /** Replay this Trace_File instead of recording (`gate` on an existing trace). Relative to the sandbox output directory or absolute. */
   tracePath?: string;
+  /** When replaying a supplied trace, omit supplemental fuzzing and shrinking. */
+  traceOnly?: boolean;
   /** Source scanner for clock, zone, locale and random sources the adapter cannot pin (Requirement 6.5). */
   scanner?: Scanner;
   /** An SIE key is configured. Default: `SIE_API_KEY` is set in the environment. */
@@ -456,7 +458,10 @@ async function runEngineSteps(opts: EngineRunOptions): Promise<EngineRunResult> 
   }
 
   // ---- 2. Fuzzer plan ------------------------------------------------------
-  const plan = new Fuzzer({ seed: opts.config.fuzzSeed, caseBudget: opts.config.caseBudget, typeMap: opts.pair.typeMap }).plan(signature);
+  const traceOnly = opts.tracePath !== undefined && opts.traceOnly === true;
+  const plan = traceOnly
+    ? undefined
+    : new Fuzzer({ seed: opts.config.fuzzSeed, caseBudget: opts.config.caseBudget, typeMap: opts.pair.typeMap }).plan(signature);
 
   // ---- 3. record, or read the given Trace_File -----------------------------
   if (opts.tracePath === undefined) {
@@ -469,7 +474,7 @@ async function runEngineSteps(opts: EngineRunOptions): Promise<EngineRunResult> 
       commit: opts.commit,
       toolchain: opts.toolchain,
       sandbox,
-      generated: plan.cases,
+      generated: plan?.cases ?? [],
       ...(opts.fixture === undefined ? {} : { fixture: opts.fixture }),
       keyValues,
     });
@@ -557,8 +562,8 @@ async function runEngineSteps(opts: EngineRunOptions): Promise<EngineRunResult> 
   }
 
   // ---- 5. fuzz: unrepresentable Cases and shrinking ------------------------
-  const divergences: Divergence[] = [...replayRes.divergences, ...unrepresentableDivergences(plan, combos)];
-  if (opts.shrink !== false && tracePath !== undefined) {
+  const divergences: Divergence[] = [...replayRes.divergences, ...(plan === undefined ? [] : unrepresentableDivergences(plan, combos))];
+  if (!traceOnly && opts.shrink !== false && tracePath !== undefined) {
     const s = opts.shrink ?? {};
     const maxCases = s.maxCases ?? Number.POSITIVE_INFINITY;
     let shrunkCases = 0;

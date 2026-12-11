@@ -4,7 +4,12 @@ import { existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "no
 import { homedir, tmpdir } from "node:os";
 import { delimiter, dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
-import { afterAll, describe, expect, it } from "vitest";
+import { afterAll, describe, expect, it, vi } from "vitest";
+import { createDefaultRegistry } from "../../src/adapters/index.js";
+import { parseTrace, printTrace } from "../../src/engine/trace-codec.js";
+import { runCheck } from "../../src/rewa/check.js";
+import { contractDigest, loadContract } from "../../src/rewa/contract.js";
+import { fileSha256 } from "../../src/rewa/digest.js";
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "../..");
 const CLI = join(ROOT, "dist", "rewa-cli.js");
@@ -105,6 +110,57 @@ function writeContract(name: string, mutate: (raw: Record<string, unknown>) => v
 }
 
 describe("rewa check on the date-fns example", () => {
+  it.skipIf(!pre.ok)(
+    "counts each in-domain unrecordable entry once and keeps invocation gaps separate",
+    async () => {
+      const contractPath = join(ROOT, CONTRACT);
+      const { contract } = loadContract(contractPath);
+      const [obligation] = contract.obligations;
+      const trace = parseTrace(readFileSync(join(ROOT, "examples/date-fns-isvalid/range.trace")));
+      if (!trace.ok) throw new Error(trace.error.message);
+      const [matching, excluded] = trace.entries;
+      const { origin, zone, locale } = matching;
+      const unrecordable = { origin, zone, locale, args: matching.args, unrecordable: { reason: "source could not record" } };
+      const tracePath = join(BASE, "missing-cases.trace");
+      writeFileSync(tracePath, printTrace(trace.meta, [
+        matching,
+        excluded,
+        unrecordable,
+        unrecordable,
+        { ...unrecordable, args: excluded.args },
+        { ...matching, args: [...matching.args, ...matching.args] },
+      ], { keyValues: [] }));
+      contract.obligations = [{ ...obligation, oracle: { kind: "trace", path: tracePath, sha256: fileSha256(tracePath) } }];
+      contract.exclude = [{ rule: "EX-NULL", predicate: { arg: 0, t: "null" }, reason: "null is outside this contract" }];
+
+      const registry = createDefaultRegistry();
+      vi.stubEnv("PATH", ENV.PATH);
+      try {
+        const { result } = await runCheck({
+          contract, contractPath, contractDigest: contractDigest(contract), root: ROOT,
+          candidateDir: join(ROOT, "examples/date-fns-isvalid/ports/fixed-year1"),
+          runsDir: freshRunsDir(), runId: "missing-cases", registry: () => registry, cliArgv: ["node", CLI],
+        });
+        expect(result.obligations[0]).toMatchObject({
+          status: "incomplete",
+          reasons: ["unrecordable", "invocation"],
+          cases: 2,
+          passed: 1,
+          failed: 0,
+          excluded: { count: 2, rules: { "EX-NULL": 2 } },
+          unrecordable: 2,
+        });
+        expect(result.counts).toMatchObject({
+          run: 3, passed: 1, failed: 0, excluded: 2, unrecordable: 2, byClass: { invocation: 1 },
+        });
+      } finally {
+        vi.unstubAllEnvs();
+        registry.disposeAll();
+      }
+    },
+    TIMEOUT,
+  );
+
   it.skipIf(!pre.ok)(
     "--json prints one Check_Result: failed, RANGE passed, YEAR1 failed, FORMAT incomplete, witness line 6",
     () => {

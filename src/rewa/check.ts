@@ -2,8 +2,8 @@
 //
 // Runs every Obligation of a Contract (or the `--only` subset) through the
 // existing replay and gate code, with no repository plan. Each Obligation with
-// a trace Oracle gets one engine run with a zero fuzz budget, so the cases are
-// exactly the Oracle's. Divergences are classified (classify.ts), the Status is
+// a trace Oracle gets one engine run limited to the Oracle's cases.
+// Divergences are classified (classify.ts), the Status is
 // rolled up (status.ts), and one Witness per root-cause group goes into the
 // Check_Result. A Receipt is written next to it.
 
@@ -317,7 +317,7 @@ export async function runCheck(o: CheckOptions): Promise<CheckOutcome> {
 
     const unit = parseEntry(ob.entry);
     const keyValues = currentKeyValues();
-    const cfg = resolveRunConfig(undefined, { support: envSupport(undefined), secret: createSecretTest([...keyValues]), units: [unitId(unit)], overrides: { caseBudget: 0 } });
+    const cfg = resolveRunConfig(undefined, { support: envSupport(undefined), secret: createSecretTest([...keyValues]), units: [unitId(unit)] });
     if (!cfg.ok) throw new CheckUsageError(`run configuration: ${cfg.issues.map((i) => JSON.stringify(i)).join("; ")}`);
     let sandbox: Sandbox;
     try {
@@ -351,9 +351,9 @@ export async function runCheck(o: CheckOptions): Promise<CheckOutcome> {
       commit: head,
       toolchain: { name: Object.keys(toolchain)[0] ?? "unknown", version: Object.values(toolchain)[0] ?? "unknown" },
       tracePath,
+      traceOnly: true,
       ...(pair.scanner === undefined ? {} : { scanner: pair.scanner }),
       keyValues,
-      shrink: false,
     });
     if (r.status === "error") {
       finish({ ran: false }, { detail: r.message, trace: traceInfo });
@@ -373,13 +373,11 @@ export async function runCheck(o: CheckOptions): Promise<CheckOutcome> {
       finish({ stopped: "refused" }, { detail: report.reason, trace: traceInfo, report: reportInfo });
       continue;
     }
-    // Exclusions apply to every recorded entry of the Oracle (Requirement 2.8),
+    // Exclusions apply to every entry of the Oracle (Requirement 2.8),
     // not only to divergences: an excluded case that matched counts as excluded,
     // never as passed. Each entry (one per zone and locale, repeats included)
     // counts once, under the first rule that matches it.
-    const caseKey = (args: unknown, zone: string, locale: string): string => canonicalJson({ args, zone, locale });
     const rules: Record<string, number> = {};
-    const excludedKeys = new Map<string, number>();
     let excluded = 0;
     let excludedUnrecordable = 0;
     for (const e of parsed.entries) {
@@ -387,11 +385,8 @@ export async function runCheck(o: CheckOptions): Promise<CheckOutcome> {
       if (rule === undefined) continue;
       excluded++;
       rules[rule.rule] = (rules[rule.rule] ?? 0) + 1;
-      const k = caseKey(e.args, e.zone, e.locale);
-      excludedKeys.set(k, (excludedKeys.get(k) ?? 0) + 1);
       if ("unrecordable" in e) excludedUnrecordable++;
     }
-    const excludedNotReplayed = report.notReplayed.filter((r) => excludedKeys.has(caseKey(r.args, r.zone, r.locale))).length;
     let fails = 0;
     let open = 0;
     let openClass: "invocation" | "oracle" | undefined;
@@ -412,9 +407,10 @@ export async function runCheck(o: CheckOptions): Promise<CheckOutcome> {
       obGroups.set(k, g);
     }
     // Reconcile: every replayed in-domain case is passed, failed or open.
-    const excludedReplayed = excluded - excludedUnrecordable - excludedNotReplayed;
+    const excludedReplayed = excluded - excludedUnrecordable;
     const cases = report.counts.replayed - excludedReplayed;
-    const unrec = report.counts.unrecordable - excludedUnrecordable + report.counts.notReplayed - excludedNotReplayed;
+    // On replay, every entry in notReplayed is already counted as unrecordable.
+    const unrec = report.counts.unrecordable - excludedUnrecordable;
     if (cases < 0 || cases - fails - open < 0) {
       throw new Error(`${ob.id}: case counts do not reconcile (replayed ${report.counts.replayed}, excluded ${excludedReplayed}, failed ${fails}, open ${open})`);
     }
