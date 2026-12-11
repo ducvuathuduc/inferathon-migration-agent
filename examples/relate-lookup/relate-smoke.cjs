@@ -6,12 +6,12 @@
  *   git clone https://github.com/date-fns/date-fns.git vendor/date-fns
  *   git -C vendor/date-fns checkout --detach a9739fb3e5384a810e90d7376446f6d84ecc5029
  * Inspect the bundled database without needing the date-fns checkout:
- *   node docs/rewe-research/relate-smoke.cjs read docs/rewe-research/impact.rl
+ *   node examples/relate-lookup/relate-smoke.cjs read examples/relate-lookup/impact.rl
  * Compare the bundled graph with the pinned caller and frozen JSON reports:
- *   node docs/rewe-research/relate-smoke.cjs compare docs/rewe-research/impact.rl
+ *   node examples/relate-lookup/relate-smoke.cjs compare examples/relate-lookup/impact.rl
  * To reproduce it, build to a new .rl path in an existing directory, then
  * run read on that path in a fresh process:
- *   node docs/rewe-research/relate-smoke.cjs build /path/to/new-impact.rl
+ *   node examples/relate-lookup/relate-smoke.cjs build /path/to/new-impact.rl
  */
 
 const assert = require("node:assert/strict");
@@ -159,7 +159,7 @@ function read(store, compare) {
 
 const [command, file] = process.argv.slice(2);
 assert.ok(["build", "read", "compare"].includes(command) && file && path.extname(file) === ".rl",
-  "Usage: node docs/rewe-research/relate-smoke.cjs <build|read|compare> <path>/impact.rl");
+  "Usage: node examples/relate-lookup/relate-smoke.cjs <build|read|compare> <path>/impact.rl");
 const parent = fs.realpathSync(path.dirname(file));
 const store = path.join(parent, path.basename(file));
 if (command === "build") build(store);

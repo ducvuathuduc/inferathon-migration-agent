@@ -155,7 +155,7 @@ The same facts sit in [`rewa.flat.json`](examples/date-fns-isvalid/rewa.flat.jso
 
 ```powershell
 node dist/rewa-cli.js graph next --caller format --backend flat
-node docs/rewe-research/relate-smoke.cjs compare docs/rewe-research/impact.rl
+node examples/relate-lookup/relate-smoke.cjs compare examples/relate-lookup/impact.rl
 ```
 
 So REWA claims no retrieval gain from the graph. What the store adds today is one inspectable file with provenance on every edge, variable-length reachability in one query, and history kept across revisions. A blind agent test with aliases, several callers and stale revisions decides whether the graph becomes the default lookup.
@@ -187,7 +187,6 @@ In the historical Twinport runs with StepFun step-5, the engine recorded parity 
 - Module, CLI and service checks, upgrade mode with owner-approved Deltas, and an OS sandbox for candidate runs.
 - A preregistered benchmark on 100 independent repositories, with its rules fixed before the first scored run.
 
-The [design](.kiro/specs/rewa/design.md) has every decision and the [task plan](.kiro/specs/rewa/tasks.md) has the order.
 
 ## Questions
 
@@ -197,7 +196,6 @@ The [design](.kiro/specs/rewa/design.md) has every decision and the [task plan](
 
 - [The date-fns example](examples/date-fns-isvalid/README.md): the contract, every file's provenance and the expected results.
 - [Contract schema](schemas/rewa.contract-1.json) and [receipt schema](schemas/rewa.receipt-1.json).
-- [Design](.kiro/specs/rewa/design.md), [requirements](.kiro/specs/rewa/requirements.md) and [tasks](.kiro/specs/rewa/tasks.md).
 - [Install](https://preview.twinport.pages.dev/docs/install/), [language pairs](https://preview.twinport.pages.dev/docs/language-pairs/), [parity engine](https://preview.twinport.pages.dev/docs/parity-engine/) and [benchmark](https://preview.twinport.pages.dev/docs/benchmark/) for the Twinport engine.
 
 Report vulnerabilities through [SECURITY.md](SECURITY.md).

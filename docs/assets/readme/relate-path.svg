@@ -1,12 +1,12 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="800" height="400" viewBox="0 0 800 400" role="img" aria-labelledby="t d">
   <title id="t">Relate query from the caller format to the failing isValid case</title>
-  <desc id="d">A terminal reading docs/rewe-research/impact.rl read-only in a new process. Two rows come back for caller format, callee isValid, call site format/index.ts line 370, trace digest cbaa5c. Variant corrected: verdict parity, 118 replayed, 0 divergences. Variant legacy: verdict failed, 118 replayed, 10 divergences, counterexample 1e21, source false, target true.</desc>
+  <desc id="d">A terminal reading examples/relate-lookup/impact.rl read-only in a new process. Two rows come back for caller format, callee isValid, call site format/index.ts line 370, trace digest cbaa5c. Variant corrected: verdict parity, 118 replayed, 0 divergences. Variant legacy: verdict failed, 118 replayed, 10 divergences, counterexample 1e21, source false, target true.</desc>
   <rect width="800" height="400" rx="14" fill="#16151c"/>
   <circle cx="26" cy="24" r="6" fill="#ff80d9"/>
   <circle cx="46" cy="24" r="6" fill="#bb9cff"/>
   <circle cx="66" cy="24" r="6" fill="#4a4858"/>
   <g font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="15" fill="#e8e6f0">
-    <text x="24" y="66" fill="#bb9cff">&gt; node docs/rewe-research/relate-smoke.cjs read docs/rewe-research/impact.rl</text>
+    <text x="24" y="66" fill="#bb9cff">&gt; node examples/relate-lookup/relate-smoke.cjs read examples/relate-lookup/impact.rl</text>
     <text x="24" y="98" fill="#9a97a8">MATCH (caller {id:'format'})-[:CALLS]-&gt;(callee)-[:PORTED_AS]-&gt;(port)</text>
     <text x="24" y="120" fill="#9a97a8">      -[:CHECKED_BY]-&gt;(gate)-[:REPLAYED]-&gt;(trace)</text>
     <text x="24" y="142" fill="#9a97a8">OPTIONAL MATCH (gate)-[:FOUND]-&gt;(c {input:'1e21'})</text>

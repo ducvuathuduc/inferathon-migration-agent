@@ -18,7 +18,22 @@ sie-cache/
 design-reference/
 # Demo_Tools (Requirement 29.8): cloned tools, installed skill files, downloaded browsers and binaries
 tools/
-.kiro/skills/
+# Local specs, agent notes and release handoffs
+/.kiro/
+/docs/rewe-research/
+/docs/evidence/bench/transcripts/
+/docs/evidence/demo-review/
+/docs/submission-checklist.md
+/bench/owner-approval.json
+/.local/
+/tmp/
+/scratch/
+/coverage/
+*.tsbuildinfo
+*.tmp
+*.bak
+.DS_Store
+Thumbs.db
 .claude/
 .codebuddy/
 .agents/*

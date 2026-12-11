@@ -13,11 +13,11 @@ import {
 // Task 23.1: the committed Owner approval record and price table (Requirements 20.5, 20.10).
 
 const ROOT = join(import.meta.dirname, "..", "..");
-const APPROVAL = join(ROOT, "bench", "owner-approval.json");
+const APPROVAL = join(import.meta.dirname, "fixtures", "approval.fixture.json");
 const PRICES = join(ROOT, "bench", "prices.json");
 const DRIVER = { codingAgent: "codex", model: "gpt-6.2-sol", reasoningEffort: "high" };
 
-describe("committed bench/owner-approval.json", () => {
+describe("synthetic owner approval fixture", () => {
   const a = loadOwnerApproval(APPROVAL);
 
   it("names the approved driver and caps", () => {
@@ -28,7 +28,7 @@ describe("committed bench/owner-approval.json", () => {
     expect(a.spendingCap.runCountCap).toBe(400);
     expect(a.mergeGateDeadline).toBe("2026-12-08T23:59:59Z");
     expect(a.approval.approvedBy).toBe("Owner");
-    expect(a.approval.quote).toBe("rồi nhanh đi em");
+    expect(a.approval.quote).toBe("Approve the simulated run.");
   });
 
   it("matches the configured driver", () => {
@@ -92,9 +92,9 @@ describe("approval amendments", () => {
   const amendment = good.amendments![0]!;
   const withAmendment = (patch: Record<string, unknown>) => ({ ...good, amendments: [{ ...amendment, ...patch }] });
 
-  it("committed record keeps the original fields and carries the Owner's verbatim quotes", () => {
-    expect(good.approval.quote).toBe("rồi nhanh đi em");
-    expect(amendment.quotes).toEqual(["duyệt em", "là sao , cái này em nghĩ rồi quyết định chứ sao anh biết nhỉ"]);
+  it("fixture keeps the original fields and carries the Owner's verbatim quotes", () => {
+    expect(good.approval.quote).toBe("Approve the simulated run.");
+    expect(amendment.quotes).toEqual(["Extend the fixture window.", "Keep the simulated cap."]);
     expect(amendment).toMatchObject({ date: "2026-12-09", approvedBy: "Owner", model: "gpt-6.2-sol", reasoningEffort: "high" });
     expect(amendment.spendingCap.runCountCap).toBe(400);
   });
