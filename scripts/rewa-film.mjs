@@ -517,7 +517,7 @@ ${CAPTIONS.map(([a, b, text], i) => `        <div id="cap-${i + 1}" class="clip 
       </div>
       <audio id="pad-a" class="clip" data-start="0" data-duration="22" data-track-index="10" data-volume="0.9" src="assets/audio/pad.wav"></audio>
       <audio id="pad-b" class="clip" data-start="83" data-duration="7" data-track-index="10" data-volume="0.9" src="assets/audio/pad-end.wav"></audio>
-${sfx.map(([f, t, d], i) => `      <audio id="sfx-${i + 1}" class="clip" data-start="${t}" data-duration="${d}" data-track-index="${11 + (i % 2)}" data-volume="0.8" src="assets/audio/${f}.wav"></audio>`).join("\n")}
+${sfx.map(([f, t, d], i) => `      <audio id="sfx-${i + 1}" class="clip" data-start="${t}" data-duration="${d}" data-track-index="${11 + (i % 2)}" data-volume="0.45" src="assets/audio/${f}.wav"></audio>`).join("\n")}
     </div>
     <script>
       window.__timelines = window.__timelines || {};
@@ -564,7 +564,10 @@ const raw = join(FILM, "renders", "rewa-film.raw.mp4");
 const mp4 = join(FILM, "renders", "rewa-film.mp4");
 const r = sh(npx, ["--yes", HF, "render", "--output", "renders/rewa-film.raw.mp4", "--fps", String(FPS), "--quality", "delivery", "--quiet"], { cwd: FILM, stdio: "inherit" });
 if (r.status !== 0 || !existsSync(raw)) die(`render exited ${r.status}`);
-const ln = sh("ffmpeg", ["-y", "-loglevel", "error", "-i", raw, "-c:v", "copy", "-af", "loudnorm=I=-16:TP=-1.5:LRA=11", "-ar", "48000", "-c:a", "aac", "-b:a", "192k", mp4]);
+// Two-pass linear loudnorm: one gain for the whole film, so quiet evidence shots stay quiet.
+const m1 = sh("ffmpeg", ["-hide_banner", "-i", raw, "-af", "loudnorm=I=-16:TP=-1.5:LRA=11:print_format=json", "-f", "null", "-"]).stderr;
+const meas = JSON.parse(m1.slice(m1.lastIndexOf("{"), m1.lastIndexOf("}") + 1));
+const ln = sh("ffmpeg", ["-y", "-loglevel", "error", "-i", raw, "-c:v", "copy", "-af", `loudnorm=I=-16:TP=-1.5:LRA=11:measured_I=${meas.input_i}:measured_TP=${meas.input_tp}:measured_LRA=${meas.input_lra}:measured_thresh=${meas.input_thresh}:offset=${meas.target_offset}:linear=true`, "-ar", "48000", "-c:a", "aac", "-b:a", "192k", mp4]);
 if (ln.status !== 0) die(`loudnorm: ${ln.stderr}`);
 rmSync(raw);
 
