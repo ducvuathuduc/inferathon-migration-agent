@@ -53,7 +53,7 @@ The persistent store is [examples/date-fns-isvalid/rewa.rl](examples/date-fns-is
 
 ## Setup and run
 
-[Watch the 65-second walkthrough](https://github.com/ducvuathuduc/twinport/releases/download/rewa-relate-2026/rewa-judge.mp4) or run the checks yourself.
+[Open the illustrated quickstart](https://rewa-judge.twinport.pages.dev/) · [Watch the 65-second walkthrough](https://github.com/ducvuathuduc/twinport/releases/download/rewa-relate-2026/rewa-judge.mp4) or run the checks yourself.
 
 You need [Node.js](https://nodejs.org/) 22 or later, Git, and Go 1.23 or later on your `PATH` (or set `GO_BIN`). No API key and no model call. In PowerShell 7, run the following line from a folder that does not already contain a directory named `rewa`:
 
