@@ -1,6 +1,6 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
-import { PRODUCT, type Product } from "../src/product.js";
+import { CATALOG_PRODUCT, LEGACY_PRODUCT, PRODUCT, type Product } from "../src/product.js";
 import { EXIT_USAGE, helpText, run, usageLine, versionText } from "../src/toolkit-cli.js";
 
 // Task 1.2: product-name constant, `twinport` bin entry, --help/--version
@@ -23,6 +23,18 @@ describe("PRODUCT", () => {
 
   it("CLI name has 3 to 20 lowercase letters, digits or hyphens (Req 23.2)", () => {
     expect(PRODUCT.cliName).toMatch(/^[a-z0-9-]{3,20}$/);
+  });
+
+  it("LEGACY_PRODUCT is the frozen twinport identity and PRODUCT equals it", () => {
+    expect(LEGACY_PRODUCT).toEqual({ displayName: "Twinport", cliName: "twinport" });
+    expect(Object.isFrozen(LEGACY_PRODUCT)).toBe(true);
+    expect(PRODUCT).toBe(LEGACY_PRODUCT);
+  });
+
+  it("CATALOG_PRODUCT shows REWA and keeps cliName twinport", () => {
+    expect(CATALOG_PRODUCT).toEqual({ displayName: "REWA", cliName: "twinport" });
+    expect(CATALOG_PRODUCT.cliName).toBe("twinport");
+    expect(Object.isFrozen(CATALOG_PRODUCT)).toBe(true);
   });
 });
 

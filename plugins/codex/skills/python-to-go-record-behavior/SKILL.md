@@ -1,6 +1,6 @@
 ---
 name: python-to-go-record-behavior
-description: Record behavior of one Python unit before a Python to Go port with Twinport. Captures what the source returns, throws and prints for each input into a trace file. Use before you port a Python unit to Go.
+description: Record behavior of one Python unit before a Python to Go port with REWA. Captures what the source returns, throws and prints for each input into a trace file. Use before you port a Python unit to Go.
 ---
 
 # Record a Python unit before the Go port

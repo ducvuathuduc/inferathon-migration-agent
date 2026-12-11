@@ -1,6 +1,6 @@
 ---
 name: python-to-go-map-errors
-description: Map errors for a Python to Go port with Twinport. Makes the Go port fail on the same inputs as the Python unit, with the error kind and message the pair's Error_Map expects. Use when replay shows error-kind or message divergences.
+description: Map errors for a Python to Go port with REWA. Makes the Go port fail on the same inputs as the Python unit, with the error kind and message the pair's Error_Map expects. Use when replay shows error-kind or message divergences.
 ---
 
 # Map Python errors to Go errors

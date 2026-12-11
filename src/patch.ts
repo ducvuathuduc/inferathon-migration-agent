@@ -304,7 +304,7 @@ export function renderParityPrBody(input: ParityPrInput): string {
   return [
     `# ${input.unit}: port (${input.pair})`,
     "## Summary",
-    `Twinport recorded the original Unit, replayed every recorded Case against the port and fuzzed it; the Parity_Gate verdict is "parity" with 0 Divergences.`,
+    `REWA recorded the original Unit, replayed every recorded Case against the port and fuzzed it; the Parity_Gate verdict is "parity" with 0 Divergences.`,
     "## Parity_Report summary",
     input.summary.join("\n"),
     "## Trace_File digest",

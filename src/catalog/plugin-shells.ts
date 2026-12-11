@@ -6,7 +6,7 @@
 
 import { type Dirent, readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
-import { PRODUCT, type Product } from "../product.js";
+import { CATALOG_PRODUCT, type Product } from "../product.js";
 import { type AgentTarget, CatalogRenderError, renderTemplate } from "./generator.js";
 
 /** Shell templates live under `<templatesDir>/plugins/<agent>/`. */
@@ -67,7 +67,7 @@ export function renderShells(
   agent: AgentTarget,
   opts: { templatesDir: string; product?: Product; version: string },
 ): RenderedShell[] {
-  const product = opts.product ?? PRODUCT;
+  const product = opts.product ?? CATALOG_PRODUCT;
   const params = shellParams(product, opts.version);
   const dir = join(opts.templatesDir, PLUGIN_TEMPLATES_SUBDIR, agent);
   const dirLabel = `templates/${PLUGIN_TEMPLATES_SUBDIR}/${agent}`;

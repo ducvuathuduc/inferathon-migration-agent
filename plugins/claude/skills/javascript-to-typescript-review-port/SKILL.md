@@ -1,6 +1,6 @@
 ---
 name: javascript-to-typescript-review-port
-description: Review a port from JavaScript to TypeScript made with Twinport. Checks the parity report, the trace digest, the audit log and the TypeScript code for stubs and case-specific branches. Use before you accept a TypeScript port of a JavaScript unit.
+description: Review a port from JavaScript to TypeScript made with REWA. Checks the parity report, the trace digest, the audit log and the TypeScript code for stubs and case-specific branches. Use before you accept a TypeScript port of a JavaScript unit.
 ---
 
 # Review a JavaScript to TypeScript port

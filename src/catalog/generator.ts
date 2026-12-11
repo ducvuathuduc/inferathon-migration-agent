@@ -18,7 +18,7 @@ import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { hostname, userInfo } from "node:os";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
-import { PRODUCT, type Product } from "../product.js";
+import { CATALOG_PRODUCT, type Product } from "../product.js";
 import {
   CATALOG_PAIRS,
   PORT_SKILL,
@@ -83,7 +83,7 @@ export interface GenerateOptions {
 }
 
 /** How a person starts a Skill or Subagent in each coding agent (Requirement 15.3, 17.6). */
-export function invocation(agent: AgentTarget, kind: "skill" | "agent", name: string, product: Product = PRODUCT): string {
+export function invocation(agent: AgentTarget, kind: "skill" | "agent", name: string, product: Product = CATALOG_PRODUCT): string {
   const plugin = product.cliName;
   switch (agent) {
     case "claude":
@@ -213,7 +213,7 @@ function checkClean(content: string, template: string, forbidden: readonly strin
 export function generateCatalog(options: GenerateOptions = {}): Catalog {
   const templatesDir = options.templatesDir ?? DEFAULT_TEMPLATES_DIR;
   const pairs = options.pairs ?? CATALOG_PAIRS;
-  const product = options.product ?? PRODUCT;
+  const product = options.product ?? CATALOG_PRODUCT;
   const agent = options.agent ?? "claude";
   const kinds = options.kinds ?? TASK_KINDS;
   const roles = options.roles ?? ROLES;
@@ -297,7 +297,7 @@ const USAGE = "Usage: catalog-generator [--out <dir>] [--agent claude|codex|curs
  * Command entry. Prints the counts line. Exit 0 on success, 1 on a render
  * failure (template and parameter on stderr, nothing written), 2 on a usage error.
  */
-export function runGenerator(argv: readonly string[], io: GeneratorIo, product: Product = PRODUCT): number {
+export function runGenerator(argv: readonly string[], io: GeneratorIo, product: Product = CATALOG_PRODUCT): number {
   let outDir: string | undefined;
   let agent: AgentTarget = "claude";
   let templatesDir: string | undefined;

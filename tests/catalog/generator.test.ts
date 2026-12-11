@@ -17,7 +17,7 @@ import {
   type GeneratorIo,
 } from "../../src/catalog/generator.js";
 import { CATALOG_PAIRS, PORT_SKILL, ROLES, TASK_KINDS } from "../../src/catalog/task-kinds.js";
-import type { Product } from "../../src/product.js";
+import { CATALOG_PRODUCT, type Product } from "../../src/product.js";
 import { findBanned } from "../../scripts/lib/banned-words.js";
 import { EM_DASH, splitBodyParagraphs } from "../../scripts/lib/style-check.js";
 
@@ -152,7 +152,7 @@ describe("Catalog naming and content (Req 14.5, 14.6, 17.1, 17.7, 17.8)", () => 
       expect(b.length).toBe(a.length);
       const diff = a.map((line, j) => (line === b[j] ? -1 : j)).filter((j) => j >= 0);
       expect(diff.length).toBe(1);
-      expect(a[diff[0]]).toContain(`/twinport:${claude.skills[i].name}`);
+      expect(a[diff[0]]).toContain(`/${CATALOG_PRODUCT.cliName}:${claude.skills[i].name}`);
       expect(b[diff[0]]).toContain(`$${claude.skills[i].name}`);
     }
   });
@@ -175,7 +175,10 @@ describe("Catalog naming and content (Req 14.5, 14.6, 17.1, 17.7, 17.8)", () => 
   it("reads the product name from the Product constant (Req 23.3)", () => {
     const test: Product = { displayName: "Zeta Test Name", cliName: "zeta-test" };
     const c = generateCatalog({ product: test });
-    for (const e of [...c.skills, ...c.agents]) expect(e.content.toLowerCase()).not.toContain("twinport");
+    for (const e of [...c.skills, ...c.agents]) {
+      expect(e.content.toLowerCase()).not.toContain(CATALOG_PRODUCT.displayName.toLowerCase());
+      expect(e.content.toLowerCase()).not.toContain(CATALOG_PRODUCT.cliName);
+    }
     expect(c.skills.some((s) => s.content.includes("Zeta Test Name"))).toBe(true);
     expect(c.skills.find((s) => s.name === "port")!.content).toContain("`/zeta-test:port`");
   });

@@ -1,6 +1,6 @@
 ---
 name: python-to-typescript-map-errors
-description: Map errors for a Python to TypeScript port with Twinport. Makes the TypeScript port fail on the same inputs as the Python unit, with the error kind and message the pair's Error_Map expects. Use when replay shows error-kind or message divergences.
+description: Map errors for a Python to TypeScript port with REWA. Makes the TypeScript port fail on the same inputs as the Python unit, with the error kind and message the pair's Error_Map expects. Use when replay shows error-kind or message divergences.
 ---
 
 # Map Python errors to TypeScript errors

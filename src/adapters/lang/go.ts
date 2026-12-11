@@ -262,7 +262,7 @@ export function scanGoPort(portDir: string): GoPortScan {
   if (mod === null) throw new GoPortError(`${goModPath} has no module directive`);
   const modulePath = mod[1]!;
   if (modulePath === RUNNER_MODULE || modulePath === HARNESS_MODULE) {
-    throw new GoPortError(`port module path "${modulePath}" is reserved by the Twinport harness`);
+    throw new GoPortError(`port module path "${modulePath}" is reserved by the REWA harness`);
   }
   const goVersion = /^\s*go\s+(\d+\.\d+(?:\.\d+)?)/m.exec(goMod)?.[1];
 
@@ -286,7 +286,7 @@ export function scanGoPort(portDir: string): GoPortScan {
     for (const v of scan.vars) vars.add(v);
   }
   if (packageName === undefined) throw new GoPortError(`${portDir} has no Go source file at the module root`);
-  if (packageName === "main") throw new GoPortError(`the port's root package is "main"; Twinport needs an importable package`);
+  if (packageName === "main") throw new GoPortError(`the port's root package is "main"; REWA needs an importable package`);
   if (functions.size === 0) throw new GoPortError(`package ${packageName} in ${portDir} has no exported non-generic function`);
   return { modulePath, goVersion, packageName, functions, vars };
 }

@@ -1,6 +1,6 @@
 ---
 name: python-to-go-port-unit
-description: Port one unit from Python to Go with Twinport. Writes the Go code for one recorded Python unit, replays the trace and finishes at the parity gate. Use when a Python unit has a trace file and needs its Go port.
+description: Port one unit from Python to Go with REWA. Writes the Go code for one recorded Python unit, replays the trace and finishes at the parity gate. Use when a Python unit has a trace file and needs its Go port.
 ---
 
 # Port one Python unit to Go

@@ -19,11 +19,10 @@
 import { realpathSync } from "node:fs";
 import { resolve } from "node:path";
 import { fileURLToPath } from "node:url";
-import { PRODUCT } from "../product.js";
 import { packageVersion } from "../toolkit-cli.js";
-import { DEFAULT_RUNS_DIR, startStdioServer } from "./server.js";
+import { DEFAULT_RUNS_DIR, mcpServerName, startStdioServer } from "./server.js";
 
-const NAME = `${PRODUCT.cliName}-mcp`;
+const NAME = mcpServerName();
 
 export interface McpArgs {
   approved: boolean;

@@ -1,6 +1,6 @@
 ---
 name: typescript-to-go-write-patch
-description: Write the patch artifact for a TypeScript to Go port with Twinport. Produces one patch and pull-request body for a unit only after the parity gate returns parity. Use when a Go port of a TypeScript unit is ready to land.
+description: Write the patch artifact for a TypeScript to Go port with REWA. Produces one patch and pull-request body for a unit only after the parity gate returns parity. Use when a Go port of a TypeScript unit is ready to land.
 ---
 
 # Write the patch artifact for a Go port

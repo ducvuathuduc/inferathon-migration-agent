@@ -1,6 +1,6 @@
 ---
 name: typescript-to-go-port-unit
-description: Port one unit from TypeScript to Go with Twinport. Writes the Go code for one recorded TypeScript unit, replays the trace and finishes at the parity gate. Use when a TypeScript unit has a trace file and needs its Go port.
+description: Port one unit from TypeScript to Go with REWA. Writes the Go code for one recorded TypeScript unit, replays the trace and finishes at the parity gate. Use when a TypeScript unit has a trace file and needs its Go port.
 ---
 
 # Port one TypeScript unit to Go

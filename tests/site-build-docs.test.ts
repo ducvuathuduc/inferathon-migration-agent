@@ -10,7 +10,7 @@ import { githubSlug, parseFrontMatter, renderInline, renderMarkdown, Slugger } f
 
 const TEMPLATE = readFileSync(fileURLToPath(new URL("../site/templates/docs.html", import.meta.url)), "utf-8");
 
-describe("Twinport homepage", () => {
+describe("REWA homepage", () => {
   it("renders evidence without injecting the legacy AB table", () => {
     const entry = { id: "homepage-catalog-skills", number: "37", file: "catalog/homepage-counts.json", field: "skills", runId: "homepage-catalog" };
     const html = '<main data-twinport-home><span data-ev="homepage-catalog-skills">0</span><!--@homepage-catalog-skills--></main>';
@@ -20,7 +20,7 @@ describe("Twinport homepage", () => {
     expect(result.html).not.toContain("legacy table");
   });
 
-  it("rejects legacy AB markers on the Twinport homepage", () => {
+  it("rejects legacy AB markers on the REWA homepage", () => {
     const result = buildSite(`<main data-twinport-home>${RESULTS_START}${RESULTS_END}</main>`, [], null);
     expect(result.problems).toHaveLength(1);
   });

@@ -1,6 +1,6 @@
 ---
 name: javascript-to-typescript-record-behavior
-description: Record behavior of one JavaScript unit before a JavaScript to TypeScript port with Twinport. Captures what the source returns, throws and prints for each input into a trace file. Use before you port a JavaScript unit to TypeScript.
+description: Record behavior of one JavaScript unit before a JavaScript to TypeScript port with REWA. Captures what the source returns, throws and prints for each input into a trace file. Use before you port a JavaScript unit to TypeScript.
 ---
 
 # Record a JavaScript unit before the TypeScript port

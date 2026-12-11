@@ -21,7 +21,7 @@ import { fileURLToPath } from "node:url";
 import { createDefaultRegistry, type DefaultRegistry } from "./adapters/index.js";
 import { currentKeyValues } from "./config.js";
 import { GuardBlockedError } from "./engine/sandbox.js";
-import { PRODUCT, type Product } from "./product.js";
+import { LEGACY_PRODUCT, PRODUCT, type Product } from "./product.js";
 import { redact } from "./redact.js";
 import { EXIT_USAGE, type CommandContext, type CommandSpec, type Io, commandHelp, commandUsage, findCommand, parseFlags } from "./toolkit-cli/command.js";
 import { renderHelp, renderUsageLine } from "./toolkit-cli/help.js";
@@ -202,4 +202,4 @@ export function runMain(product: Product, commands: readonly CommandSpec[] = COM
   );
 }
 
-if (isMain()) runMain(PRODUCT);
+if (isMain()) runMain(LEGACY_PRODUCT);

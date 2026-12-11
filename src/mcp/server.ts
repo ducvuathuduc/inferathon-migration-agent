@@ -22,7 +22,7 @@ import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
 import { StdioServerTransport } from "@modelcontextprotocol/sdk/server/stdio.js";
 import { CallToolRequestSchema, type CallToolResult } from "@modelcontextprotocol/sdk/types.js";
 import { homedir } from "node:os";
-import { join } from "node:path";
+import { basename, join } from "node:path";
 import { type DefaultRegistry, createDefaultRegistry } from "../adapters/index.js";
 import { currentKeyValues } from "../config.js";
 import { PRODUCT } from "../product.js";
@@ -32,6 +32,14 @@ import { TOOL_NAMES, TOOL_SCHEMAS, type ToolContext, type ToolOutcome, runTool }
 
 /** Default parent of the session and engine run directories: outside any source checkout, so a sandbox never overlaps one. */
 export const DEFAULT_RUNS_DIR = join(homedir(), `.${PRODUCT.cliName}`, "runs");
+
+/**
+ * Server name: `rewa-mcp` when the process was started through the `rewa-mcp`
+ * bin, else `twinport-mcp` (the default, and for `node dist/mcp/main.js`).
+ */
+export function mcpServerName(entry: string | undefined = process.argv[1]): string {
+  return entry !== undefined && basename(entry).startsWith("rewa") ? "rewa-mcp" : "twinport-mcp";
+}
 
 export interface ServerOptions {
   /** `--approve` given at process start: the only source of write approval (Requirement 13.9). */
@@ -76,7 +84,8 @@ export function createTwinportMcp(opts: ServerOptions): TwinportMcp {
     nextRunId: () => `${session.sessionId}-${++runs}`,
   };
 
-  const server = new McpServer({ name: `${PRODUCT.cliName}-mcp`, version: opts.version ?? "0.0.0" });
+  const serverName = mcpServerName();
+  const server = new McpServer({ name: serverName, version: opts.version ?? "0.0.0" });
   for (const name of TOOL_NAMES) {
     const t = TOOL_SCHEMAS[name];
     // The callback is not reached: `handleCall` replaces the SDK's tools/call handler below.
@@ -121,7 +130,7 @@ export function createTwinportMcp(opts: ServerOptions): TwinportMcp {
       return await handleCall(request.params.name, request.params.arguments);
     } catch (e) {
       // The Audit_Log append itself failed: report it without content from the call.
-      log(`${PRODUCT.cliName}-mcp: tool call ${request.params.name} failed: ${(e as Error).message}`);
+      log(`${serverName}: tool call ${request.params.name} failed: ${(e as Error).message}`);
       return { content: [{ type: "text", text: JSON.stringify({ status: "error", tool: request.params.name, message: "session Audit_Log could not be written" }) }], isError: true };
     }
   });

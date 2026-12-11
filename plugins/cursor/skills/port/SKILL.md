@@ -1,9 +1,9 @@
 ---
 name: port
-description: Port one unit end to end with Twinport on any registered language pair. Runs plan, record, port, replay, fuzz and gate in that order through the Twinport MCP tools. Stops at the first result that is not parity. Use when you want one unit ported and checked in one pass.
+description: Port one unit end to end with REWA on any registered language pair. Runs plan, record, port, replay, fuzz and gate in that order through the REWA MCP tools. Stops at the first result that is not parity. Use when you want one unit ported and checked in one pass.
 ---
 
-# Port one unit with Twinport
+# Port one unit with REWA
 
 Invoke with `/port` in Cursor. This Skill edits files and ends at the parity gate.
 

@@ -1,6 +1,6 @@
 ---
 name: javascript-to-typescript-port-unit
-description: Port one unit from JavaScript to TypeScript with Twinport. Writes the TypeScript code for one recorded JavaScript unit, replays the trace and finishes at the parity gate. Use when a JavaScript unit has a trace file and needs its TypeScript port.
+description: Port one unit from JavaScript to TypeScript with REWA. Writes the TypeScript code for one recorded JavaScript unit, replays the trace and finishes at the parity gate. Use when a JavaScript unit has a trace file and needs its TypeScript port.
 ---
 
 # Port one JavaScript unit to TypeScript

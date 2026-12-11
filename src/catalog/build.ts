@@ -10,7 +10,7 @@
 import { existsSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from "node:fs";
 import { hostname, userInfo } from "node:os";
 import { dirname, join, resolve } from "node:path";
-import { PRODUCT, type Product } from "../product.js";
+import { CATALOG_PRODUCT, type Product } from "../product.js";
 import {
   AGENT_TARGETS,
   type AgentTarget,
@@ -252,7 +252,7 @@ function checkDraft(file: DraftFile, forbidden: readonly string[]): void {
  */
 export function buildCatalogTree(opts: { root: string; product?: Product; version?: string }): CatalogBuild {
   const root = resolve(opts.root);
-  const product = opts.product ?? PRODUCT;
+  const product = opts.product ?? CATALOG_PRODUCT;
   const version = opts.version ?? readVersion(root);
   const templatesDir = join(root, "templates");
   const mcpCommand = `${product.cliName}-mcp`;

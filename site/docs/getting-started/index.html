@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="dark light">
-<title>Getting started · Twinport docs</title>
+<title>Getting started · REWA docs</title>
 <meta name="description" content="Replay a committed TypeScript-to-Go example and read the parity verdict.">
 <link rel="canonical" href="https://twinport.pages.dev/docs/getting-started/">
 <link rel="icon" href="../../assets/logo-dark.svg" type="image/svg+xml">
@@ -18,11 +18,11 @@
 
 <header class="topbar">
   <div class="topbar-inner">
-    <a class="brand" href="../../" aria-label="Twinport docs home">
+    <a class="brand" href="../../" aria-label="REWA docs home">
       <img class="brand-logo only-dark" src="../../assets/logo-dark.svg" width="40" height="40" alt="">
       <img class="brand-logo only-light" src="../../assets/logo-light.svg" width="40" height="40" alt="">
-      <img class="brand-wordmark only-dark" src="../../assets/wordmark-dark.svg" width="224" height="28" alt="Twinport">
-      <img class="brand-wordmark only-light" src="../../assets/wordmark-light.svg" width="224" height="28" alt="Twinport">
+      <img class="brand-wordmark only-dark" src="../../assets/wordmark-dark.svg" width="224" height="28" alt="REWA">
+      <img class="brand-wordmark only-light" src="../../assets/wordmark-light.svg" width="224" height="28" alt="REWA">
       <span class="brand-tag">Docs</span>
     </a>
     <div class="top-actions">
@@ -43,8 +43,8 @@
     <h1>Getting started</h1>
     <p class="lede">Replay a committed TypeScript-to-Go example and read the parity verdict.</p>
     <div class="prose">
-<p><img src="../../assets/demo.gif" alt="Terminal recording: Twinport replays recorded cases against a port and prints the parity verdict."></p>
-<p>Twinport records what your source function returns, replays the same inputs against your port and blocks the port if any answer changes. This page walks you through one committed example.</p>
+<p><img src="../../assets/demo.gif" alt="Terminal recording: REWA replays recorded cases against a port and prints the parity verdict."></p>
+<p>REWA records what your source function returns, replays the same inputs against your port and blocks the port if any answer changes. This page walks you through one committed example.</p>
 <details class="toc-mobile">
 <summary>On this page</summary>
 <ul class="toc-list">
@@ -58,7 +58,7 @@
 <p>Follow the <a href="../install/#cli">CLI install steps</a>. The example port is in Go, so install Go and put it on your path.</p>
 <h2 id="check-a-port">Check a port</h2>
 <p>You will replay the committed date-fns <code>isValid</code> trace against its Go port. Check out the <a href="https://github.com/date-fns/date-fns/tree/a9739fb3e5384a810e90d7376446f6d84ecc5029">date-fns revision recorded in the evidence</a> into <code>vendor/date-fns</code>.</p>
-<p>Run the command from the Twinport repository root. The command index marks this exact command line <strong>not run</strong>; the <a href="https://github.com/ducvuathuduc/inferathon-migration-agent/blob/f6ea5af/docs/evidence/pairs/ts-go/isValid/README.md">recorded gate run</a> shows the same check.</p>
+<p>Run the command from the REWA repository root. The command index marks this exact command line <strong>not run</strong>; the <a href="https://github.com/ducvuathuduc/inferathon-migration-agent/blob/f6ea5af/docs/evidence/pairs/ts-go/isValid/README.md">recorded gate run</a> shows the same check.</p>
 <div class="code-block"><div class="code-head"><span class="code-lang">bash</span><button class="copy" type="button" data-copy="docs-code-1" hidden>Copy</button></div><pre><code id="docs-code-1" class="language-bash">twinport gate --pair &quot;typescript-&gt;go&quot; --unit &quot;pkgs/core/src/isValid/index.ts#isValid&quot; --repo vendor/date-fns --trace docs/evidence/pairs/ts-go/isValid/record-run/pkgs_core_src_isValid_index.ts_isValid-1f7d665306b2.trace --port-dir docs/evidence/pairs/ts-go/isValid/port --budget 100 --approve</code></pre></div>
 <h2 id="read-the-verdict">Read the verdict</h2>
 <p>The command prints the path of a parity report. Open it to see where each case came from and any difference in return values, errors or output.</p>
@@ -67,14 +67,14 @@
 <p>Pick a supported <a href="../language-pairs/">language pair</a> and a deterministic function with examples you can replay. The <a href="../catalog/">catalog</a> lists the port skill for each agent.</p>
     </div>
     <nav class="pager" aria-label="Previous and next page">
-<a class="pager-next" href="../install/"><span class="pager-label">Next</span><span class="pager-title">Install</span><span class="pager-desc">Install Twinport from a local checkout and connect it to Claude Code, Codex, Cursor or an MCP client.</span></a>
+<a class="pager-next" href="../install/"><span class="pager-label">Next</span><span class="pager-title">Install</span><span class="pager-desc">Install REWA from a local checkout and connect it to Claude Code, Codex, Cursor or an MCP client.</span></a>
     </nav>
   </main>
 
   <aside class="side" aria-label="Site navigation">
     <nav class="docs-nav" aria-label="Docs pages">
           <ul class="nav-list">
-            <li><a href="../../">Twinport</a></li>
+            <li><a href="../../">REWA</a></li>
             <li><a href="../getting-started/" aria-current="page">Getting started</a>
               <ul class="nav-toc">
                 <li class="toc-h2"><a href="#set-up-the-cli">Set up the CLI</a></li>
@@ -122,7 +122,7 @@
   <div class="menu-panel">
     <nav class="menu-nav" aria-label="Docs pages (menu)">
           <ul class="nav-list">
-            <li><a href="../../">Twinport</a></li>
+            <li><a href="../../">REWA</a></li>
             <li><a href="../getting-started/" aria-current="page">Getting started</a>
               <ul class="nav-toc">
                 <li class="toc-h2"><a href="#set-up-the-cli">Set up the CLI</a></li>
@@ -164,8 +164,8 @@
 <footer class="site-footer">
   <div class="site-footer-inner">
     <div class="footer-brand">
-      <img class="brand-wordmark only-dark" src="../../assets/wordmark-dark.svg" width="224" height="28" alt="Twinport">
-      <img class="brand-wordmark only-light" src="../../assets/wordmark-light.svg" width="224" height="28" alt="Twinport">
+      <img class="brand-wordmark only-dark" src="../../assets/wordmark-dark.svg" width="224" height="28" alt="REWA">
+      <img class="brand-wordmark only-light" src="../../assets/wordmark-light.svg" width="224" height="28" alt="REWA">
       <p>Code context from <a href="https://superlinked.com/docs">Superlinked SIE</a>.</p>
     </div>
     <div class="footer-col">
@@ -194,7 +194,7 @@
     </div>
   </div>
   <div class="site-footer-bar">
-    <p>Twinport docs, open source under the MIT license.</p>
+    <p>REWA docs, open source under the MIT license.</p>
     <a href="#top">Top</a>
   </div>
 </footer>

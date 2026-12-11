@@ -4,7 +4,7 @@ import { join } from "node:path";
 import { afterEach, describe, expect, it } from "vitest";
 import { checkCatalog, runCatalogCheck } from "../../scripts/catalog-check.js";
 import { GATE_RULE_TEMPLATE } from "../../src/catalog/generator.js";
-import { PRODUCT } from "../../src/product.js";
+import { CATALOG_PRODUCT } from "../../src/product.js";
 
 // Task 17.3: Catalog check (Requirements 15.6, 17.3, 17.5, 17.7, 17.8).
 
@@ -132,7 +132,7 @@ describe("catalog-check Codex vs Claude Code (Req 15.6)", () => {
     const claude = readFileSync(join(ROOT, ...claudeSkill.split("/")), "utf8");
     const codex = readFileSync(join(ROOT, ...codexSkill.split("/")), "utf8");
     expect(claude).not.toBe(codex);
-    expect(claude).toContain(`/${PRODUCT.cliName}:${EDIT_SKILL}`);
+    expect(claude).toContain(`/${CATALOG_PRODUCT.cliName}:${EDIT_SKILL}`);
     expect(checkCatalog(ROOT).failures.filter((f) => f.rule.startsWith("codex"))).toEqual([]);
   });
 });

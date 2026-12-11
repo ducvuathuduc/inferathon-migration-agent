@@ -1,6 +1,6 @@
 ---
 name: python-to-typescript-write-patch
-description: Write the patch artifact for a Python to TypeScript port with Twinport. Produces one patch and pull-request body for a unit only after the parity gate returns parity. Use when a TypeScript port of a Python unit is ready to land.
+description: Write the patch artifact for a Python to TypeScript port with REWA. Produces one patch and pull-request body for a unit only after the parity gate returns parity. Use when a TypeScript port of a Python unit is ready to land.
 ---
 
 # Write the patch artifact for a TypeScript port

@@ -1,6 +1,6 @@
 ---
 name: python-to-typescript-pin-clock-locale
-description: Pin clock and locale for a Python to TypeScript port with Twinport. Replaces wall-clock, time-zone and locale reads with injected values so both sides run under the same pinned environment. Use when a Python unit reads the clock or the locale.
+description: Pin clock and locale for a Python to TypeScript port with REWA. Replaces wall-clock, time-zone and locale reads with injected values so both sides run under the same pinned environment. Use when a Python unit reads the clock or the locale.
 ---
 
 # Pin the clock and the locale for a TypeScript port

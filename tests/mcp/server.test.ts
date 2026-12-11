@@ -8,7 +8,7 @@ import { tmpdir } from "node:os";
 import { join, relative } from "node:path";
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
 import { AuditLog } from "../../src/audit.js";
-import { type TwinportMcp, createTwinportMcp } from "../../src/mcp/server.js";
+import { type TwinportMcp, createTwinportMcp, mcpServerName } from "../../src/mcp/server.js";
 
 const FAKE_KEY = "twfake-0123456789abcdefghijklmnop";
 
@@ -133,5 +133,15 @@ describe("MCP_Server tool calls", () => {
     expect(log).not.toContain(FAKE_KEY);
     expect(log).toContain("[redacted]");
     expect(existsSync(join(root, "repo", "traces"))).toBe(false);
+  });
+});
+
+describe("MCP server name", () => {
+  it("is rewa-mcp through the rewa-mcp bin and twinport-mcp otherwise", () => {
+    expect(mcpServerName("/usr/local/bin/rewa-mcp")).toBe("rewa-mcp");
+    expect(mcpServerName("C:\\tools\\rewa-mcp.cmd")).toBe("rewa-mcp");
+    expect(mcpServerName("/usr/local/bin/twinport-mcp")).toBe("twinport-mcp");
+    expect(mcpServerName("/repo/dist/mcp/main.js")).toBe("twinport-mcp");
+    expect(mcpServerName(undefined)).toBe("twinport-mcp");
   });
 });
