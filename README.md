@@ -11,7 +11,7 @@ REWA checks a port against a behavior contract and writes a receipt that one cha
 [![GitHub stars](https://img.shields.io/github/stars/ducvuathuduc/twinport?style=flat-square&logo=github)](https://github.com/ducvuathuduc/twinport)
 [![npm version](https://img.shields.io/npm/v/twinport?style=flat-square&label=npm%20twinport)](#get-started)
 [![MIT license](https://img.shields.io/badge/license-MIT-bb9cff?style=flat-square)](LICENSE)
-[![Tests](https://img.shields.io/badge/tests-1596%20passing-2E7D32?style=flat-square)](CONTRIBUTING.md)
+[![Tests](https://img.shields.io/badge/tests-1621%20passing-2E7D32?style=flat-square)](CONTRIBUTING.md)
 
 <a href="#get-started"><img alt="Get started" src="https://img.shields.io/badge/Get%20started-ff80d9?style=for-the-badge" height="40"></a> <a href="examples/date-fns-isvalid/README.md"><img alt="Docs" src="https://img.shields.io/badge/Docs-bb9cff?style=for-the-badge" height="40"></a> <a href="docs/evidence/bench/benchmark-table.md"><img alt="Benchmark" src="https://img.shields.io/badge/Benchmark-16151c?style=for-the-badge" height="40"></a>
 
