@@ -1,0 +1,159 @@
+{
+  "schema": "rewa.timing/1",
+  "commit": "e5ff6c301bef667f887da239ec130bc050b06523",
+  "machine": {
+    "platform": "win32",
+    "arch": "x64",
+    "node": "v22.23.5",
+    "go": "go version go1.27.4 windows/amd64"
+  },
+  "cache": "npm cache warm (same Windows user had run npm ci before); date-fns cloned from GitHub in the cold run only; Go build cache warm",
+  "clone": "git clone of the local branch codex/rewa-implementation (not the GitHub remote)",
+  "phases": [
+    {
+      "phase": "clone",
+      "exit": 0,
+      "ms": 2575
+    },
+    {
+      "phase": "npm-ci",
+      "exit": 0,
+      "ms": 8220
+    },
+    {
+      "phase": "demo-cold",
+      "exit": 0,
+      "ms": 67221
+    },
+    {
+      "phase": "demo-warm-1",
+      "exit": 0,
+      "ms": 49330
+    },
+    {
+      "phase": "demo-warm-2",
+      "exit": 0,
+      "ms": 48588
+    },
+    {
+      "phase": "demo-warm-3",
+      "exit": 0,
+      "ms": 50133
+    },
+    {
+      "phase": "demo-warm-4",
+      "exit": 0,
+      "ms": 53365
+    },
+    {
+      "phase": "demo-warm-5",
+      "exit": 0,
+      "ms": 55907
+    }
+  ],
+  "demoRuns": [
+    {
+      "run": "demo-20261211-063535-227d",
+      "exits": "0 1 1 1 0 3 3 4",
+      "totalStepMs": 52097
+    },
+    {
+      "run": "demo-20261211-063642-3d7a",
+      "exits": "0 1 1 1 0 3 3 4",
+      "totalStepMs": 48587
+    },
+    {
+      "run": "demo-20261211-063731-e031",
+      "exits": "0 1 1 1 0 3 3 4",
+      "totalStepMs": 47979
+    },
+    {
+      "run": "demo-20261211-063820-1794",
+      "exits": "0 1 1 1 0 3 3 4",
+      "totalStepMs": 49602
+    },
+    {
+      "run": "demo-20261211-063910-1843",
+      "exits": "0 1 1 1 0 3 3 4",
+      "totalStepMs": 52789
+    },
+    {
+      "run": "demo-20261211-064003-eab0",
+      "exits": "0 1 1 1 0 3 3 4",
+      "totalStepMs": 55377
+    }
+  ],
+  "warm": {
+    "walkthroughMs": {
+      "n": 5,
+      "min": 48588,
+      "median": 50133,
+      "max": 55907,
+      "values": [
+        49330,
+        48588,
+        50133,
+        53365,
+        55907
+      ]
+    },
+    "graphNextMs": {
+      "n": 5,
+      "min": 467,
+      "median": 485,
+      "max": 522,
+      "values": [
+        467,
+        497,
+        476,
+        522,
+        485
+      ]
+    },
+    "failureToFirstWitnessMs": {
+      "n": 5,
+      "min": 10065,
+      "median": 10625,
+      "max": 11441,
+      "values": [
+        10132,
+        10065,
+        10778,
+        11441,
+        10625
+      ]
+    },
+    "witnessReplayMs": {
+      "n": 5,
+      "min": 3762,
+      "median": 3972,
+      "max": 4049,
+      "values": [
+        3762,
+        4022,
+        3963,
+        4049,
+        3972
+      ]
+    },
+    "verifyMs": {
+      "n": 5,
+      "min": 512,
+      "median": 551,
+      "max": 728,
+      "values": [
+        540,
+        512,
+        551,
+        625,
+        728
+      ]
+    }
+  },
+  "bytesReturned": {
+    "graphNext": 2480,
+    "checkCorrected": 781,
+    "verifyInvalid": 302
+  },
+  "note": "failureToFirstWitnessMs is step 3 (rewa check on the corrected port: two traces replayed, first Witness printed). Step times are wall clock of one CLI process each."
+}

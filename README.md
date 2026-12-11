@@ -46,7 +46,7 @@ npm ci
 npm run rewa:demo
 ```
 
-`npm run rewa:demo` builds the CLI, clones date-fns into `vendor/date-fns` at `a9739fb`, then runs 8 steps as separate processes. Each step prints its command, the expected and actual exit code and the file it wrote, and the script stops on an unexpected exit. Everything goes to a new `runs/demo-<time>/` folder with a `manifest.json`. On a Windows 11 machine with a warm npm cache the 8 steps took 44 s.
+`npm run rewa:demo` builds the CLI, clones date-fns into `vendor/date-fns` at `a9739fb`, then runs 8 steps as separate processes. Each step prints its command, the expected and actual exit code and the file it wrote, and the script stops on an unexpected exit. Everything goes to a new `runs/demo-<time>/` folder with a `manifest.json`. From a clean clone of commit `e5ff6c3` on Windows 11 (Node 22.23.5, Go 1.27.4, warm npm and Go caches), `npm ci` took 8.2 s and the first `rewa:demo`, with the build and the date-fns clone, took 67 s. Five more runs took 48.6 to 55.9 s (median 50.1 s); in those, `graph next` took a median 0.49 s and the first Witness on the corrected port 10.6 s. [Timing log](docs/evidence/rewa/clean-clone-2026-12-11.json)
 
 | Step | Command | Exit |
 |---|---|---|
