@@ -14,7 +14,7 @@ Engine hỗ trợ TypeScript → Go, Python → Go, JavaScript → TypeScript v�
 
 Bản Go của hàm `date-fns/isValid` vượt qua năm test của nó. Tuy nhiên, với đầu vào `1e21`, TypeScript trả `false`, còn bản Go ban đầu trả `true`. Lệnh `check` cho biết ca nào sai. Lệnh `verify` kiểm lại bản code mà bạn định chấp nhận.
 
-Relate lưu quan hệ giữa caller, hàm được gọi, bản port và lần replay trong [một file](examples/date-fns-isvalid/rewa.rl). Từ caller `format`, bạn có thể tìm ca cần chạy tiếp và thấy hành vi ném lỗi nào chưa được kiểm. [Chạy ví dụ](README.md#reproduce-the-judge-walkthrough) · [Xem dữ liệu](examples/date-fns-isvalid/README.md)
+Relate lưu quan hệ giữa caller, hàm được gọi, bản port và lần replay trong [một file](examples/date-fns-isvalid/rewa.rl). Từ caller `format`, bạn có thể tìm ca cần chạy tiếp và thấy hành vi ném lỗi nào chưa được kiểm. Chỉ với một truy vấn Cypher, từ một ca lỗi duy nhất (năm 0001) graph chỉ ra cả 8 hàm date-fns gọi tới `isValid` sẽ bị ảnh hưởng, đồng thời loại các cạnh đoán (seeded) và cạnh đã cũ (stale) nhờ thuộc tính trên từng cạnh. [Chạy ví dụ](README.md#reproduce-the-judge-walkthrough) · [Xem dữ liệu](examples/date-fns-isvalid/README.md)
 
 ## Một lỗi ở nơi sử dụng package
 

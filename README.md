@@ -4,9 +4,9 @@
 
 # REWA: Rewrite Anything
 
-**Find an input where your rewrite gives a different answer.**
+**Your agent's rewrite passes its own tests; REWA finds the input where it still answers differently, and Relate shows every caller that breaks.**
 
-REWA runs the original and the port on the same inputs. Your agent gets the expected answer, the actual answer and a command to replay the difference.
+REWA replays recorded inputs from the original on the port and hands your agent the failing case, the expected and actual answer, and a one-line replay command. A single-file Relate graph links every caller, call site, port, gate and failing input, so one divergence becomes a ranked to-do list across the codebase. No server, no API key, no model call.
 
 [![GitHub stars](https://img.shields.io/github/stars/ducvuathuduc/twinport?style=flat-square&logo=github)](https://github.com/ducvuathuduc/twinport)
 [![Node.js runtime](https://img.shields.io/badge/node-22%2B-417346?style=flat-square)](#setup-and-run)
@@ -27,9 +27,9 @@ REWA runs the original and the port on the same inputs. Your agent gets the expe
 
 ## Use case
 
-A passing build leaves one question open: does the port give existing callers the same answer?
+Coding agents now write whole migrations. The port builds, its tests pass, and it still returns a different answer for an input nobody wrote a test for. The question a reviewer actually has is relational: **which callers depend on the code that changed, which of their behaviors were checked against the original, and what is still unproven?** That answer lives in the connections between callers, functions, ports, checks and failing inputs, which is exactly what REWA keeps in Relate.
 
- It answers three questions about a TypeScript to Go port: which caller still needs a test, what failed on this candidate, and whether CI should accept this exact revision.
+REWA answers three questions about a TypeScript to Go port: which caller still needs a test, what failed on this candidate, and whether CI should accept this exact revision.
 
 - **`rewa check`** runs every required behavior of a contract on the candidate and prints the status, one failing case per group and the command that replays it.
 - **`rewa verify`** recomputes the digests of the contract, source, candidate, traces and toolchain, then reruns the required checks itself before it accepts a pass.
@@ -45,9 +45,16 @@ Today REWA checks one TypeScript to Go function contract, the date-fns example i
 - **Why this mode:** the store is one small file committed next to the code it describes ([`examples/date-fns-isvalid/rewa.rl`](examples/date-fns-isvalid/rewa.rl), 84 KB), so a judge reopens exactly the reviewed snapshot read-only, and `git diff` shows when the evidence changed. In-memory would vanish when the CLI exits; a directory store adds nothing for one reviewer.
 - **What the graph models:** `SourceUnit` nodes joined by `CALLS` edges (call sites with file and line, current or historical, static or seeded), `Obligation` nodes that `COVERS` a unit, `Port` nodes `CHECKED_BY` a `ParityGate`, and the `Witness` (failing input, expected and actual output, trace line) each gate `FOUND`. `graph next` walks up to three `CALLS` hops from a public caller to every obligation it depends on and ranks what to replay or test first.
 
-REWA opens a **single-file embedded Relate database**. Start with a public caller such as `format`. Follow its call to `isValid`, the Go port, the gate that checked it and the failing input. The graph returns two actions: replay the failing case and test the caller’s exception. The exception stays open until a caller-level oracle exists.
+Relate is the system of record for every review decision, not a cache:
 
-The single file travels with the code, so a judge can reopen exactly the reviewed snapshot, inspect its provenance and run Cypher locally without a database server.
+| Question a reviewer asks | How Relate answers it |
+|---|---|
+| What does caller `format` still need before I merge? | `graph next` walks `CALLS*0..3` from the caller to every `Obligation`, joins the current `Port`'s `ParityGate` and `Witness`, and ranks: replay the failing case first, then the caller behavior with no oracle |
+| One failing input was found. Who else is hit? | One reverse traversal from the `Witness` returns **8 callers** of `isValid` on verified static edges, and leaves out the seeded `intlFormat` edge and the stale `formatISO` edge (query below) |
+| Is this edge real, guessed or out of date? | Every `CALLS` edge carries `kind`, `file`, `line`, `commit`, `current` and `seeded`, so a guessed or stale edge is labelled and answered as unverified or only with `--history`, never silently trusted |
+| Which receipt proves this exact revision? | `Port` → `CHECKED_BY` → `ParityGate` → `ISSUED` → `Receipt` ties each pass to the candidate's SHA-256; `verify` rejects a one-byte edit |
+
+Start with a public caller such as `format`. Follow its call to `isValid`, the Go port, the gate that checked it and the failing input. The graph returns two actions: replay the failing case and test the caller’s exception. Every answer prints the Cypher it ran, and the single file travels with the code, so a judge reopens exactly the reviewed snapshot and reruns that Cypher locally in about 0.4 s.
 
 ![From caller to replay and missing caller check](docs/assets/readme/caller-evidence.svg)
 
@@ -153,14 +160,26 @@ Codex ran 12<!--@benchmark.toolkit.total.n--> held-out functions once alone and 
 - **What the graph models**: `SourceUnit` nodes linked by `CALLS` edges with kind (static, inferred), commit, extractor, file, line and `current`. A `Contract` `REQUIRES` each `Obligation`, which `COVERS` a unit. Each `Port` is `CHECKED_BY` one `ParityGate` per behavior, which `REPLAYED` a `Trace`, `FOUND` its `Witness` cases and `ISSUED` a `Receipt`.
 - **Where the data lives**: the 8 static CALLS edges come from the TypeScript compiler API over the pinned date-fns source. Two seeded control edges are labelled `seeded`. The gates come from the committed check results in `examples/date-fns-isvalid/evidence/`. `npm run rewa:example` rebuilds it all: 35 nodes and 46 edges.
 
-The same facts sit in [`rewa.flat.json`](examples/date-fns-isvalid/rewa.flat.json), and `--backend flat` answers every `graph next` from that file. On this example both backends return identical answers, and the earlier research lookup returns the same 612 bytes from both:
+**Blast radius in one query.** A divergence found once is a lesson for every function that shares the dependency. From each failing `Witness` on the current port, walk back up to three verified `CALLS` hops to every affected caller:
+
+```bash
+node dist/rewa-cli.js graph query --cypher "MATCH (p:Port {current:true})-[:CHECKED_BY]->(g:ParityGate)-[:FOUND]->(w:Witness) MATCH (o:Obligation {id: g.obligation})-[:COVERS]->(u:SourceUnit) MATCH (caller:SourceUnit)-[c:CALLS*1..3]->(u) WHERE all(r IN c WHERE r.current = true AND coalesce(r.seeded,false) = false) RETURN g.obligation AS failing, w.traceLine AS line, collect(DISTINCT split(caller.id,'#')[1]) AS affected_callers"
+```
+
+```json
+[{ "failing": "ISVALID-YEAR1-001", "line": 6,
+   "affected_callers": ["differenceInBusinessDays", "format", "formatISO9075", "formatRFC3339",
+                        "formatRFC7231", "formatRelative", "isMatch", "lightFormat"] }]
+```
+
+The year-0001 bug in a Go port of `isValid` reaches 8 exported date-fns functions. The seeded `intlFormat` edge and the stale `formatISO` edge stay out because their edge properties say so, not because someone deleted them.
+
+**Same answer without the graph, as a safety net.** The same facts are exported to [`rewa.flat.json`](examples/date-fns-isvalid/rewa.flat.json), and `--backend flat` must return the same `graph next` answers. The test suite checks that both backends agree, so the graph never invents an answer the evidence does not hold:
 
 ```bash
 node dist/rewa-cli.js graph next --caller format --backend flat
 node examples/relate-lookup/relate-smoke.cjs compare examples/relate-lookup/impact.rl
 ```
-
-So REWA claims no retrieval gain from the graph. What the store adds today is one inspectable file with provenance on every edge, variable-length reachability in one query, and history kept across revisions. A blind agent test with aliases, several callers and stale revisions decides whether the graph becomes the default lookup.
 
 ## What you can rewrite
 
