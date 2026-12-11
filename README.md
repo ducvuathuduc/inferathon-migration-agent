@@ -125,14 +125,20 @@ npm.cmd --prefix ./rewa run rewa:demo
 
 </details>
 
-**4. Optional: connect a coding agent over MCP** (no clone needed):
+**4. Connect your coding agent over MCP** (one command, no clone, run from any folder):
 
 ```bash
-claude mcp add --scope local rewa -- npx --yes --package=https://github.com/ducvuathuduc/twinport/releases/download/rewa-relate-2026/rewa-agent-4b39780.tgz rewa-mcp
-codex mcp add rewa -- npx --yes --package=https://github.com/ducvuathuduc/twinport/releases/download/rewa-relate-2026/rewa-agent-4b39780.tgz rewa-mcp
+claude mcp add rewa -- npx -y rewa-mcp --approve      # Claude Code
+codex mcp add rewa -- npx -y rewa-mcp --approve       # Codex
 ```
 
-Then ask the agent: **“Use REWA’s list_pairs tool and show the supported migration pairs.”** The server exposes nine parity tools; write approval is off by default.
+`claude mcp list` should show `rewa … ✓ Connected`. `--approve` lets the server write traces and reports under `~/.twinport/runs`; it never writes into your source checkout. Without it the nine tools are read-only.
+
+Then open a new agent session in a TypeScript project and paste:
+
+> Use REWA to port `src/slug.ts#slugify` to Go. Call `plan` with pair `typescript->go`, write the port in `./rewa-port` (`go.mod` with `module twinport-port`, `package port`, the function exported as `Slugify`), then call `fuzz` with that `portDir` and fix the port until the verdict is `parity`.
+
+The agent gets the verdict, the divergence count and a Parity_Report with every input where the Go port answers differently. Tested on Linux from an empty folder: a correct `slugify` port reached `parity` on 56 fuzzed cases, and a port that only trimmed trailing hyphens failed with 44 divergences. Supported pairs: `typescript->go`, `python->go`, `javascript->typescript`, `python->typescript`, one function at a time. On Windows use `claude.cmd` / `codex.cmd` and put `cmd /c` before `npx`.
 
 [Watch the 65-second walkthrough](https://github.com/ducvuathuduc/twinport/releases/download/rewa-relate-2026/rewa-judge.mp4) · [Illustrated quickstart](https://preview.twinport.pages.dev/) · [Step-by-step evidence](examples/date-fns-isvalid/README.md)
 

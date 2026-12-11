@@ -42,16 +42,16 @@
     <h1>REWA: ports with proof</h1>
     <p class="lede">The parity gate blocks any port that changes the answer to a recorded or fuzzed case.</p>
 
-    <p><strong>Connect to Codex</strong> · Windows PowerShell</p>
+    <p><strong>Connect to Claude Code</strong> · macOS / Linux, run in your project folder</p>
+    <div class="install"><code id="install-claude" data-command>claude mcp add rewa -- npx -y rewa-mcp --approve</code><button class="copy" type="button" data-copy="install-claude" hidden>Copy</button></div>
+
+    <p><strong>Connect to Codex</strong> · macOS / Linux</p>
     <div class="install">
-      <code id="install-hero" data-command>codex.cmd mcp add rewa -- cmd.exe /d /c npx --yes --package=https://github.com/ducvuathuduc/twinport/releases/download/rewa-relate-2026/rewa-agent-4b39780.tgz rewa-mcp</code>
+      <code id="install-hero" data-command>codex mcp add rewa -- npx -y rewa-mcp --approve</code>
       <button class="copy" type="button" data-copy="install-hero" hidden>Copy</button>
     </div>
-    <p class="install-note">Node.js 22+ and Codex CLI required. Open a new agent session and ask REWA to list the supported language pairs. <span class="visually-hidden">Historical local install exit code 0<!--@cmd-homepage-install.exit-->.</span></p>
-
-    <p><strong>Connect to Claude Code</strong> · run in your project folder</p>
-    <div class="install"><code id="install-claude" data-command>claude.cmd mcp add --scope local rewa -- cmd.exe /d /c npx --yes --package=https://github.com/ducvuathuduc/twinport/releases/download/rewa-relate-2026/rewa-agent-4b39780.tgz rewa-mcp</code><button class="copy" type="button" data-copy="install-claude" hidden>Copy</button></div>
-    <p>Both commands load the verified npm tarball from the GitHub release using npx. No clone required for MCP.</p>
+    <p class="install-note">Node.js 22+ and the agent CLI required. Open a new agent session and ask REWA to port a TypeScript function to Go and fuzz it until the verdict is parity. <code>--approve</code> writes only under <code>~/.twinport/runs</code>. On Windows, use <code>claude.cmd</code> / <code>codex.cmd</code> and put <code>cmd /c</code> before <code>npx</code>. <span class="visually-hidden">Historical local install exit code 0<!--@cmd-homepage-install.exit-->.</span></p>
+    <p>Both commands run the <a href="https://www.npmjs.com/package/rewa-mcp">rewa-mcp</a> package from npm with npx. No clone, no global install, no API key.</p>
     <div class="actions">
       <a class="btn btn-primary" href="https://github.com/ducvuathuduc/twinport/tree/feat/rewa-release#setup-and-run">Getting started</a>
       <a class="btn" href="#demo">See a gate run</a>
@@ -160,12 +160,12 @@
         <li>The <a href="docs/safety/#secret-scan">secret scan</a> flags key values in evidence files before you commit them.</li>
       </ul>
 
-      <h2 id="install">Run the judge walkthrough</h2>
-      <p>Run the full walkthrough in a fresh folder with PowerShell 7.</p>
+      <h2 id="install">Run the walkthrough</h2>
+      <p>Run the full 8-step walkthrough in a fresh folder on macOS or Linux (Node.js 22+, Git, Go 1.23+). About 25 seconds, no API key.</p>
     </div>
 
     <div class="install">
-      <code id="install-closing" data-command>git clone --single-branch --branch feat/rewa-release https://github.com/ducvuathuduc/twinport.git rewa &amp;&amp; npm.cmd --prefix ./rewa ci &amp;&amp; npm.cmd --prefix ./rewa run rewa:demo</code>
+      <code id="install-closing" data-command>git clone --branch feat/rewa-release https://github.com/ducvuathuduc/twinport.git rewa &amp;&amp; cd rewa &amp;&amp; npm ci &amp;&amp; npm run rewa:demo</code>
       <button class="copy" type="button" data-copy="install-closing" hidden>Copy</button>
     </div>
     <div class="actions">
