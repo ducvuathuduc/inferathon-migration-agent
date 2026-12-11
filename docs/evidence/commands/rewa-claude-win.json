@@ -1,0 +1,8 @@
+{
+  "id": "cmd-rewa-claude-win",
+  "ranAt": "2026-12-11T21:43:13.6260849Z",
+  "exitCode": 0,
+  "platform": "win32",
+  "command": "claude.cmd mcp add rewa -- cmd /c npx -y rewa-mcp --approve",
+  "note": "Registered with isolated agent configuration on Windows. Use the cmd wrapper on Windows for stdio."
+}

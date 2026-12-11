@@ -6,7 +6,7 @@
 <meta name="color-scheme" content="dark light">
 <title>Language pairs · REWA docs</title>
 <meta name="description" content="Select a language pair and review its verified toolchains, type maps, error maps and known gaps.">
-<link rel="canonical" href="https://twinport.pages.dev/docs/language-pairs/">
+<link rel="canonical" href="https://preview.twinport.pages.dev/docs/language-pairs/">
 <link rel="icon" href="../../assets/logo-dark.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../../styles.css">
 <script src="../../theme.js"></script>
@@ -21,12 +21,12 @@
     <a class="brand" href="../../" aria-label="REWA docs home">
       <img class="brand-logo only-dark" src="../../assets/logo-dark.svg" width="40" height="40" alt="">
       <img class="brand-logo only-light" src="../../assets/logo-light.svg" width="40" height="40" alt="">
-      <img class="brand-wordmark only-dark" src="../../assets/wordmark-dark.svg" width="224" height="28" alt="REWA">
-      <img class="brand-wordmark only-light" src="../../assets/wordmark-light.svg" width="224" height="28" alt="REWA">
+      <img class="brand-wordmark only-dark" src="../../assets/wordmark-dark.svg" width="100" height="28" alt="REWA">
+      <img class="brand-wordmark only-light" src="../../assets/wordmark-light.svg" width="100" height="28" alt="REWA">
       <span class="brand-tag">Docs</span>
     </a>
     <div class="top-actions">
-      <a class="top-link" href="https://github.com/ducvuathuduc/inferathon-migration-agent">GitHub</a>
+      <a class="top-link" href="https://github.com/ducvuathuduc/twinport/tree/feat/rewa-release">GitHub</a>
       <button class="icon-btn" type="button" data-search-toggle hidden aria-label="Find a page" aria-controls="search" aria-expanded="false">
         <svg class="icon" aria-hidden="true" focusable="false"><use href="../../assets/icons.svg#search"></use></svg>
       </button>
@@ -43,7 +43,7 @@
     <h1>Language pairs</h1>
     <p class="lede">Select a language pair and review its verified toolchains, type maps, error maps and known gaps.</p>
     <div class="prose">
-<p>Each pair below has a type map, an error map and live ports from public repositories. The <a href="https://github.com/ducvuathuduc/inferathon-migration-agent/blob/f6ea5af/docs/evidence/pairs/README.md">pairs evidence</a> lists every unit with its repository, commit and gate result.</p>
+<p>Each pair below has a type map, an error map and live ports from public repositories. The <a href="https://github.com/ducvuathuduc/twinport/blob/feat/rewa-release/docs/evidence/pairs/README.md">pairs evidence</a> lists every unit with its repository, commit and gate result.</p>
 <details class="toc-mobile">
 <summary>On this page</summary>
 <ul class="toc-list">
@@ -134,7 +134,7 @@
 <h3 id="known-gaps">Known gaps</h3>
 <p>The table marks source decimals and target <code>undefined</code> as unsupported. The trace format has no representation for an invalid JavaScript date.</p>
 <p>The first <code>isLeapYear</code> port diverged, and the second attempt reached parity. The current <code>isValid</code> port reaches parity; an older <code>isValid</code> port failed replay.</p>
-<p><a href="https://github.com/ducvuathuduc/inferathon-migration-agent/blob/f6ea5af/docs/evidence/pairs/ts-go/isLeapYear/README.md">isLeapYear run</a> and <a href="https://github.com/ducvuathuduc/inferathon-migration-agent/blob/f6ea5af/docs/evidence/pairs/ts-go/isValid/README.md">isValid run</a>.</p>
+<p><a href="https://github.com/ducvuathuduc/twinport/blob/feat/rewa-release/docs/evidence/pairs/ts-go/isLeapYear/README.md">isLeapYear run</a> and <a href="https://github.com/ducvuathuduc/twinport/blob/feat/rewa-release/docs/evidence/pairs/ts-go/isValid/README.md">isValid run</a>.</p>
 <h2 id="python-to-go">Python to Go</h2>
 <p>Toolchains used in evidence runs are Python <code>Python 3.15.2</code> and Go <code>go version go1.27.4 windows/amd64</code>.</p>
 <h3 id="type-map-1">Type map</h3>
@@ -173,7 +173,7 @@
 <h3 id="known-gaps-1">Known gaps</h3>
 <p>The table marks <code>undefined</code> as unsupported on both sides.</p>
 <p>No unit failed or was refused in the final evidence. SIE extraction errors stopped earlier <code>ordinal</code> and <code>ordinalize</code> attempts before they reached the gate.</p>
-<p><a href="https://github.com/ducvuathuduc/inferathon-migration-agent/blob/f6ea5af/docs/evidence/pairs/py-go/ordinal/README.md">ordinal run</a> and <a href="https://github.com/ducvuathuduc/inferathon-migration-agent/blob/f6ea5af/docs/evidence/pairs/py-go/ordinalize/README.md">ordinalize run</a>.</p>
+<p><a href="https://github.com/ducvuathuduc/twinport/blob/feat/rewa-release/docs/evidence/pairs/py-go/ordinal/README.md">ordinal run</a> and <a href="https://github.com/ducvuathuduc/twinport/blob/feat/rewa-release/docs/evidence/pairs/py-go/ordinalize/README.md">ordinalize run</a>.</p>
 <h2 id="javascript-to-typescript">JavaScript to TypeScript</h2>
 <p>Toolchains used in evidence runs are Node.js <code>v22.23.5</code> on both sides and TypeScript <code>Version 5.9.3</code>.</p>
 <h3 id="type-map-2">Type map</h3>
@@ -211,7 +211,7 @@
 <h3 id="known-gaps-2">Known gaps</h3>
 <p>The table marks source decimals as unsupported.</p>
 <p>No unit failed or was refused.</p>
-<p><a href="https://github.com/ducvuathuduc/inferathon-migration-agent/blob/f6ea5af/docs/evidence/pairs/js-ts/escapeHtml/README.md">escapeHtml run</a>, <a href="https://github.com/ducvuathuduc/inferathon-migration-agent/blob/f6ea5af/docs/evidence/pairs/js-ts/parse/README.md">parse run</a> and <a href="https://github.com/ducvuathuduc/inferathon-migration-agent/blob/f6ea5af/docs/evidence/pairs/js-ts/escapeStringRegexp/README.md">escapeStringRegexp run</a>.</p>
+<p><a href="https://github.com/ducvuathuduc/twinport/blob/feat/rewa-release/docs/evidence/pairs/js-ts/escapeHtml/README.md">escapeHtml run</a>, <a href="https://github.com/ducvuathuduc/twinport/blob/feat/rewa-release/docs/evidence/pairs/js-ts/parse/README.md">parse run</a> and <a href="https://github.com/ducvuathuduc/twinport/blob/feat/rewa-release/docs/evidence/pairs/js-ts/escapeStringRegexp/README.md">escapeStringRegexp run</a>.</p>
 <h2 id="python-to-typescript">Python to TypeScript</h2>
 <p>Toolchains used in evidence runs are Python <code>Python 3.15.2</code>, Node.js <code>v22.23.5</code> and TypeScript <code>Version 5.9.3</code>.</p>
 <h3 id="type-map-3">Type map</h3>
@@ -250,7 +250,7 @@
 <h3 id="known-gaps-3">Known gaps</h3>
 <p>The table marks <code>undefined</code> as unsupported on both sides. Integer edge cases outside the configured target range count as divergences.</p>
 <p>The <code>ordinal</code> port failed on integer inputs the target cannot represent, and its retry failed the target build. No unit was refused.</p>
-<p><a href="https://github.com/ducvuathuduc/inferathon-migration-agent/blob/f6ea5af/docs/evidence/pairs/py-ts/ordinal/README.md">ordinal run</a> and <a href="https://github.com/ducvuathuduc/inferathon-migration-agent/blob/f6ea5af/docs/evidence/pairs/py-ts/humanize/README.md">humanize run</a>.</p>
+<p><a href="https://github.com/ducvuathuduc/twinport/blob/feat/rewa-release/docs/evidence/pairs/py-ts/ordinal/README.md">ordinal run</a> and <a href="https://github.com/ducvuathuduc/twinport/blob/feat/rewa-release/docs/evidence/pairs/py-ts/humanize/README.md">humanize run</a>.</p>
     </div>
     <nav class="pager" aria-label="Previous and next page">
 <a href="../catalog/"><span class="pager-label">Previous</span><span class="pager-title">Skills and agents catalog</span><span class="pager-desc">Browse generated REWA skills and subagents for your coding agent.</span></a>
@@ -393,9 +393,9 @@
 <footer class="site-footer">
   <div class="site-footer-inner">
     <div class="footer-brand">
-      <img class="brand-wordmark only-dark" src="../../assets/wordmark-dark.svg" width="224" height="28" alt="REWA">
-      <img class="brand-wordmark only-light" src="../../assets/wordmark-light.svg" width="224" height="28" alt="REWA">
-      <p>Code context from <a href="https://superlinked.com/docs">Superlinked SIE</a>.</p>
+      <img class="brand-wordmark only-dark" src="../../assets/wordmark-dark.svg" width="100" height="28" alt="REWA">
+      <img class="brand-wordmark only-light" src="../../assets/wordmark-light.svg" width="100" height="28" alt="REWA">
+      <p>Optional code context from <a href="https://superlinked.com/docs">Superlinked SIE</a>.</p>
     </div>
     <div class="footer-col">
       <h2>Docs</h2>
@@ -416,8 +416,8 @@
     <div class="footer-col">
       <h2>Project</h2>
       <ul>
-        <li><a href="https://github.com/ducvuathuduc/inferathon-migration-agent">GitHub</a></li>
-        <li><a href="https://github.com/ducvuathuduc/inferathon-migration-agent/blob/master/LICENSE">MIT license</a></li>
+        <li><a href="https://github.com/ducvuathuduc/twinport/tree/feat/rewa-release">GitHub</a></li>
+        <li><a href="https://github.com/ducvuathuduc/twinport/blob/feat/rewa-release/LICENSE">MIT license</a></li>
         <li><a href="../../llms.txt">llms.txt</a></li>
       </ul>
     </div>

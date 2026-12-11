@@ -1,0 +1,8 @@
+{
+  "id": "cmd-rewa-walkthrough",
+  "ranAt": "2026-12-11T21:43:14.0903779Z",
+  "exitCode": 0,
+  "platform": "win32",
+  "command": "git clone --branch feat/rewa-release https://github.com/ducvuathuduc/twinport.git rewa && cd rewa && npm ci && npm run rewa:demo",
+  "note": "Fresh clone with Node.js 22 and Go. All walkthrough checks passed."
+}

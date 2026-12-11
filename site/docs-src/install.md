@@ -1,124 +1,54 @@
 ---
 title: Install
-summary: Install REWA from a local checkout and connect it to Claude Code, Codex, Cursor or an MCP client.
+summary: Connect Claude Code or Codex with one command. npx loads rewa-mcp from npm without a clone or global install.
 ---
 
 # Install
 
-Start with the [CLI setup](#cli), because every agent below finds `twinport-mcp` on your path. When a command points at a local clone, use an absolute path.
+Use Node.js 22 or later and your agent CLI. In your project, run **one** command for your agent and operating system. The package is `rewa-mcp` on npm. Its name inside your agent is `rewa`.
 
 ## Claude Code
 
-Add your REWA clone as a marketplace, then install the plugin. Replace `<repo>` with the path to your clone.
+macOS / Linux
 
-The [Claude Code transcript](https://github.com/ducvuathuduc/inferathon-migration-agent/blob/f6ea5af/docs/evidence/install/claude-2026-12-09.txt) verifies the local install. The command block below uses a placeholder, so it is **not run** as shown.
+```bash
+claude mcp add rewa -- npx -y rewa-mcp --approve
+```
 
-~~~bash
-claude plugin marketplace add "<repo>"
-claude plugin install twinport@twinport
-~~~
+Windows PowerShell
 
-Installing from the GitHub marketplace is **not verified**. Open a new Claude Code session and check that the `port` skill and the REWA MCP tools are listed.
+```bash
+claude.cmd mcp add rewa -- cmd /c npx -y rewa-mcp --approve
+```
 
 ## Codex
 
-### Plugin
+macOS / Linux
 
-Add your REWA clone as a marketplace, then install the plugin. Replace `<repo>` with the path to your clone.
+```bash
+codex mcp add rewa -- npx -y rewa-mcp --approve
+```
 
-The [Codex plugin transcript](https://github.com/ducvuathuduc/inferathon-migration-agent/blob/f6ea5af/docs/evidence/install/codex-plugin-2026-12-09.txt) verifies the local install. The command block below uses a placeholder, so it is **not run** as shown.
+Windows PowerShell
 
-~~~bash
-codex plugin marketplace add "<repo>"
-codex plugin add twinport@twinport
-~~~
+```bash
+codex.cmd mcp add rewa -- cmd /c npx -y rewa-mcp --approve
+```
 
-Installing from the GitHub marketplace is **not verified**.
+## Check the connection
 
-### Repo-local skills
+Open a new chat in your project. Ask “Use REWA to list the supported language pairs.” You should see TypeScript to Go, Python to Go, JavaScript to TypeScript and Python to TypeScript. [Try your first port](../getting-started/#port-a-function).
 
-From your project root, create `.agents/skills` and copy the REWA skill folders into it. Replace `<repo>` with the path to your REWA clone.
-
-The [Codex repo-local transcript](https://github.com/ducvuathuduc/inferathon-migration-agent/blob/f6ea5af/docs/evidence/install/codex-agents-skills-2026-12-09.txt) verifies this setup. The portable command block below is **not run** as shown.
-
-~~~powershell
-New-Item -ItemType Directory -Force .agents/skills | Out-Null
-Copy-Item -Recurse "<repo>/plugins/codex/skills/*" .agents/skills/
-codex mcp add twinport -- twinport-mcp
-~~~
-
-Then copy the REWA parity block from `plugins/codex/AGENTS.md` into your own `AGENTS.md`, and keep the rest of your project instructions.
+The `--approve` flag allows record, replay, fuzz and gate to save traces and reports under `~/.twinport/runs`. Your agent writes the port in your project. Omit the flag for read-only use.
 
 ## Cursor
 
-Add the REWA entry to your project configuration or to your user configuration. If you use SIE, set `SIE_API_KEY` in your environment.
-
-### Project configuration
-
-Merge this entry into `.cursor/mcp.json` in your project. The [Cursor project transcript](https://github.com/ducvuathuduc/inferathon-migration-agent/blob/f6ea5af/docs/evidence/install/cursor-2026-12-09.txt) records the result.
-
-```json
-{
-  "mcpServers": {
-    "twinport": {
-      "command": "twinport-mcp",
-      "args": [],
-      "env": {
-        "SIE_API_KEY": "${env:SIE_API_KEY}"
-      }
-    }
-  }
-}
-```
-
-Approve the server and list its tools with the two commands below. The transcript records both, but the site's command index marks this block **not run**.
-
-~~~bash
-cursor-agent mcp enable twinport
-cursor-agent mcp list-tools twinport
-~~~
-
-### Global configuration
-
-To use the server in every project, merge this entry into `~/.cursor/mcp.json`. Global configuration and Cursor plugin folder loading are **not verified**.
-
-```json
-{
-  "mcpServers": {
-    "twinport": {
-      "command": "twinport-mcp",
-      "args": [],
-      "env": {
-        "SIE_API_KEY": "${env:SIE_API_KEY}"
-      }
-    }
-  }
-}
-```
+Use the [MCP settings](#mcp) in your project’s Cursor configuration.
 
 ## MCP
 
-Add REWA as a stdio server. The [local install transcript](https://github.com/ducvuathuduc/inferathon-migration-agent/blob/f6ea5af/docs/evidence/install/cli-mcp-2026-12-09.txt) records Claude Code connecting to it.
-
-The site's command index marks this command **not run**.
-
-~~~bash
-claude mcp add twinport -- twinport-mcp
-~~~
-
-In any other stdio client, set the command to `twinport-mcp` with no arguments. Pass keys through environment variables.
+For a stdio client, name the server `rewa`, use `npx` as the command and pass `["-y", "rewa-mcp", "--approve"]`. On Windows use `cmd` with `["/c", "npx", "-y", "rewa-mcp", "--approve"]`.
 
 ## CLI
 
-In your REWA clone, build and pack the package, then install the tarball. That puts `twinport` and `twinport-mcp` on your path.
-
-The global install below is **not run**. The [local package transcript](https://github.com/ducvuathuduc/inferathon-migration-agent/blob/f6ea5af/docs/evidence/install/cli-mcp-2026-12-09.txt) verifies an install into a separate prefix.
-
-~~~bash
-npm ci
-npm run build
-npm pack
-npm install -g ./inferathon-migration-agent-0.1.0.tgz
-~~~
-
-Installing the Twinport 0.1.0 package from the npm registry and `npx twinport` are **not verified**.
+Only the [local Relate walkthrough](../getting-started/#trace-callers-with-relate) needs a release checkout. It requires Node.js 22+, Git and Go 1.23+ on your PATH. No model key or database server is needed.

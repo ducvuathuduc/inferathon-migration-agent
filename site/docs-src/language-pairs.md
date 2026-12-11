@@ -5,7 +5,7 @@ summary: Select a language pair and review its verified toolchains, type maps, e
 
 # Language pairs
 
-Each pair below has a type map, an error map and live ports from public repositories. The [pairs evidence](https://github.com/ducvuathuduc/inferathon-migration-agent/blob/f6ea5af/docs/evidence/pairs/README.md) lists every unit with its repository, commit and gate result.
+Each pair below has a type map, an error map and live ports from public repositories. The [pairs evidence](https://github.com/ducvuathuduc/twinport/blob/feat/rewa-release/docs/evidence/pairs/README.md) lists every unit with its repository, commit and gate result.
 
 ## End-to-end evidence
 
@@ -71,7 +71,7 @@ The table marks source decimals and target `undefined` as unsupported. The trace
 
 The first `isLeapYear` port diverged, and the second attempt reached parity. The current `isValid` port reaches parity; an older `isValid` port failed replay.
 
-[isLeapYear run](https://github.com/ducvuathuduc/inferathon-migration-agent/blob/f6ea5af/docs/evidence/pairs/ts-go/isLeapYear/README.md) and [isValid run](https://github.com/ducvuathuduc/inferathon-migration-agent/blob/f6ea5af/docs/evidence/pairs/ts-go/isValid/README.md).
+[isLeapYear run](https://github.com/ducvuathuduc/twinport/blob/feat/rewa-release/docs/evidence/pairs/ts-go/isLeapYear/README.md) and [isValid run](https://github.com/ducvuathuduc/twinport/blob/feat/rewa-release/docs/evidence/pairs/ts-go/isValid/README.md).
 
 ## Python to Go
 
@@ -110,7 +110,7 @@ The table marks `undefined` as unsupported on both sides.
 
 No unit failed or was refused in the final evidence. SIE extraction errors stopped earlier `ordinal` and `ordinalize` attempts before they reached the gate.
 
-[ordinal run](https://github.com/ducvuathuduc/inferathon-migration-agent/blob/f6ea5af/docs/evidence/pairs/py-go/ordinal/README.md) and [ordinalize run](https://github.com/ducvuathuduc/inferathon-migration-agent/blob/f6ea5af/docs/evidence/pairs/py-go/ordinalize/README.md).
+[ordinal run](https://github.com/ducvuathuduc/twinport/blob/feat/rewa-release/docs/evidence/pairs/py-go/ordinal/README.md) and [ordinalize run](https://github.com/ducvuathuduc/twinport/blob/feat/rewa-release/docs/evidence/pairs/py-go/ordinalize/README.md).
 
 ## JavaScript to TypeScript
 
@@ -148,7 +148,7 @@ The table marks source decimals as unsupported.
 
 No unit failed or was refused.
 
-[escapeHtml run](https://github.com/ducvuathuduc/inferathon-migration-agent/blob/f6ea5af/docs/evidence/pairs/js-ts/escapeHtml/README.md), [parse run](https://github.com/ducvuathuduc/inferathon-migration-agent/blob/f6ea5af/docs/evidence/pairs/js-ts/parse/README.md) and [escapeStringRegexp run](https://github.com/ducvuathuduc/inferathon-migration-agent/blob/f6ea5af/docs/evidence/pairs/js-ts/escapeStringRegexp/README.md).
+[escapeHtml run](https://github.com/ducvuathuduc/twinport/blob/feat/rewa-release/docs/evidence/pairs/js-ts/escapeHtml/README.md), [parse run](https://github.com/ducvuathuduc/twinport/blob/feat/rewa-release/docs/evidence/pairs/js-ts/parse/README.md) and [escapeStringRegexp run](https://github.com/ducvuathuduc/twinport/blob/feat/rewa-release/docs/evidence/pairs/js-ts/escapeStringRegexp/README.md).
 
 ## Python to TypeScript
 
@@ -187,4 +187,4 @@ The table marks `undefined` as unsupported on both sides. Integer edge cases out
 
 The `ordinal` port failed on integer inputs the target cannot represent, and its retry failed the target build. No unit was refused.
 
-[ordinal run](https://github.com/ducvuathuduc/inferathon-migration-agent/blob/f6ea5af/docs/evidence/pairs/py-ts/ordinal/README.md) and [humanize run](https://github.com/ducvuathuduc/inferathon-migration-agent/blob/f6ea5af/docs/evidence/pairs/py-ts/humanize/README.md).
+[ordinal run](https://github.com/ducvuathuduc/twinport/blob/feat/rewa-release/docs/evidence/pairs/py-ts/ordinal/README.md) and [humanize run](https://github.com/ducvuathuduc/twinport/blob/feat/rewa-release/docs/evidence/pairs/py-ts/humanize/README.md).

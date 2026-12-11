@@ -5,11 +5,13 @@ summary: Codex alone against Codex with Twinport on 12 held-out tasks, with ever
 
 # Benchmark
 
+This historical benchmark uses the Twinport engine name. For the current REWA package, see [Install](../install/).
+
 The benchmark runs the same coding agent twice on each task: once alone (the baseline arm) and once with Twinport installed (the toolkit arm). Both arms get the same task prompt, snapshot, model, reasoning effort and time limit. After the agent exits, the scorer builds its final port and replays held-out cases that the agent never saw.
 
 ## Results
 
-Iteration 1<!--@benchmark.both.total.iteration--> ran the held-out split of the committed [task set](https://github.com/ducvuathuduc/inferathon-migration-agent/blob/7e8618d/bench/task-set.json): 12<!--@benchmark.toolkit.total.n--> tasks across four language pairs, one run per task in each arm. On those runs, Codex with Twinport reached parity on 7<!--@benchmark.toolkit.total.parity-count--> of 12<!--@benchmark.toolkit.total.parity-n--> and Codex alone on 4<!--@benchmark.baseline.total.parity-count--> of 12<!--@benchmark.baseline.total.parity-n-->. Every port built in both arms. The toolkit arm used more input tokens, output tokens, estimated cost and wall time, as the table shows.
+Iteration 1<!--@benchmark.both.total.iteration--> ran the held-out split of the committed [task set](https://github.com/ducvuathuduc/twinport/blob/7e8618d/bench/task-set.json): 12<!--@benchmark.toolkit.total.n--> tasks across four language pairs, one run per task in each arm. On those runs, Codex with Twinport reached parity on 7<!--@benchmark.toolkit.total.parity-count--> of 12<!--@benchmark.toolkit.total.parity-n--> and Codex alone on 4<!--@benchmark.baseline.total.parity-count--> of 12<!--@benchmark.baseline.total.parity-n-->. Every port built in both arms. The toolkit arm used more input tokens, output tokens, estimated cost and wall time, as the table shows.
 
 Each task has one run per arm, so every per-task and per-pair difference is a single observation. Read only the two All pairs rows as measured counts.
 
@@ -42,7 +44,7 @@ The scorer version changed after the runs. Version 1 could not call a Go port wi
 
 Escaped divergences count the held-out cases where the final port's answer differs from the source's. Divergences caught counts the divergences that the toolkit arm's own parity gate reported on earlier ports and that are gone from the final port. It does not apply to the baseline arm. No task has a committed source-test suite yet, so the tests column is 0/0 in every row. Cost is estimated from token counts and the committed price list, because the provider reported no cost.
 
-The generated table and its notes are in [benchmark-table.md](https://github.com/ducvuathuduc/inferathon-migration-agent/blob/7e8618d/docs/evidence/bench/benchmark-table.md). The run records, redacted agent transcripts and held-out traces are in [docs/evidence/bench](https://github.com/ducvuathuduc/inferathon-migration-agent/tree/7e8618d/docs/evidence/bench).
+The generated table and its notes are in [benchmark-table.md](https://github.com/ducvuathuduc/twinport/blob/7e8618d/docs/evidence/bench/benchmark-table.md). The run records, redacted agent transcripts and held-out traces are in [docs/evidence/bench](https://github.com/ducvuathuduc/twinport/tree/7e8618d/docs/evidence/bench).
 
 ## Reproduce the benchmark
 

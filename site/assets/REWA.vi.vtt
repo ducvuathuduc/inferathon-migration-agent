@@ -1,0 +1,74 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:01.900
+Bản Go vượt qua cả 5 bài kiểm thử.
+
+00:00:01.900 --> 00:00:04.000
+Nhưng khi chạy lại 118 đầu vào từ TypeScript,
+REWA phát hiện 10 kết quả sai.
+
+00:00:04.000 --> 00:00:09.900
+Khi bạn nhờ agent chuyển một hàm sang Go,
+REWA đối chiếu từng kết quả với hàm gốc.
+
+00:00:10.000 --> 00:00:14.000
+Trên macOS hoặc Linux, thêm REWA vào
+Claude Code bằng một dòng lệnh.
+
+00:00:14.000 --> 00:00:17.900
+Cờ --approve cho phép REWA
+lưu kết quả kiểm thử trên máy bạn.
+
+00:00:18.000 --> 00:00:21.500
+Mở phiên mới trong dự án và yêu cầu
+agent chuyển hàm slugify sang Go.
+
+00:00:21.500 --> 00:00:25.900
+Yêu cầu agent dùng REWA để thử cả hai bản,
+sửa những chỗ khác nhau rồi chạy lại.
+
+00:00:26.000 --> 00:00:28.900
+31 trong 56 đầu vào cho kết quả khác nhau.
+
+00:00:28.900 --> 00:00:31.900
+REWA rút gọn một ca lỗi còn “.f”.
+Bản gốc trả “f”, bản Go trả “-f”.
+
+00:00:32.000 --> 00:00:37.900
+Bản Go chỉ bỏ dấu gạch ngang ở cuối.
+Sửa để bỏ ở cả hai đầu rồi thử lại.
+
+00:00:38.000 --> 00:00:43.900
+Với cùng 56 đầu vào, cả hai phiên bản
+giờ trả về kết quả giống nhau.
+
+00:00:44.000 --> 00:00:47.900
+Quay lại hàm isValid của date-fns.
+Bản sửa giới hạn ngày đã khớp cả 118 ca.
+
+00:00:48.000 --> 00:00:51.900
+Nhưng Go vẫn từ chối một ngày hợp lệ,
+ngày 1 tháng 1 năm 0001.
+
+00:00:52.000 --> 00:00:55.900
+Những hàm nào đang gọi isValid?
+
+00:00:56.000 --> 00:00:59.900
+Từ một ca lỗi, đồ thị Relate tìm ra
+8 hàm gọi cần kiểm tra.
+
+00:01:00.000 --> 00:01:03.000
+Chẳng hạn, format gọi isValid,
+hàm trả sai kết quả với năm 0001.
+
+00:01:03.000 --> 00:01:07.900
+Sau khi sửa, isValid khớp 118/118 ca ở bộ thứ nhất
+và 27/27 ca ở bộ thứ hai.
+
+00:01:08.000 --> 00:01:13.900
+Với bản Go ban đầu, 5 test đều qua.
+REWA tìm thấy 10 trường hợp chấp nhận ngày ngoài giới hạn.
+
+00:01:14.000 --> 00:01:19.900
+Thử REWA với Claude Code.
+Bạn cần Node.js 22 trở lên và Go cho ví dụ này.

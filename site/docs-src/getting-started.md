@@ -1,34 +1,28 @@
 ---
 title: Getting started
-summary: Replay a committed TypeScript-to-Go example and read the parity verdict.
+summary: Ask your coding agent to port a function and compare its answers. Explore caller impact separately with the date-fns Relate graph.
 ---
 
 # Getting started
 
-![Terminal recording: REWA replays recorded cases against a port and prints the parity verdict.](../../assets/demo.gif)
+[Connect your agent](../install/) with one command. Start a new chat and ask “Use REWA to list the supported language pairs.”
 
-REWA records what your source function returns, replays the same inputs against your port and blocks the port if any answer changes. This page walks you through one committed example.
+## Port a function
 
-## Set up the CLI
+Install Go for this example. Open a TypeScript project and replace `src/slug.ts#slugify` with your file and function. Adapt the exported Go name to match.
 
-Follow the [CLI install steps](../install/#cli). The example port is in Go, so install Go and put it on your path.
+Use REWA to port `src/slug.ts#slugify` to Go. Call `plan` with pair `typescript->go`. Write the port in `./rewa-port`. Use `module twinport-port` in `go.mod`, `package port` and export `Slugify`. Call `fuzz` with that `portDir` and fix the port until the verdict is `parity`.
 
-## Check a port
+In the [video](../../#demo), the input `.f` produces `f` in TypeScript and `-f` in Go. Trimming both ends fixes the difference. The repaired port matches all 56 inputs. The number of failures depends on the port and seed.
 
-You will replay the committed date-fns `isValid` trace against its Go port. Check out the [date-fns revision recorded in the evidence](https://github.com/date-fns/date-fns/tree/a9739fb3e5384a810e90d7376446f6d84ecc5029) into `vendor/date-fns`.
+## Trace callers with Relate
 
-Run the command from the REWA repository root. The command index marks this exact command line **not run**; the [recorded gate run](https://github.com/ducvuathuduc/inferathon-migration-agent/blob/f6ea5af/docs/evidence/pairs/ts-go/isValid/README.md) shows the same check.
+This optional CLI example uses the [date-fns fixture](https://github.com/ducvuathuduc/twinport/tree/feat/rewa-release/examples/date-fns-isvalid). It runs independently of your agent. With [the prerequisites](../install/#cli) installed, run this in a fresh folder on macOS, Linux or PowerShell 7.
 
 ```bash
-twinport gate --pair "typescript->go" --unit "pkgs/core/src/isValid/index.ts#isValid" --repo vendor/date-fns --trace docs/evidence/pairs/ts-go/isValid/record-run/pkgs_core_src_isValid_index.ts_isValid-1f7d665306b2.trace --port-dir docs/evidence/pairs/ts-go/isValid/port --budget 100 --approve
+git clone --branch feat/rewa-release https://github.com/ducvuathuduc/twinport.git rewa && cd rewa && npm ci && npm run rewa:demo
 ```
 
-## Read the verdict
+The original Go port passed its own five tests but differed on 10 of 118 inputs. After the range fix, a separate trace exposed a valid date rejected by Go, January 1 of year 0001.
 
-The command prints the path of a parity report. Open it to see where each case came from and any difference in return values, errors or output.
-
-A `parity` verdict means the port gave the same answer on every recorded and fuzzed case. The [parity gate](../parity-engine/#parity-gate) section lists the other checks it runs.
-
-## Port your own unit
-
-Pick a supported [language pair](../language-pairs/) and a deterministic function with examples you can replay. The [catalog](../catalog/) lists the port skill for each agent.
+The local Relate file `rewa.rl` connects that failure to eight verified callers. The repair matches 118/118 and 27/27 on the two overlapping traces. The public caller `format` still needs a test for its exception. [Explore the graph and replay commands](https://github.com/ducvuathuduc/twinport/tree/feat/rewa-release#explore-the-graph).

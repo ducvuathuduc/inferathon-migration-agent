@@ -9,7 +9,7 @@ Before REWA runs a test harness or writes a port, check what the run is allowed 
 
 ## Guard
 
-The guard denies writes outside the sandbox, reads of credential files and git pushes. The [guard test](https://github.com/ducvuathuduc/inferathon-migration-agent/blob/f6ea5af/tests/guard-engine.test.ts) covers the approved and the denied cases.
+The guard denies writes outside the sandbox, reads of credential files and git pushes. The [guard test](https://github.com/ducvuathuduc/twinport/blob/feat/rewa-release/tests/guard-engine.test.ts) covers the approved and the denied cases.
 
 ## Approval
 
@@ -23,7 +23,7 @@ The audit log records guard decisions, toolchain runs and the gate verdict. Each
 
 The refuse path stops a unit when source inspection finds a nondeterminism signal. It records the signal and skips port generation.
 
-The [refusal integration test](https://github.com/ducvuathuduc/inferathon-migration-agent/blob/f6ea5af/tests/engine/engine-run.test.ts) checks the refusal report and its audit entries.
+The [refusal integration test](https://github.com/ducvuathuduc/twinport/blob/feat/rewa-release/tests/engine/engine-run.test.ts) checks the refusal report and its audit entries.
 
 ## Secret scan
 

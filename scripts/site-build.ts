@@ -38,7 +38,7 @@
  *   --site <path>     page to edit (default: <root>/site/index.html)
  *   --check           report only; exit 1 when a page or docs file would change
  *   --base-url <url>  absolute site URL for llms.txt and canonical links
- *                     (default: https://twinport.pages.dev)
+ *                     (default: https://preview.twinport.pages.dev)
  *   --docs-src <dir>  docs sources (default: <root>/site/docs-src)
  *   --out <dir>       docs output root (default: <root>/site)
  */
@@ -269,7 +269,7 @@ export const DOC_PAGES: readonly DocPage[] = [
   { slug: "safety", nav: "Safety" },
 ];
 
-export const DEFAULT_BASE_URL = "https://twinport.pages.dev";
+export const DEFAULT_BASE_URL = "https://preview.twinport.pages.dev";
 export const SUMMARY_MAX = 160;
 const TEMPLATE_KEYS = ["title", "description", "canonical", "root", "nav", "content", "pager", "toc"] as const;
 

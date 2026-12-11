@@ -31,10 +31,10 @@ The fuzzer adds cases generated from the unit's signature and a seed. Keep the s
 
 The parity gate checks that the port builds, that it has no stub markers, and that every replayed case gives the same answer. It reports `parity` only after a clean replay of at least one case.
 
-The [gate integration test](https://github.com/ducvuathuduc/inferathon-migration-agent/blob/f6ea5af/tests/engine/engine-run.test.ts) replays a port whose answers changed and checks that the gate fails it.
+The [gate integration test](https://github.com/ducvuathuduc/twinport/blob/feat/rewa-release/tests/engine/engine-run.test.ts) replays a port whose answers changed and checks that the gate fails it.
 
 ## Stub gate
 
 The stub gate fails a port that contains a known stub marker, even when every recorded answer matches. Its report names the file and the line.
 
-The [stub gate test](https://github.com/ducvuathuduc/inferathon-migration-agent/blob/f6ea5af/tests/stub-gate-languages.test.ts) covers the markers for each target language.
+The [stub gate test](https://github.com/ducvuathuduc/twinport/blob/feat/rewa-release/tests/stub-gate-languages.test.ts) covers the markers for each target language.

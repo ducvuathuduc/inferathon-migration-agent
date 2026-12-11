@@ -1781,6 +1781,48 @@
       "field": "exitCode"
     },
     {
+      "id": "rewa-npm-node",
+      "number": "22",
+      "runId": "rewa-npm-runtime",
+      "file": "rewa/npm-runtime.json",
+      "field": "minimumNodeMajor"
+    },
+    {
+      "id": "cmd-rewa-claude.exit",
+      "number": "0",
+      "runId": "cmd-rewa-claude",
+      "file": "commands/rewa-claude.json",
+      "field": "exitCode"
+    },
+    {
+      "id": "cmd-rewa-codex.exit",
+      "number": "0",
+      "runId": "cmd-rewa-codex",
+      "file": "commands/rewa-codex.json",
+      "field": "exitCode"
+    },
+    {
+      "id": "cmd-rewa-claude-win.exit",
+      "number": "0",
+      "runId": "cmd-rewa-claude-win",
+      "file": "commands/rewa-claude-win.json",
+      "field": "exitCode"
+    },
+    {
+      "id": "cmd-rewa-codex-win.exit",
+      "number": "0",
+      "runId": "cmd-rewa-codex-win",
+      "file": "commands/rewa-codex-win.json",
+      "field": "exitCode"
+    },
+    {
+      "id": "cmd-rewa-walkthrough.exit",
+      "number": "0",
+      "runId": "cmd-rewa-walkthrough",
+      "file": "commands/rewa-walkthrough.json",
+      "field": "exitCode"
+    },
+    {
       "id": "demo-gate-escapeHtml-replayed",
       "number": "135",
       "runId": "cli-20261209-070857-6aaf7f",

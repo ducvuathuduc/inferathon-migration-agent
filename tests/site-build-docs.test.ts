@@ -11,6 +11,23 @@ import { githubSlug, parseFrontMatter, renderInline, renderMarkdown, Slugger } f
 const TEMPLATE = readFileSync(fileURLToPath(new URL("../site/templates/docs.html", import.meta.url)), "utf-8");
 
 describe("REWA homepage", () => {
+  it("keeps the published install commands and demo in sync with the release", () => {
+    const load = (path: string) => readFileSync(new URL("../" + path, import.meta.url), "utf8");
+    const home = load("site/index.html");
+    const install = load("site/docs-src/install.md");
+    const readme = load("README.md");
+    for (const agent of ["claude", "codex"]) {
+      const cmd = agent + " mcp add rewa -- npx -y rewa-mcp --approve";
+      for (const text of [home, install, readme]) expect(text.includes(cmd)).toBe(true);
+    }
+    expect(home).toContain('src="assets/REWA.mp4"');
+    expect(readme).toContain("/REWA.mp4");
+    expect(DEFAULT_BASE_URL).toBe("https://preview.twinport.pages.dev");
+    for (const text of [home, install, TEMPLATE, load("site/docs-src/getting-started.md")]) {
+      expect(text).not.toMatch(/demo[.]gif|inferathon-migration-agent|--package=https/);
+    }
+  });
+
   it("renders evidence without injecting the legacy AB table", () => {
     const entry = { id: "homepage-catalog-skills", number: "37", file: "catalog/homepage-counts.json", field: "skills", runId: "homepage-catalog" };
     const html = '<main data-twinport-home><span data-ev="homepage-catalog-skills">0</span><!--@homepage-catalog-skills--></main>';

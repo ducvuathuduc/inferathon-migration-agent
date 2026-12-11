@@ -4,9 +4,9 @@
 
 # REWA: Rewrite Anything
 
-**Your agent's rewrite passes its own tests; REWA finds the input where it still answers differently, and Relate shows every caller that breaks.**
+**REWA finds wrong answers your agent’s tests miss, and Relate shows which callers to check next.**
 
-REWA replays recorded inputs from the original on the port and hands your agent the failing case, the expected and actual answer, and a one-line replay command. A single-file Relate graph links every caller, call site, port, gate and failing input, so one divergence becomes a ranked to-do list across the codebase. No server, no API key, no model call.
+REWA replays recorded inputs from the original on the port and hands your agent the failing case, the expected and actual answer, and a one-line replay command. In the date-fns example, the local Relate graph connects callers, call sites, ports, checks and failing inputs. No server, no API key, no model call.
 
 [![GitHub stars](https://img.shields.io/github/stars/ducvuathuduc/twinport?style=flat-square&logo=github)](https://github.com/ducvuathuduc/twinport)
 [![Node.js runtime](https://img.shields.io/badge/node-22%2B-417346?style=flat-square)](#setup-and-run)
@@ -15,7 +15,7 @@ REWA replays recorded inputs from the original on the port and hands your agent 
 
 <p>English · <a href="README.vi.md">Tiếng Việt</a> · <a href="https://x.com/vtech_studio">@vtech_studio</a></p>
 
-<a href="#get-started"><img alt="Get started" src="https://img.shields.io/badge/Get%20started-ff80d9?style=for-the-badge" height="40"></a> <a href="examples/date-fns-isvalid/README.md"><img alt="Docs" src="https://img.shields.io/badge/Docs-bb9cff?style=for-the-badge" height="40"></a> <a href="docs/evidence/bench/benchmark-table.md"><img alt="Benchmark" src="https://img.shields.io/badge/Benchmark-16151c?style=for-the-badge" height="40"></a>
+<a href="#get-started"><img alt="Get started" src="https://img.shields.io/badge/Get%20started-ff80d9?style=for-the-badge" height="40"></a> <a href="https://preview.twinport.pages.dev/"><img alt="Docs" src="https://img.shields.io/badge/Docs-bb9cff?style=for-the-badge" height="40"></a> <a href="docs/evidence/bench/benchmark-table.md"><img alt="Benchmark" src="https://img.shields.io/badge/Benchmark-16151c?style=for-the-badge" height="40"></a>
 
 <br />
 
@@ -71,6 +71,53 @@ Every answer prints the Cypher it ran, and reopening the store and answering tak
 
 ## Setup and run
 
+### Connect your coding agent
+
+Use Node.js 22+ and your agent CLI. Run **one** command in your project. npx loads `rewa-mcp` from npm. No clone or global install is needed.
+
+**Claude Code** on macOS / Linux
+
+```bash
+claude mcp add rewa -- npx -y rewa-mcp --approve
+```
+
+**Codex** on macOS / Linux
+
+```bash
+codex mcp add rewa -- npx -y rewa-mcp --approve
+```
+
+<details>
+<summary>Windows PowerShell</summary>
+
+**Claude Code**
+
+```bash
+claude.cmd mcp add rewa -- cmd /c npx -y rewa-mcp --approve
+```
+
+**Codex**
+
+```bash
+codex.cmd mcp add rewa -- cmd /c npx -y rewa-mcp --approve
+```
+
+</details>
+
+`claude mcp list` should show `rewa … ✓ Connected`. `--approve` lets the server write traces and reports under `~/.twinport/runs`; it never writes into your source checkout. Without it, record, replay, fuzz and gate cannot write their outputs.
+
+Open a new chat and ask “Use REWA to list the supported language pairs.” For a TypeScript project with `src/slug.ts#slugify` and Go installed, try this prompt:
+
+> Use REWA to port `src/slug.ts#slugify` to Go. Call `plan` with pair `typescript->go`. Write the port in `./rewa-port`. Use `module twinport-port` in `go.mod`, `package port` and export `Slugify`. Call `fuzz` with that `portDir` and fix the port until the verdict is `parity`.
+
+The agent gets the verdict, the divergence count and a Parity_Report with every input where the Go port answers differently. Tested on Linux from an empty folder: a correct `slugify` port reached `parity` on 56 fuzzed cases, and a port that only trimmed trailing hyphens failed with 44 divergences in that run. Counts depend on the implementation and seed. The video uses seed 42 and shows 31 divergences before the fix. Supported pairs: `typescript->go`, `python->go`, `javascript->typescript`, `python->typescript`, one function at a time.
+
+[Watch the 80-second demo](https://github.com/ducvuathuduc/twinport/releases/download/rewa-relate-2026/REWA.mp4) · [Illustrated quickstart](https://preview.twinport.pages.dev/) · [Step-by-step evidence](examples/date-fns-isvalid/README.md)
+
+### Optional local Relate walkthrough
+
+Use this separate example to query the date-fns graph and replay its recorded cases. Skip it if you only want the agent tools.
+
 **Prerequisites:** [Node.js](https://nodejs.org/) 22+, Git, and [Go](https://go.dev/dl/) 1.23+ on your `PATH` (`brew install go` on macOS). No API key, no model call, no database server.
 
 **1. Install** (macOS / Linux):
@@ -104,7 +151,7 @@ npm run rewa:demo
 | Step | What runs | Exit |
 |---|---|---|
 | 1 | `graph next --caller format`: the year-0001 failure first, the caller's untested exception second | 0 |
-| 2 | `check` the legacy Go port (passed its own 5 tests): **10 of 118** replayed cases differ | 1 |
+| 2 | `check` the legacy Go port (passed its own five tests): **10 of 118** replayed cases differ | 1 |
 | 3 | `check` the corrected port: 118/118 on the range trace, still fails at 0001-01-01 | 1 |
 | 4 | the printed replay command, unchanged: the same failing case | 1 |
 | 5 | `check` the repaired port on the two `isValid` behaviors: 145/145 pass | 0 |
@@ -112,7 +159,7 @@ npm run rewa:demo
 | 7 | `verify` the step 5 receipt against the whole contract | 3 |
 | 8 | `verify` the same receipt after a one-byte edit: rejected | 4 |
 
-Exit codes: 0 passed, 1 failed, 2 usage error, 3 incomplete, 4 invalid receipt. Everything is written to `runs/demo-<time>/manifest.json`. Without Go, the Relate query and the receipt checks still run (5 steps) and the Go replays are skipped.
+Exit codes are `0` for success, `1` for failure, `2` for a usage error, `3` for an incomplete check and `4` for an invalid receipt. Everything is written to `runs/demo-<time>/manifest.json`. Without Go, the Relate query and the receipt checks still run (5 steps) and the Go replays are skipped.
 
 <details>
 <summary>Windows (PowerShell 7)</summary>
@@ -124,23 +171,6 @@ npm.cmd --prefix ./rewa run rewa:demo
 ```
 
 </details>
-
-**4. Connect your coding agent over MCP** (one command, no clone, run from any folder):
-
-```bash
-claude mcp add rewa -- npx -y rewa-mcp --approve      # Claude Code
-codex mcp add rewa -- npx -y rewa-mcp --approve       # Codex
-```
-
-`claude mcp list` should show `rewa … ✓ Connected`. `--approve` lets the server write traces and reports under `~/.twinport/runs`; it never writes into your source checkout. Without it the nine tools are read-only.
-
-Then open a new agent session in a TypeScript project and paste:
-
-> Use REWA to port `src/slug.ts#slugify` to Go. Call `plan` with pair `typescript->go`, write the port in `./rewa-port` (`go.mod` with `module twinport-port`, `package port`, the function exported as `Slugify`), then call `fuzz` with that `portDir` and fix the port until the verdict is `parity`.
-
-The agent gets the verdict, the divergence count and a Parity_Report with every input where the Go port answers differently. Tested on Linux from an empty folder: a correct `slugify` port reached `parity` on 56 fuzzed cases, and a port that only trimmed trailing hyphens failed with 44 divergences. Supported pairs: `typescript->go`, `python->go`, `javascript->typescript`, `python->typescript`, one function at a time. On Windows use `claude.cmd` / `codex.cmd` and put `cmd /c` before `npx`.
-
-[Watch the 65-second walkthrough](https://github.com/ducvuathuduc/twinport/releases/download/rewa-relate-2026/rewa-judge.mp4) · [Illustrated quickstart](https://preview.twinport.pages.dev/) · [Step-by-step evidence](examples/date-fns-isvalid/README.md)
 
 ## Where the data lives
 
@@ -159,7 +189,7 @@ Beside it: the [contract](examples/date-fns-isvalid/rewa.contract.json), the rec
 | GitHub topic `relate` | `relate` is set on this repository, with the recommended companion topic |
 | Persistent Relate store | `examples/date-fns-isvalid/rewa.rl` |
 | Relate actually running | `graph next`, `graph query` and step 1 of `npm run rewa:demo` open the store in a new process |
-| Demo video | [rewa-judge.mp4](https://github.com/ducvuathuduc/twinport/releases/download/rewa-relate-2026/rewa-judge.mp4) |
+| Demo video | [REWA.mp4](https://github.com/ducvuathuduc/twinport/releases/download/rewa-relate-2026/REWA.mp4) |
 | Reused code and AI use | [DISCLOSURE.md](DISCLOSURE.md) |
 
 ## Showcases

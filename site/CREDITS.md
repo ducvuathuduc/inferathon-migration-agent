@@ -20,13 +20,18 @@ Each licence file ships next to its font, as OFL 1.1 condition 2 requires.
 | --- | --- | --- | --- |
 | `assets/logo-dark.svg` | Twinport logo, bracket pair with a check, for dark backgrounds | REWA project | MIT, see `LICENSE` |
 | `assets/logo-light.svg` | Twinport logo for light backgrounds | REWA project | MIT, see `LICENSE` |
-| `assets/wordmark-dark.svg` | "TWINPORT" pixel wordmark for dark backgrounds | REWA project | MIT, see `LICENSE` |
-| `assets/wordmark-light.svg` | "TWINPORT" pixel wordmark for light backgrounds | REWA project | MIT, see `LICENSE` |
+| `assets/wordmark-dark.svg` | "REWA" pixel wordmark for dark backgrounds | REWA project | MIT, see `LICENSE` |
+| `assets/wordmark-light.svg` | "REWA" pixel wordmark for light backgrounds | REWA project | MIT, see `LICENSE` |
 | `assets/icons.svg` | Pixel icon sprite: sun, moon, menu, close, copy, search, check | REWA project | MIT, see `LICENSE` |
 | `assets/mark.svg` | Earlier project mark, used as the old favicon | REWA project | MIT, see `LICENSE` |
 | `assets/header-dark.svg` | Earlier README header art, dark | REWA project | MIT, see `LICENSE` |
 | `assets/header-light.svg` | Earlier README header art, light | REWA project | MIT, see `LICENSE` |
 | `assets/architecture.svg` | Architecture diagram | REWA project | MIT, see `LICENSE` |
+| `assets/REWA.mp4` | REWA demo and evidence | REWA project | MIT, see `LICENSE` |
+| `assets/REWA-cover.png` | REWA demo and evidence | REWA project | MIT, see `LICENSE` |
+| `assets/REWA.vi.vtt` | REWA demo and evidence | REWA project | MIT, see `LICENSE` |
+| `assets/caller-evidence.svg` | REWA demo and evidence | REWA project | MIT, see `LICENSE` |
+| `assets/package-consumer.svg` | REWA demo and evidence | REWA project | MIT, see `LICENSE` |
 | `assets/demo.gif` | Terminal recording of a project run | REWA project | MIT, see `LICENSE` |
 
 The logo, the wordmark and the icons are drawn from scratch as square cells on an integer grid.

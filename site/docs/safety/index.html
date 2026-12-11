@@ -6,7 +6,7 @@
 <meta name="color-scheme" content="dark light">
 <title>Safety · REWA docs</title>
 <meta name="description" content="Review approval, sandboxing, refusals, audit logs and secret scanning before you run REWA.">
-<link rel="canonical" href="https://twinport.pages.dev/docs/safety/">
+<link rel="canonical" href="https://preview.twinport.pages.dev/docs/safety/">
 <link rel="icon" href="../../assets/logo-dark.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../../styles.css">
 <script src="../../theme.js"></script>
@@ -21,12 +21,12 @@
     <a class="brand" href="../../" aria-label="REWA docs home">
       <img class="brand-logo only-dark" src="../../assets/logo-dark.svg" width="40" height="40" alt="">
       <img class="brand-logo only-light" src="../../assets/logo-light.svg" width="40" height="40" alt="">
-      <img class="brand-wordmark only-dark" src="../../assets/wordmark-dark.svg" width="224" height="28" alt="REWA">
-      <img class="brand-wordmark only-light" src="../../assets/wordmark-light.svg" width="224" height="28" alt="REWA">
+      <img class="brand-wordmark only-dark" src="../../assets/wordmark-dark.svg" width="100" height="28" alt="REWA">
+      <img class="brand-wordmark only-light" src="../../assets/wordmark-light.svg" width="100" height="28" alt="REWA">
       <span class="brand-tag">Docs</span>
     </a>
     <div class="top-actions">
-      <a class="top-link" href="https://github.com/ducvuathuduc/inferathon-migration-agent">GitHub</a>
+      <a class="top-link" href="https://github.com/ducvuathuduc/twinport/tree/feat/rewa-release">GitHub</a>
       <button class="icon-btn" type="button" data-search-toggle hidden aria-label="Find a page" aria-controls="search" aria-expanded="false">
         <svg class="icon" aria-hidden="true" focusable="false"><use href="../../assets/icons.svg#search"></use></svg>
       </button>
@@ -55,14 +55,14 @@
 </ul>
 </details>
 <h2 id="guard">Guard</h2>
-<p>The guard denies writes outside the sandbox, reads of credential files and git pushes. The <a href="https://github.com/ducvuathuduc/inferathon-migration-agent/blob/f6ea5af/tests/guard-engine.test.ts">guard test</a> covers the approved and the denied cases.</p>
+<p>The guard denies writes outside the sandbox, reads of credential files and git pushes. The <a href="https://github.com/ducvuathuduc/twinport/blob/feat/rewa-release/tests/guard-engine.test.ts">guard test</a> covers the approved and the denied cases.</p>
 <h2 id="approval">Approval</h2>
 <p>Pass <code>--approve</code> to let the CLI write in its run sandbox. Tool calls that need approval go through the same guard.</p>
 <h2 id="audit-log">Audit log</h2>
 <p>The audit log records guard decisions, toolchain runs and the gate verdict. Each event stores the hash of the event before it, so an edited line breaks the chain.</p>
 <h2 id="refuse-path">Refuse path</h2>
 <p>The refuse path stops a unit when source inspection finds a nondeterminism signal. It records the signal and skips port generation.</p>
-<p>The <a href="https://github.com/ducvuathuduc/inferathon-migration-agent/blob/f6ea5af/tests/engine/engine-run.test.ts">refusal integration test</a> checks the refusal report and its audit entries.</p>
+<p>The <a href="https://github.com/ducvuathuduc/twinport/blob/feat/rewa-release/tests/engine/engine-run.test.ts">refusal integration test</a> checks the refusal report and its audit entries.</p>
 <h2 id="secret-scan">Secret scan</h2>
 <p>Keep keys in environment variables. REWA removes configured secret values from trace and log output before it writes them.</p>
 <p>Run the repository's secret scan and read its output before you publish any artifact.</p>
@@ -168,9 +168,9 @@
 <footer class="site-footer">
   <div class="site-footer-inner">
     <div class="footer-brand">
-      <img class="brand-wordmark only-dark" src="../../assets/wordmark-dark.svg" width="224" height="28" alt="REWA">
-      <img class="brand-wordmark only-light" src="../../assets/wordmark-light.svg" width="224" height="28" alt="REWA">
-      <p>Code context from <a href="https://superlinked.com/docs">Superlinked SIE</a>.</p>
+      <img class="brand-wordmark only-dark" src="../../assets/wordmark-dark.svg" width="100" height="28" alt="REWA">
+      <img class="brand-wordmark only-light" src="../../assets/wordmark-light.svg" width="100" height="28" alt="REWA">
+      <p>Optional code context from <a href="https://superlinked.com/docs">Superlinked SIE</a>.</p>
     </div>
     <div class="footer-col">
       <h2>Docs</h2>
@@ -191,8 +191,8 @@
     <div class="footer-col">
       <h2>Project</h2>
       <ul>
-        <li><a href="https://github.com/ducvuathuduc/inferathon-migration-agent">GitHub</a></li>
-        <li><a href="https://github.com/ducvuathuduc/inferathon-migration-agent/blob/master/LICENSE">MIT license</a></li>
+        <li><a href="https://github.com/ducvuathuduc/twinport/tree/feat/rewa-release">GitHub</a></li>
+        <li><a href="https://github.com/ducvuathuduc/twinport/blob/feat/rewa-release/LICENSE">MIT license</a></li>
         <li><a href="../../llms.txt">llms.txt</a></li>
       </ul>
     </div>

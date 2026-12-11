@@ -468,6 +468,9 @@ a {
 
 /* ---------- Install command and copy buttons ---------- */
 
+.main details { margin-block: 1rem; }
+.main summary { cursor: pointer; font-weight: bold; }
+
 .install {
   display: flex;
   align-items: center;
@@ -493,7 +496,8 @@ a {
   color: var(--fg);
   font-family: var(--font-mono);
   font-size: var(--text-sm);
-  white-space: nowrap;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
   scrollbar-width: none;
 }
 
@@ -569,7 +573,8 @@ a {
   background: var(--term-bg);
 }
 
-.shot-frame img {
+.shot-frame video {
+  display: block;
   width: 100%;
   height: auto;
 }

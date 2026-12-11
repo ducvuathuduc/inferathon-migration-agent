@@ -20,12 +20,12 @@
     <a class="brand" href="./" aria-label="REWA docs home">
       <img class="brand-logo only-dark" src="assets/logo-dark.svg" width="40" height="40" alt="">
       <img class="brand-logo only-light" src="assets/logo-light.svg" width="40" height="40" alt="">
-      <img class="brand-wordmark only-dark" src="assets/wordmark-dark.svg" width="224" height="28" alt="REWA">
-      <img class="brand-wordmark only-light" src="assets/wordmark-light.svg" width="224" height="28" alt="REWA">
+      <img class="brand-wordmark only-dark" src="assets/wordmark-dark.svg" width="100" height="28" alt="REWA">
+      <img class="brand-wordmark only-light" src="assets/wordmark-light.svg" width="100" height="28" alt="REWA">
       <span class="brand-tag">Docs</span>
     </a>
     <div class="top-actions">
-      <a class="top-link" href="https://github.com/ducvuathuduc/inferathon-migration-agent">GitHub</a>
+      <a class="top-link" href="https://github.com/ducvuathuduc/twinport/tree/feat/rewa-release">GitHub</a>
       <button class="icon-btn" type="button" data-search-toggle hidden aria-label="Find a page" aria-controls="search" aria-expanded="false">
         <svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons.svg#search"></use></svg>
       </button>
@@ -39,38 +39,43 @@
 
 <div class="page">
   <main id="main" class="main" data-twinport-home>
-    <h1>REWA: ports with proof</h1>
-    <p class="lede">The parity gate blocks any port that changes the answer to a recorded or fuzzed case.</p>
-
-    <p><strong>Connect to Claude Code</strong> · macOS / Linux, run in your project folder</p>
+    <h1>REWA · Rewrite Anything</h1>
+    <p class="lede">Check your agent’s rewrite against the original function. REWA finds the input that fails. Relate shows which callers to check next.</p>
+    <p>With Node.js <span data-ev="rewa-npm-node">22</span><!--@rewa-npm-node-->+ and your agent CLI, run <strong>one command</strong> in your project. npx loads <code>rewa-mcp</code> from npm. No clone or global install required.</p>
+    <details id="unix" open><summary>macOS / Linux</summary>
+    <p><strong>Claude Code</strong></p>
     <div class="install"><code id="install-claude" data-command>claude mcp add rewa -- npx -y rewa-mcp --approve</code><button class="copy" type="button" data-copy="install-claude" hidden>Copy</button></div>
-
-    <p><strong>Connect to Codex</strong> · macOS / Linux</p>
-    <div class="install">
-      <code id="install-hero" data-command>codex mcp add rewa -- npx -y rewa-mcp --approve</code>
-      <button class="copy" type="button" data-copy="install-hero" hidden>Copy</button>
-    </div>
-    <p class="install-note">Node.js 22+ and the agent CLI required. Open a new agent session and ask REWA to port a TypeScript function to Go and fuzz it until the verdict is parity. <code>--approve</code> writes only under <code>~/.twinport/runs</code>. On Windows, use <code>claude.cmd</code> / <code>codex.cmd</code> and put <code>cmd /c</code> before <code>npx</code>. <span class="visually-hidden">Historical local install exit code 0<!--@cmd-homepage-install.exit-->.</span></p>
-    <p>Both commands run the <a href="https://www.npmjs.com/package/rewa-mcp">rewa-mcp</a> package from npm with npx. No clone, no global install, no API key.</p>
+    <p><strong>Codex</strong></p>
+    <div class="install"><code id="install-codex" data-command>codex mcp add rewa -- npx -y rewa-mcp --approve</code><button class="copy" type="button" data-copy="install-codex" hidden>Copy</button></div>
+    </details>
+    <details id="windows"><summary>Windows PowerShell</summary>
+    <p><strong>Claude Code</strong></p>
+    <div class="install"><code id="install-claude-win" data-command>claude.cmd mcp add rewa -- cmd /c npx -y rewa-mcp --approve</code><button class="copy" type="button" data-copy="install-claude-win" hidden>Copy</button></div>
+    <p><strong>Codex</strong></p>
+    <div class="install"><code id="install-codex-win" data-command>codex.cmd mcp add rewa -- cmd /c npx -y rewa-mcp --approve</code><button class="copy" type="button" data-copy="install-codex-win" hidden>Copy</button></div>
+    </details>
+    <p class="install-note"><a href="docs/install/">Install help</a> · <code>--approve</code> lets REWA save traces and reports under <code>~/.twinport/runs</code>.</p>
+    <p>Open a new chat and ask “Use REWA to list the supported language pairs.”</p>
     <div class="actions">
-      <a class="btn btn-primary" href="https://github.com/ducvuathuduc/twinport/tree/feat/rewa-release#setup-and-run">Getting started</a>
-      <a class="btn" href="#demo">See a gate run</a>
+      <a class="btn btn-primary" href="docs/getting-started/">Getting started</a>
+      <a class="btn" href="#demo">Watch the demo</a>
     </div>
 
     <figure id="demo" class="shot">
       <div class="shot-frame">
-        <img src="assets/demo.gif" width="1122" height="620" alt="Terminal recording: REWA replays recorded cases against the escapeHtml port and prints the parity verdict.">
+        <video controls playsinline preload="metadata" poster="assets/REWA-cover.png" width="1920" height="1080" aria-label="REWA product demo">
+          <source src="assets/REWA.mp4" type="video/mp4">
+          <track kind="subtitles" srclang="vi" label="Tiếng Việt" src="assets/REWA.vi.vtt">
+          <a href="assets/REWA.mp4">Download the demo</a>
+        </video>
       </div>
-      <figcaption>
-        <p>Run <code>cli-20261209-070857-6aaf7f</code>. StepFun <code>step-5</code> wrote the port, and the gate itself called no model.</p>
-        <p class="caption-command">Try the current walkthrough using the command above.</p>
-      </figcaption>
+      <figcaption>Watch REWA catch a leading hyphen in a Go port of <code>slugify</code>. Then follow a failing date through the <a href="docs/getting-started/#trace-callers-with-relate">Relate graph</a> for <code>date-fns</code>.</figcaption>
     </figure>
 
     <div class="prose">
       <div class="callout" role="note">
         <p class="callout-title">Note</p>
-        <p>Every number on this page has an entry in the <a href="https://github.com/ducvuathuduc/inferathon-migration-agent/blob/f6ea5af/docs/evidence/evidence-index.json">evidence index</a>. Agents can read these docs as plain text in <a href="llms.txt">llms.txt</a>.</p>
+        <p>Find the recorded checks in the <a href="https://github.com/ducvuathuduc/twinport/blob/feat/rewa-release/docs/evidence/evidence-index.json">evidence index</a>. Agents can read these docs as plain text in <a href="llms.txt">llms.txt</a>.</p>
       </div>
 
       <h2 id="how">How parity works</h2>
@@ -82,13 +87,8 @@
         <li>The <a href="docs/parity-engine/#parity-gate">parity gate</a> compares the answers and lists every difference as a divergence.</li>
       </ol>
 
-      <h3 id="sie">Where Superlinked SIE comes in</h3>
-      <p>When you set an SIE key, <code>twinport port</code> calls two SIE models before the coding model writes the port.</p>
-      <ul>
-        <li><code>Qwen/Qwen3-Reranker-4B</code> ranks chunks of your source file, and the top-ranked chunks go into the prompt.</li>
-        <li><code>fastino/gliner2-large-v1</code> extracts the function's purpose, its signature and its edge cases.</li>
-      </ul>
-      <p>Each SIE call lands in the audit log and the cost ledger. Without a key, REWA labels the run "no SIE" and makes no SIE call.</p>
+      <h3 id="relate">How Relate traces a failure</h3>
+      <p>The <a href="https://github.com/ducvuathuduc/twinport/tree/feat/rewa-release/examples/date-fns-isvalid">date-fns example</a> stores callers, ports and failing inputs in <code>rewa.rl</code>. From <code>format</code>, follow the call to <code>isValid</code>, replay the failing date and see which behavior still needs a test. This graph runs locally with the REWA CLI.</p>
 
       <h2 id="pairs">Language pairs</h2>
       <p>REWA ships <span data-ev="homepage-catalog-pairs">4</span><!--@homepage-catalog-pairs--> language pairs, each with a type map, an error map and live ports from public repositories.</p>
@@ -108,11 +108,11 @@
       <h2 id="agents">Works with your agent</h2>
       <p>REWA plugs into the agent you already use. Each link opens its install steps.</p>
       <ul>
-        <li><a href="docs/install/#claude-code">Claude Code</a>: a plugin with the port skill, the subagents and the MCP tools.</li>
-        <li><a href="docs/install/#codex">Codex</a>: the same plugin, or skills copied into your repository.</li>
+        <li><a href="docs/install/#claude-code">Claude Code</a>: add REWA to the current project.</li>
+        <li><a href="docs/install/#codex">Codex</a>: register the REWA MCP server.</li>
         <li><a href="docs/install/#cursor">Cursor</a>: an MCP entry in your project or user configuration.</li>
-        <li><a href="docs/install/#mcp">MCP</a>: the <code>twinport-mcp</code> stdio server for any MCP client.</li>
-        <li><a href="docs/install/#cli">CLI</a>: the <code>twinport</code> command for scripts and CI.</li>
+        <li><a href="docs/install/#mcp">MCP</a>: the <code>rewa-mcp</code> stdio server for any MCP client.</li>
+        <li><a href="docs/install/#cli">CLI</a>: run the local Relate walkthrough.</li>
       </ul>
 
       <h2 id="catalog">Catalog</h2>
@@ -120,12 +120,12 @@
 
       <h2 id="results">Measured results</h2>
       <p>REWA ported <span data-ev="live-pairs-total-attempted">14</span><!--@live-pairs-total-attempted--> functions from public repositories, and <span data-ev="live-pairs-total-parity">13</span><!--@live-pairs-total-parity--> reached parity with zero hand edits. The other one is a Python to TypeScript port whose integer inputs fall outside the TypeScript number range.</p>
-      <p>Each port has its repository, commit, command and gate report in the <a href="https://github.com/ducvuathuduc/inferathon-migration-agent/blob/f6ea5af/docs/evidence/pairs/README.md">pairs evidence</a>.</p>
+      <p>Each port has its repository, commit, command and gate report in the <a href="https://github.com/ducvuathuduc/twinport/blob/feat/rewa-release/docs/evidence/pairs/README.md">pairs evidence</a>.</p>
 
       <div class="callout callout-warn" role="note">
         <p class="callout-title">Caught by the gate</p>
         <p>A Go port of date-fns <code>isValid</code> passed its own <span data-ev="gif-run-mxendsfx-d594f5-tests-passed">5</span><!--@gif-run-mxendsfx-d594f5-tests-passed--> of <span data-ev="gif-run-mxendsfx-d594f5-tests-total">5</span><!--@gif-run-mxendsfx-d594f5-tests-total--> tests. The parity gate replayed <span data-ev="legacy-port-caught-replayed">118</span><!--@legacy-port-caught-replayed--> cases and found <span data-ev="legacy-port-caught-divergences">10</span><!--@legacy-port-caught-divergences--> divergences.</p>
-        <p>For timestamps outside the JavaScript date range, the source returns false and the port returns true. <a href="https://github.com/ducvuathuduc/inferathon-migration-agent/tree/f6ea5af/docs/evidence/pairs/ts-go/isValid/legacy-port-caught">Read the report</a>.</p>
+        <p>For timestamps outside the JavaScript date range, the source returns false and the port returns true. <a href="https://github.com/ducvuathuduc/twinport/tree/feat/rewa-release/docs/evidence/pairs/ts-go/isValid/legacy-port-caught">Read the report</a>.</p>
       </div>
 
       <h3 id="checks">What the gates check</h3>
@@ -135,7 +135,7 @@
         <li><a href="docs/safety/#guard">The guard denies writes outside the sandbox, reads of credential files and git pushes.</a></li>
         <li><a href="docs/safety/#refuse-path">The refuse path stops a unit with a nondeterminism signal before any port is written.</a></li>
       </ul>
-      <h3 id="benchmark">Benchmark: Codex alone and Codex with Twinport</h3>
+      <h3 id="benchmark">Historical benchmark: Codex alone and Codex with Twinport</h3>
       <p>Both arms ran Codex with the same model, prompt and budget on <span data-ev="benchmark.toolkit.total.n">12</span><!--@benchmark.toolkit.total.n--> held-out tasks across the four pairs. Each task got one run per arm, so N is <span data-ev="benchmark.toolkit.total.n">12</span><!--@benchmark.toolkit.total.n--> runs per arm. The scorer replayed cases that neither agent saw.</p>
       <div class="table-wrap">
         <table>
@@ -150,8 +150,19 @@
       <p>Measured in Iteration <span data-ev="benchmark.both.total.iteration">1</span><!--@benchmark.both.total.iteration--> at Twinport commit <code>40cca41</code>; later changes are not measured. The <a href="docs/benchmark/">Benchmark page</a> has the full table with every metric of both arms.</p>
       <p>The <a href="docs/benchmark/">Benchmark</a> page shows how to reproduce the agent comparison from the committed task set.</p>
 
+      <details>
+        <summary>Installation checks</summary>
+        <p>Registration exit codes from isolated Windows configurations using the standard commands and the Windows wrappers, respectively.</p>
+        <ul>
+          <li>Claude Code: 0<!--@cmd-rewa-claude.exit--> and 0<!--@cmd-rewa-claude-win.exit-->.</li>
+          <li>Codex: 0<!--@cmd-rewa-codex.exit--> and 0<!--@cmd-rewa-codex-win.exit-->.</li>
+          <li>Fresh checkout walkthrough: 0<!--@cmd-rewa-walkthrough.exit-->.</li>
+          <li>Historical local package check: 0<!--@cmd-homepage-install.exit-->.</li>
+        </ul>
+      </details>
+
       <h2 id="safety">Safety</h2>
-      <p>REWA asks before it writes and keeps a record of what it did.</p>
+      <p>The MCP server needs <code>--approve</code> to record, replay, fuzz or gate a port.</p>
       <ul>
         <li>The <a href="docs/safety/#guard">guard</a> checks each write and network call against the run's sandbox before it happens.</li>
         <li>The CLI writes in its run sandbox only when you pass <a href="docs/safety/#approval"><code>--approve</code></a>.</li>
@@ -161,7 +172,7 @@
       </ul>
 
       <h2 id="install">Run the walkthrough</h2>
-      <p>Run the full 8-step walkthrough in a fresh folder on macOS or Linux (Node.js 22+, Git, Go 1.23+). About 25 seconds, no API key.</p>
+      <p>Only the date-fns walkthrough needs a release checkout. Check the <a href="docs/install/#cli">prerequisites</a>, then run this in a fresh folder. No model key is required.</p>
     </div>
 
     <div class="install">
@@ -169,12 +180,12 @@
       <button class="copy" type="button" data-copy="install-closing" hidden>Copy</button>
     </div>
     <div class="actions">
-      <a class="btn btn-primary" href="https://github.com/ducvuathuduc/twinport/tree/feat/rewa-release#setup-and-run">Getting started</a>
-      <a class="btn" href="https://github.com/ducvuathuduc/twinport/tree/feat/rewa-release#setup-and-run">All install options</a>
+      <a class="btn btn-primary" href="docs/getting-started/">Getting started</a>
+      <a class="btn" href="docs/install/">All install options</a>
     </div>
 
     <nav class="pager" aria-label="Next page">
-      <a class="pager-next" href="https://github.com/ducvuathuduc/twinport/tree/feat/rewa-release#setup-and-run"><span class="pager-label">Next</span><span class="pager-title">Getting started</span><span class="pager-desc">Replay a committed TypeScript-to-Go example and read the parity verdict.</span></a>
+      <a class="pager-next" href="docs/getting-started/"><span class="pager-label">Next</span><span class="pager-title">Getting started</span><span class="pager-desc">Port a function with your agent or explore the local Relate graph.</span></a>
     </nav>
   </main>
 
@@ -189,11 +200,11 @@
             <li class="toc-h2"><a href="#catalog">Catalog</a></li>
             <li class="toc-h2"><a href="#results">Measured results</a></li>
             <li class="toc-h2"><a href="#safety">Safety</a></li>
-            <li class="toc-h2"><a href="#install">Install REWA</a></li>
+            <li class="toc-h2"><a href="#install">Run the walkthrough</a></li>
           </ul>
         </li>
-        <li><a href="https://github.com/ducvuathuduc/twinport/tree/feat/rewa-release#setup-and-run">Getting started</a></li>
-        <li><a href="https://github.com/ducvuathuduc/twinport/tree/feat/rewa-release#setup-and-run">Install</a></li>
+        <li><a href="docs/getting-started/">Getting started</a></li>
+        <li><a href="docs/install/">Install</a></li>
       </ul>
       <details class="nav-group" open>
         <summary>Reference</summary>
@@ -231,11 +242,11 @@
             <li class="toc-h2"><a href="#catalog">Catalog</a></li>
             <li class="toc-h2"><a href="#results">Measured results</a></li>
             <li class="toc-h2"><a href="#safety">Safety</a></li>
-            <li class="toc-h2"><a href="#install">Install REWA</a></li>
+            <li class="toc-h2"><a href="#install">Run the walkthrough</a></li>
           </ul>
         </li>
-        <li><a href="https://github.com/ducvuathuduc/twinport/tree/feat/rewa-release#setup-and-run">Getting started</a></li>
-        <li><a href="https://github.com/ducvuathuduc/twinport/tree/feat/rewa-release#setup-and-run">Install</a></li>
+        <li><a href="docs/getting-started/">Getting started</a></li>
+        <li><a href="docs/install/">Install</a></li>
       </ul>
       <details class="nav-group" open>
         <summary>Reference</summary>
@@ -268,15 +279,15 @@
 <footer class="site-footer">
   <div class="site-footer-inner">
     <div class="footer-brand">
-      <img class="brand-wordmark only-dark" src="assets/wordmark-dark.svg" width="224" height="28" alt="REWA">
-      <img class="brand-wordmark only-light" src="assets/wordmark-light.svg" width="224" height="28" alt="REWA">
-      <p>Code context from <a href="https://superlinked.com/docs">Superlinked SIE</a>.</p>
+      <img class="brand-wordmark only-dark" src="assets/wordmark-dark.svg" width="100" height="28" alt="REWA">
+      <img class="brand-wordmark only-light" src="assets/wordmark-light.svg" width="100" height="28" alt="REWA">
+      <p>Optional code context from <a href="https://superlinked.com/docs">Superlinked SIE</a>.</p>
     </div>
     <div class="footer-col">
       <h2>Docs</h2>
       <ul>
-        <li><a href="https://github.com/ducvuathuduc/twinport/tree/feat/rewa-release#setup-and-run">Getting started</a></li>
-        <li><a href="https://github.com/ducvuathuduc/twinport/tree/feat/rewa-release#setup-and-run">Install</a></li>
+        <li><a href="docs/getting-started/">Getting started</a></li>
+        <li><a href="docs/install/">Install</a></li>
         <li><a href="docs/catalog/">Catalog</a></li>
       </ul>
     </div>
@@ -291,8 +302,8 @@
     <div class="footer-col">
       <h2>Project</h2>
       <ul>
-        <li><a href="https://github.com/ducvuathuduc/inferathon-migration-agent">GitHub</a></li>
-        <li><a href="https://github.com/ducvuathuduc/inferathon-migration-agent/blob/master/LICENSE">MIT license</a></li>
+        <li><a href="https://github.com/ducvuathuduc/twinport/tree/feat/rewa-release">GitHub</a></li>
+        <li><a href="https://github.com/ducvuathuduc/twinport/blob/feat/rewa-release/LICENSE">MIT license</a></li>
         <li><a href="llms.txt">llms.txt</a></li>
       </ul>
     </div>

@@ -1,0 +1,6 @@
+{
+  "package": "rewa-mcp@0.1.0",
+  "command": "npm view rewa-mcp@0.1.0 engines --json",
+  "node": ">=22",
+  "minimumNodeMajor": 22
+}
