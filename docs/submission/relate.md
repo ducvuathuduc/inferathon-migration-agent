@@ -1,6 +1,6 @@
 # REWA — Rewrite Anything: Relate entry draft
 
-Draft for the owner. The owner edits, publishes and submits; nothing here has been sent. Fill the release SHA after the release commit.
+Draft for the owner. The owner edits, publishes and submits; nothing here has been sent. Release SHA and video URL are filled by the owner after publication.
 
 ## Title
 
@@ -48,10 +48,32 @@ REWA reuses Twinport, which the same team built from 2026-12-08 to 2026-12-10 (c
 
 Third-party code: date-fns (MIT) as the example source, `@relate/relate` 1.6.0 (Apache-2.0), the MCP TypeScript SDK, zod, TypeScript, fast-check and vitest. AI tools: Kiro (Claude Opus 5.5) wrote the specs, the core REWA code and reviewed every change; CodeBuddy CLI wrote tests and the rename from Kiro's briefs; Codex CLI ran the December 9 Twinport benchmark. Codex also contributed to the REWA requirements review, implementation handoff, CLI and README work, and independent release checks. The demo and the film make no model call. The `ports/fixed-year1` repair is a hand edit, labelled as such.
 
-## Owner-only steps
+## Scope and limits (say exactly this much)
 
-1. Confirm the earlier judging window has ended before any npm publication, dist-tag change, repository rename or default-branch change. None of these is needed for this entry.
-2. Push the release branch and record its SHA here. Set the repository topics `relate` and `relate-neo4j-hackathon`.
-3. Upload `demo/rewa-film/renders/rewa-film.mp4` (public, no login) with `demo/rewa-film/captions.vtt`.
-4. Fill the Devpost form from this file and submit before 2026-12-12 08:00 ICT (deadline 09:00 ICT).
-5. Optional: ask the organizers in writing whether reusing a codebase entered in another contest is acceptable.
+- Shipped: one TypeScript to Go function contract (date-fns `isValid`, three required behaviors), `rewa check`, `rewa verify`, `rewa graph next`, `graph query`, the committed Relate store and its flat control.
+- `FORMAT-THROW-001` is an open question, not a demonstrated bug: no trace records the caller's exception yet, so it stays `incomplete`.
+- Not shipped: module, CLI or service checks, upgrade mode, MCP tools for the REWA commands, any agent benchmark of REWA. The Twinport benchmark numbers measure Twinport. The Relate and flat backends return identical answers on this example, so no retrieval gain is claimed.
+- Two false passes found in review were fixed before release (`0155971`): a type difference no longer hides unequal values, and a contract whose exclusions cover every input is `incomplete`. CLI regression tests: `tests/rewa/false-pass.regression.test.ts`; red log before the fix: `docs/evidence/rewa/regressions/red-553a975.txt`.
+
+## Evidence for judges
+
+| What | Where |
+|---|---|
+| Clean-clone run at `394d050`: 1 cold and 5 warm walkthroughs, each with 8 exit codes and 12 content checks | `docs/evidence/rewa/clean-clone-394d050.json`, `.log` |
+| Film capture: stdout of all 8 steps, check results, receipts, manifest | `docs/evidence/rewa/film-run/demo-20261211-132317-433b/` |
+| Film: media check, storyboard, English captions | `docs/evidence/rewa/film/verify.json`, `storyboard.png`, `rewa-film.en.vtt` |
+| Example provenance and expected results | `examples/date-fns-isvalid/README.md` |
+
+## Owner checklist (target 08:00 ICT 12 Dec, hard deadline 09:00 ICT)
+
+1. [ ] Push `feat/rewa-release` to `github.com/ducvuathuduc/twinport` and confirm the branch tip is the release SHA in the handoff message (`git ls-remote origin feat/rewa-release`).
+2. [ ] From a fresh folder, run the four README commands against the public branch: `git clone --single-branch --branch feat/rewa-release https://github.com/ducvuathuduc/twinport.git rewa`, `cd rewa`, `npm ci`, `npm run rewa:demo`. The last line must read `every exit and 12 content checks as expected`.
+3. [ ] Set the repository topic `relate` (required) and `relate-neo4j-hackathon` (recommended). Keep the repository public through winner announcement.
+4. [ ] Watch `demo/rewa-film/renders/rewa-film.mp4` once at 1x with sound and once muted. Upload it as public (no login), attach `docs/evidence/rewa/film/rewa-film.en.vtt` as English captions, and paste the URL below. Media SHA-256 is in `docs/evidence/rewa/film/verify.json`.
+5. [ ] Fill Devpost from this file: title, description, repository link (branch link plus the pinned SHA link), setup, demo URL, Relate capabilities, disclosure.
+6. [ ] Submit, then open the public entry page without logging in.
+7. [ ] Leave npm (`twinport` 0.1.0), dist-tags, the default branch (`master`) and the earlier entry (`feat/submission-upgrade` / `9860492`) unchanged until you confirm the earlier judging window has ended.
+8. [ ] Optional: ask the organizers in writing whether reusing a codebase entered in another contest is acceptable.
+
+Public video URL: (fill after upload)
+Release SHA: (fill after push)
