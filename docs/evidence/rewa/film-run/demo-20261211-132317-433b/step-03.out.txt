@@ -1,0 +1,9 @@
+FAILED  date-fns.isValid.ts-go@1  typescript->go  contract 2e085fd531df…
+candidate examples/date-fns-isvalid/ports/corrected  sha256 9ec58222816f…
+required: 1 passed, 1 failed, 1 incomplete
+ISVALID-YEAR1-001 failed  divergence  1/27 cases failed
+  input datetime ms=-62135596800000 (0001-01-01T00:00:00.000Z)  UTC/en-US  class port-behavior
+  expected true (examples/date-fns-isvalid/year-0001.trace:6, recorded from source)  actual false
+FORMAT-THROW-001 incomplete  missing-oracle
+replay: node dist/rewa-cli.js check --contract examples/date-fns-isvalid/rewa.contract.json --candidate examples/date-fns-isvalid/ports/corrected --only ISVALID-YEAR1-001
+evidence: ev:date-fns.isValid.ts-go:ISVALID-YEAR1-001:g1 · receipt: runs/demo-20261211-132317-433b/corrected/receipt.json

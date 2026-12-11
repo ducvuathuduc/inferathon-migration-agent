@@ -1,0 +1,6 @@
+INCOMPLETE  date-fns.isValid.ts-go@1  typescript->go  contract 2e085fd531df…
+candidate examples/date-fns-isvalid/ports/fixed-year1  sha256 fbb9414974b2…
+required: 2 passed, 0 failed, 1 incomplete
+FORMAT-THROW-001 incomplete  missing-oracle
+replay: node dist/rewa-cli.js check --contract examples/date-fns-isvalid/rewa.contract.json --candidate examples/date-fns-isvalid/ports/fixed-year1
+receipt: runs/demo-20261211-132317-433b/fixed-full/receipt.json

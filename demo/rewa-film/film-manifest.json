@@ -1,8 +1,8 @@
 {
   "schema": "rewa.film-manifest/1",
-  "run": "demo-20261211-064335-c6b9",
-  "commit": "0b349f12e4f67b7acac5223b2e82be9c61ba6e39",
-  "walkthroughManifest": "runs/demo-20261211-064335-c6b9/manifest.json",
+  "run": "demo-20261211-132317-433b",
+  "commit": "c3b4723a07c52bbd85d0465ce5c5abd99271b6c1",
+  "evidenceBundle": "docs/evidence/rewa/film-run/demo-20261211-132317-433b/manifest.json",
   "tools": {
     "node": "v22.23.5",
     "git": "git version 2.56.0.windows.3",
@@ -12,157 +12,88 @@
     "hyperframes": "0.10.28"
   },
   "durationSeconds": 90,
+  "captions": [
+    {
+      "start": 0.6,
+      "end": 6.7,
+      "text": "The Go port passed its own tests. What did the caller lose?"
+    },
+    {
+      "start": 7.6,
+      "end": 21.7,
+      "text": "Start at format. Follow the call to isValid."
+    },
+    {
+      "start": 22.6,
+      "end": 37.6,
+      "text": "One timestamp. Two answers."
+    },
+    {
+      "start": 38.4,
+      "end": 54.7,
+      "text": "118 of 118 matched. This valid date still failed."
+    },
+    {
+      "start": 55.6,
+      "end": 69.7,
+      "text": "The unit passes both traces. The caller’s exception still needs a test."
+    },
+    {
+      "start": 70.4,
+      "end": 82.7,
+      "text": "Change the candidate. The old receipt expires."
+    },
+    {
+      "start": 83.6,
+      "end": 89.7,
+      "text": "Open the store. Replay the evidence."
+    }
+  ],
   "shots": [
     {
       "id": "hook",
       "start": 0,
       "dur": 7,
-      "caption": "The Go port passed its own tests. What did the caller lose?",
-      "step": null,
       "runStep": null,
-      "stepArgv": null,
       "stepExit": null,
-      "stepMs": null,
       "stepStdoutSha256": null
     },
     {
-      "id": "store",
+      "id": "graph",
       "start": 7,
       "dur": 15,
-      "caption": "Start at format. Follow the call to isValid.",
-      "step": 1,
       "runStep": 1,
-      "stepArgv": [
-        "node",
-        "dist/rewa-cli.js",
-        "graph",
-        "next",
-        "--caller",
-        "format"
-      ],
       "stepExit": 0,
-      "stepMs": 590,
       "stepStdoutSha256": "d52b3a3e80dfc9d047bfeb692536c091ea7d206f981f7c41ae8022d1d7a8ab00"
     },
     {
-      "id": "answers",
+      "id": "table",
       "start": 22,
-      "dur": 16,
-      "caption": "One timestamp. Two answers.",
-      "step": 2,
+      "dur": 33,
       "runStep": 2,
-      "stepArgv": [
-        "node",
-        "dist/rewa-cli.js",
-        "check",
-        "--contract",
-        "examples/date-fns-isvalid/rewa.contract.json",
-        "--candidate",
-        "examples/date-fns-isvalid/ports/legacy",
-        "--runs-dir",
-        "runs/demo-20261211-064335-c6b9",
-        "--run-id",
-        "legacy"
-      ],
       "stepExit": 1,
-      "stepMs": 9910,
-      "stepStdoutSha256": "e6cc3b9f57a619f978788a139f04b65c8fb2b503172587342c40e213a6f6ffeb"
+      "stepStdoutSha256": "750c77603c377c4e4c87e32c03a15ef37cc74c20f5eb439a21da12e767d256a8"
     },
     {
-      "id": "traces",
-      "start": 38,
-      "dur": 17,
-      "caption": "118 of 118 matched. This valid date still failed.",
-      "step": 3,
-      "runStep": 3,
-      "stepArgv": [
-        "node",
-        "dist/rewa-cli.js",
-        "check",
-        "--contract",
-        "examples/date-fns-isvalid/rewa.contract.json",
-        "--candidate",
-        "examples/date-fns-isvalid/ports/corrected",
-        "--runs-dir",
-        "runs/demo-20261211-064335-c6b9",
-        "--run-id",
-        "corrected"
-      ],
-      "stepExit": 1,
-      "stepMs": 9882,
-      "stepStdoutSha256": "afae37d8616eb0af19c85b4d3fcdae68f1b6c83219b7ff2b66a93009257991fc"
-    },
-    {
-      "id": "repair",
+      "id": "caller",
       "start": 55,
-      "dur": 15,
-      "caption": "The unit passes both traces. The caller’s exception still needs a test.",
-      "step": 6,
+      "dur": 28,
       "runStep": 6,
-      "stepArgv": [
-        "node",
-        "dist/rewa-cli.js",
-        "check",
-        "--contract",
-        "examples/date-fns-isvalid/rewa.contract.json",
-        "--candidate",
-        "examples/date-fns-isvalid/ports/fixed-year1",
-        "--runs-dir",
-        "runs/demo-20261211-064335-c6b9",
-        "--run-id",
-        "fixed-full"
-      ],
       "stepExit": 3,
-      "stepMs": 9761,
-      "stepStdoutSha256": "1b2d9c55926a24e499dc0830d146840a17f71d332e44f20af2c82e61adf87fca"
-    },
-    {
-      "id": "expire",
-      "start": 70,
-      "dur": 13,
-      "caption": "Change the candidate. The old receipt expires.",
-      "step": 8,
-      "runStep": 8,
-      "stepArgv": [
-        "node",
-        "dist/rewa-cli.js",
-        "verify",
-        "--receipt",
-        "runs/demo-20261211-064335-c6b9/fixed-scoped/receipt.json",
-        "--contract",
-        "examples/date-fns-isvalid/rewa.contract.json",
-        "--candidate",
-        "runs/demo-20261211-064335-c6b9/scratch-candidate",
-        "--runs-dir",
-        "runs/demo-20261211-064335-c6b9"
-      ],
-      "stepExit": 4,
-      "stepMs": 482,
-      "stepStdoutSha256": "63a9d5e4f9b3e7887fa5eedc22d6bada1b2fa1c91d6c7f68708b254fb2df4706"
+      "stepStdoutSha256": "8516c260b6b02cc2c2c29e5ca2af791172038f36a0b53e88ee2325853fa93fe9"
     },
     {
       "id": "end",
       "start": 83,
       "dur": 7,
-      "caption": "Open the store. Replay the evidence.",
-      "step": 1,
-      "runStep": 1,
-      "stepArgv": [
-        "node",
-        "dist/rewa-cli.js",
-        "graph",
-        "next",
-        "--caller",
-        "format"
-      ],
-      "stepExit": 0,
-      "stepMs": 590,
-      "stepStdoutSha256": "d52b3a3e80dfc9d047bfeb692536c091ea7d206f981f7c41ae8022d1d7a8ab00"
+      "runStep": null,
+      "stepExit": null,
+      "stepStdoutSha256": null
     }
   ],
   "facts": {
-    "run": "demo-20261211-064335-c6b9",
-    "sha": "0b349f12e4f67b7acac5223b2e82be9c61ba6e39",
+    "run": "demo-20261211-132317-433b",
+    "sha": "c3b4723a07c52bbd85d0465ce5c5abd99271b6c1",
     "hookLine": "verify: go build pass, go test 5/5",
     "hookSource": "docs/demo-recording/isvalid.cast line 10, Twinport run run-mxendsfx-d594f5 (2026-12-09)",
     "caller": "pkgs/core/src/format/index.ts#format",
@@ -203,15 +134,27 @@
       4
     ],
     "ms": [
-      590,
-      9910,
-      9882,
-      3629,
-      9887,
-      9761,
-      490,
-      482
-    ]
+      419,
+      9460,
+      9223,
+      3497,
+      9044,
+      9084,
+      444,
+      419
+    ],
+    "e21": {
+      "input": "1e21",
+      "source": "false",
+      "target": "true",
+      "group": "ev:date-fns.isValid.ts-go:ISVALID-RANGE-001:g1"
+    },
+    "legacyRangeDiffer": "10 of 118",
+    "correctedRangeOf": "118 of 118",
+    "correctedYearOf": "26 of 27",
+    "scopedRangeOf": "118 of 118",
+    "scopedYearOf": "27 of 27",
+    "receiptPath": "runs/demo-20261211-132317-433b/fixed-scoped/receipt.json"
   },
-  "timeCompression": "Each check took 3 to 11 s; shots hold their output for reading and say so on screen."
+  "timeCompression": "Each check took 0.5 to 25 s; shots hold their output for reading and say so on screen."
 }

@@ -1,0 +1,253 @@
+{
+  "schema": "rewa.demo-manifest/1",
+  "run": "demo-20261211-132317-433b",
+  "startedAt": "2026-12-11T13:23:17.892Z",
+  "machine": {
+    "platform": "win32",
+    "arch": "x64",
+    "node": "v22.23.5",
+    "go": "go version go1.27.4 windows/amd64"
+  },
+  "steps": [
+    {
+      "n": 1,
+      "title": "Open the committed Relate store from a fresh process and ask what the caller format still needs",
+      "argv": [
+        "node",
+        "dist/rewa-cli.js",
+        "graph",
+        "next",
+        "--caller",
+        "format"
+      ],
+      "expectedExit": 0,
+      "exit": 0,
+      "ms": 419,
+      "stdout": "docs/evidence/rewa/film-run/demo-20261211-132317-433b/step-01.out.txt",
+      "stdoutSha256": "d52b3a3e80dfc9d047bfeb692536c091ea7d206f981f7c41ae8022d1d7a8ab00"
+    },
+    {
+      "n": 2,
+      "title": "Check the legacy port (it passed its own 5 Go tests)",
+      "argv": [
+        "node",
+        "dist/rewa-cli.js",
+        "check",
+        "--contract",
+        "examples/date-fns-isvalid/rewa.contract.json",
+        "--candidate",
+        "examples/date-fns-isvalid/ports/legacy",
+        "--runs-dir",
+        "runs/demo-20261211-132317-433b",
+        "--run-id",
+        "legacy"
+      ],
+      "expectedExit": 1,
+      "exit": 1,
+      "ms": 9460,
+      "stdout": "docs/evidence/rewa/film-run/demo-20261211-132317-433b/step-02.out.txt",
+      "stdoutSha256": "750c77603c377c4e4c87e32c03a15ef37cc74c20f5eb439a21da12e767d256a8"
+    },
+    {
+      "n": 3,
+      "title": "Check the corrected port: the original trace passes, the year-0001 trace does not",
+      "argv": [
+        "node",
+        "dist/rewa-cli.js",
+        "check",
+        "--contract",
+        "examples/date-fns-isvalid/rewa.contract.json",
+        "--candidate",
+        "examples/date-fns-isvalid/ports/corrected",
+        "--runs-dir",
+        "runs/demo-20261211-132317-433b",
+        "--run-id",
+        "corrected"
+      ],
+      "expectedExit": 1,
+      "exit": 1,
+      "ms": 9223,
+      "stdout": "docs/evidence/rewa/film-run/demo-20261211-132317-433b/step-03.out.txt",
+      "stdoutSha256": "5f525bd8a69386227d168b4a52b86c669e1afe8c4ca7be8586f54e6a6e15894d"
+    },
+    {
+      "n": 4,
+      "title": "Replay the printed witness command unchanged",
+      "argv": [
+        "node",
+        "dist/rewa-cli.js",
+        "check",
+        "--contract",
+        "examples/date-fns-isvalid/rewa.contract.json",
+        "--candidate",
+        "examples/date-fns-isvalid/ports/corrected",
+        "--only",
+        "ISVALID-YEAR1-001",
+        "--runs-dir",
+        "runs/demo-20261211-132317-433b",
+        "--run-id",
+        "corrected-replay"
+      ],
+      "expectedExit": 1,
+      "exit": 1,
+      "ms": 3497,
+      "stdout": "docs/evidence/rewa/film-run/demo-20261211-132317-433b/step-04.out.txt",
+      "stdoutSha256": "17fd953466bf70a174e61df58c207b12d9b72bf4c049b32255231a5ebc5f35c8"
+    },
+    {
+      "n": 5,
+      "title": "Check the hand-edited repair on the two isValid Obligations only (a unit-scoped pass)",
+      "argv": [
+        "node",
+        "dist/rewa-cli.js",
+        "check",
+        "--contract",
+        "examples/date-fns-isvalid/rewa.contract.json",
+        "--candidate",
+        "examples/date-fns-isvalid/ports/fixed-year1",
+        "--only",
+        "ISVALID-RANGE-001,ISVALID-YEAR1-001",
+        "--runs-dir",
+        "runs/demo-20261211-132317-433b",
+        "--run-id",
+        "fixed-scoped"
+      ],
+      "expectedExit": 0,
+      "exit": 0,
+      "ms": 9044,
+      "stdout": "docs/evidence/rewa/film-run/demo-20261211-132317-433b/step-05.out.txt",
+      "stdoutSha256": "a68e6af7fa3fc6b26c37a27b8f599aa03306ecafe96e010cae7214cfec348290"
+    },
+    {
+      "n": 6,
+      "title": "Check the same repair against the whole Contract",
+      "argv": [
+        "node",
+        "dist/rewa-cli.js",
+        "check",
+        "--contract",
+        "examples/date-fns-isvalid/rewa.contract.json",
+        "--candidate",
+        "examples/date-fns-isvalid/ports/fixed-year1",
+        "--runs-dir",
+        "runs/demo-20261211-132317-433b",
+        "--run-id",
+        "fixed-full"
+      ],
+      "expectedExit": 3,
+      "exit": 3,
+      "ms": 9084,
+      "stdout": "docs/evidence/rewa/film-run/demo-20261211-132317-433b/step-06.out.txt",
+      "stdoutSha256": "8516c260b6b02cc2c2c29e5ca2af791172038f36a0b53e88ee2325853fa93fe9"
+    },
+    {
+      "n": 7,
+      "title": "Verify the unit-scoped receipt against the whole Contract",
+      "argv": [
+        "node",
+        "dist/rewa-cli.js",
+        "verify",
+        "--receipt",
+        "runs/demo-20261211-132317-433b/fixed-scoped/receipt.json",
+        "--contract",
+        "examples/date-fns-isvalid/rewa.contract.json",
+        "--candidate",
+        "examples/date-fns-isvalid/ports/fixed-year1",
+        "--runs-dir",
+        "runs/demo-20261211-132317-433b"
+      ],
+      "expectedExit": 3,
+      "exit": 3,
+      "ms": 444,
+      "stdout": "docs/evidence/rewa/film-run/demo-20261211-132317-433b/step-07.out.txt",
+      "stdoutSha256": "c0a2fff810369c69053984bbbd285071f37da911a77be7812344181491c42e11"
+    },
+    {
+      "n": 8,
+      "title": "Verify the same receipt on the edited copy",
+      "argv": [
+        "node",
+        "dist/rewa-cli.js",
+        "verify",
+        "--receipt",
+        "runs/demo-20261211-132317-433b/fixed-scoped/receipt.json",
+        "--contract",
+        "examples/date-fns-isvalid/rewa.contract.json",
+        "--candidate",
+        "runs/demo-20261211-132317-433b/scratch-candidate",
+        "--runs-dir",
+        "runs/demo-20261211-132317-433b"
+      ],
+      "expectedExit": 4,
+      "exit": 4,
+      "ms": 419,
+      "stdout": "docs/evidence/rewa/film-run/demo-20261211-132317-433b/step-08.out.txt",
+      "stdoutSha256": "f88c8b689e90d01f4d92d0af347f5cb74cf82f70fe1f5715d091757a5e999db2"
+    }
+  ],
+  "facts": [
+    {
+      "label": "graph next rank 1",
+      "ok": true,
+      "value": "ISVALID-YEAR1-001 failed via format/index.ts:370 (static)"
+    },
+    {
+      "label": "graph next rank 2 is the caller gap",
+      "ok": true,
+      "value": "FORMAT-THROW-001 incomplete (missing-oracle)"
+    },
+    {
+      "label": "graph next witness",
+      "ok": true,
+      "value": "0001-01-01T00:00:00Z on year-0001.trace:6"
+    },
+    {
+      "label": "legacy RANGE",
+      "ok": true,
+      "value": "failed 10/118 on range.trace"
+    },
+    {
+      "label": "corrected RANGE",
+      "ok": true,
+      "value": "passed 118/118 on range.trace"
+    },
+    {
+      "label": "corrected YEAR1",
+      "ok": true,
+      "value": "failed 26/27 on year-0001.trace"
+    },
+    {
+      "label": "corrected witness",
+      "ok": true,
+      "value": "0001-01-01: TypeScript true, Go false"
+    },
+    {
+      "label": "replay reproduces the witness",
+      "ok": true,
+      "value": "failed, same input"
+    },
+    {
+      "label": "repair, unit scope",
+      "ok": true,
+      "value": "passed 145 cases, scope ISVALID-RANGE-001,ISVALID-YEAR1-001"
+    },
+    {
+      "label": "repair, whole Contract",
+      "ok": true,
+      "value": "incomplete: FORMAT-THROW-001 missing-oracle"
+    },
+    {
+      "label": "verify names the caller gap",
+      "ok": true,
+      "value": "missing: FORMAT-THROW-001"
+    },
+    {
+      "label": "stale receipt",
+      "ok": true,
+      "value": "invalid candidateSha256, receipt fbb9414974b2…"
+    }
+  ],
+  "finishedAt": "2026-12-11T13:23:59.607Z",
+  "bundle": "docs/evidence/rewa/film-run/demo-20261211-132317-433b",
+  "note": "stdout files are copied next to this manifest; home and checkout paths are replaced by ~ and ."
+}

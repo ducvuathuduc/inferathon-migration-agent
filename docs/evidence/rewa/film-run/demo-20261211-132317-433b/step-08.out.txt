@@ -1,0 +1,3 @@
+INVALID  receipt runs/demo-20261211-132317-433b/fixed-scoped/receipt.json  exit 4
+reason: 1 recomputed field(s) differ from the Receipt
+  candidateSha256: now d8cbcfd028c07d56ce917a34eef387a4c2d71e3af30467885dfad322759df204, receipt has fbb9414974b217f4c30fadc40aa50dea686ed0518f950462a2db6e0e06943623

@@ -1,0 +1,24 @@
+graph next --caller pkgs/core/src/format/index.ts#format  backend relate  candidate examples/date-fns-isvalid/ports/corrected (default current Port: Port corrected)
+1. ISVALID-YEAR1-001 failed (divergence) required · via pkgs/core/src/format/index.ts:370 (static)
+   witness ev:date-fns.isValid.ts-go:ISVALID-YEAR1-001:g1: input datetime ms=-62135596800000 (0001-01-01T00:00:00.000Z) UTC/en-US  expected true  actual false  examples/date-fns-isvalid/year-0001.trace:6
+   replay: node dist/rewa-cli.js check --contract examples/date-fns-isvalid/rewa.contract.json --candidate examples/date-fns-isvalid/ports/corrected --only ISVALID-YEAR1-001
+2. FORMAT-THROW-001 incomplete (missing-oracle) required public · covers the caller itself
+   missing: observe throw.class,throw.message; none: the Contract has no Oracle for this Obligation
+   replay: node dist/rewa-cli.js check --contract examples/date-fns-isvalid/rewa.contract.json --candidate examples/date-fns-isvalid/ports/corrected --only FORMAT-THROW-001
+passed on this Candidate: ISVALID-RANGE-001
+cypher (params {"caller":"format"}):
+  MATCH (s:SourceUnit) WHERE s.id = $caller OR s.symbol = $caller RETURN s.id AS id ORDER BY id
+cypher (params {"node":"pkgs/core/src/format/index.ts#format","history":false}):
+  MATCH p = (start:SourceUnit {id: $node})-[:CALLS*0..3]->(u:SourceUnit)
+  WHERE all(r IN relationships(p) WHERE r.current = true OR $history)
+  MATCH (u)<-[:COVERS]-(o:Obligation)
+  OPTIONAL MATCH (port:Port)-[:CHECKED_BY]->(g:ParityGate {obligation: o.id})
+  OPTIONAL MATCH (g)-[:FOUND]->(w:Witness)
+  RETURN o.id AS obligation, o.criticality AS criticality, o.public AS public, o.oracle AS oracle, o.observe AS observe, o.note AS note,
+    u.id AS unit, length(p) AS hops, [r IN relationships(p) | r.kind] AS kinds,
+    [r IN relationships(p) | r.file + ':' + toString(r.line)] AS callsites, [r IN relationships(p) | r.current] AS currents,
+    [r IN relationships(p) | r.seeded] AS seeded, [r IN relationships(p) | r.commit] AS commits,
+    port.id AS port, port.candidateSha256 AS portSha256, port.dir AS portDir, port.current AS portCurrent, port.origin AS portOrigin,
+    g.status AS status, g.reasons AS reasons, g.cases AS cases, g.failed AS failed, g.report AS report, g.createdAt AS checkedAt, g.run AS run,
+    w.evidence AS evidence, w.class AS class, w.count AS count, w.input AS input, w.env AS env, w.expected AS expected,
+    w.actual AS actual, w.traceFile AS traceFile, w.traceLine AS traceLine

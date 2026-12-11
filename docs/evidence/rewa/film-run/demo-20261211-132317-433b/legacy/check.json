@@ -1,0 +1,232 @@
+{
+  "schema": "rewa.check/1",
+  "status": "failed",
+  "scope": {
+    "obligations": [
+      "ISVALID-RANGE-001",
+      "ISVALID-YEAR1-001",
+      "FORMAT-THROW-001"
+    ],
+    "complete": true
+  },
+  "contract": {
+    "id": "date-fns.isValid.ts-go",
+    "version": 1,
+    "file": "examples/date-fns-isvalid/rewa.contract.json",
+    "sha256": "2e085fd531dff8944fde1ffc631258b14337276cb6459158dd45f72e710a23ff"
+  },
+  "source": {
+    "repo": "vendor/date-fns",
+    "commit": "a9739fb3e5384a810e90d7376446f6d84ecc5029",
+    "files": {
+      "pkgs/core/src/isValid/index.ts": "67f16e40194bbaf3561d4149bc9e22b92e13c28ba26fca063dcda50bed67917c",
+      "pkgs/core/src/format/index.ts": "df47954b0044ae9b6ff250d9335df8695f1df184b456c1f6db9da8d8c632ad1a"
+    }
+  },
+  "candidate": {
+    "dir": "examples/date-fns-isvalid/ports/legacy",
+    "sha256": "8a84bafa82a3575c9bf551065a934cc433aeda9204bc89873eb501e7495ff1b7",
+    "files": 2
+  },
+  "policy": {
+    "id": "ts-go",
+    "version": 2,
+    "sha256": "7f7fb0d4aa9a4c180c2880e873985efdefd4ec356b1ececf6de21ed4df802744"
+  },
+  "counts": {
+    "run": 145,
+    "passed": 132,
+    "failed": 13,
+    "excluded": 0,
+    "unrecordable": 0,
+    "byClass": {
+      "invocation": 0,
+      "wire-type": 0,
+      "error-map": 0,
+      "port-behavior": 13,
+      "out-of-contract": 0,
+      "oracle": 0
+    }
+  },
+  "obligations": [
+    {
+      "id": "ISVALID-RANGE-001",
+      "criticality": "required",
+      "entry": "pkgs/core/src/isValid/index.ts#isValid",
+      "status": "failed",
+      "reasons": [
+        "divergence"
+      ],
+      "cases": 118,
+      "passed": 108,
+      "failed": 10,
+      "unrecordable": 0,
+      "groups": 1,
+      "trace": {
+        "file": "examples/date-fns-isvalid/range.trace",
+        "sha256": "bd01e4f2080b2089916cfb68cfda4ee0956663401ec50fabb1238a28414f55ee",
+        "digest": "cbaa5cabe60e9b19b63d119541d9da5e1c46c87b84c1c4d697c13514f59a7ae5"
+      },
+      "report": {
+        "file": "runs/demo-20261211-132317-433b/legacy/reports/ISVALID-RANGE-001.parity.json",
+        "sha256": "986f824680bf8c29feea17a210676386ff92b3c644542d8c0e97d1856147a7d8"
+      }
+    },
+    {
+      "id": "ISVALID-YEAR1-001",
+      "criticality": "required",
+      "entry": "pkgs/core/src/isValid/index.ts#isValid",
+      "status": "failed",
+      "reasons": [
+        "divergence"
+      ],
+      "cases": 27,
+      "passed": 24,
+      "failed": 3,
+      "unrecordable": 0,
+      "groups": 1,
+      "trace": {
+        "file": "examples/date-fns-isvalid/year-0001.trace",
+        "sha256": "2598a0ae83d041c36742562a1036d0f58459031d0d88ea0400c5ff0fac28de28",
+        "digest": "796b3541798c8b8111af15920e6f6887348c496313e1413fc3c1840db5ded053"
+      },
+      "report": {
+        "file": "runs/demo-20261211-132317-433b/legacy/reports/ISVALID-YEAR1-001.parity.json",
+        "sha256": "09b448e0c86c6abee374ca9bff2f1e484828216939685087d14fc8d2ebb88752"
+      }
+    },
+    {
+      "id": "FORMAT-THROW-001",
+      "criticality": "required",
+      "entry": "pkgs/core/src/format/index.ts#format",
+      "status": "incomplete",
+      "reasons": [
+        "missing-oracle"
+      ],
+      "detail": "no Oracle in the Contract; see the Contract note"
+    }
+  ],
+  "open": [
+    {
+      "id": "ISVALID-RANGE-001",
+      "status": "failed",
+      "reasons": [
+        "divergence"
+      ]
+    },
+    {
+      "id": "ISVALID-YEAR1-001",
+      "status": "failed",
+      "reasons": [
+        "divergence"
+      ]
+    },
+    {
+      "id": "FORMAT-THROW-001",
+      "status": "incomplete",
+      "reasons": [
+        "missing-oracle"
+      ]
+    }
+  ],
+  "witnesses": [
+    {
+      "evidence": "ev:date-fns.isValid.ts-go:ISVALID-RANGE-001:g1",
+      "obligation": "ISVALID-RANGE-001",
+      "group": "ISVALID-RANGE-001|value|return|return|-",
+      "class": "port-behavior",
+      "count": 10,
+      "input": [
+        {
+          "t": "float",
+          "v": "1.7976931348623157e308"
+        }
+      ],
+      "env": {
+        "zone": "UTC",
+        "locale": "en-US"
+      },
+      "expected": {
+        "kind": "return",
+        "value": {
+          "t": "bool",
+          "v": false
+        },
+        "provenance": {
+          "oracle": "trace",
+          "file": "examples/date-fns-isvalid/range.trace",
+          "line": 12
+        }
+      },
+      "actual": {
+        "kind": "return",
+        "value": {
+          "t": "bool",
+          "v": true
+        }
+      }
+    },
+    {
+      "evidence": "ev:date-fns.isValid.ts-go:ISVALID-YEAR1-001:g1",
+      "obligation": "ISVALID-YEAR1-001",
+      "group": "ISVALID-YEAR1-001|value|return|return|-",
+      "class": "port-behavior",
+      "count": 3,
+      "input": [
+        {
+          "t": "datetime",
+          "v": {
+            "ms": "-62135596800000"
+          }
+        }
+      ],
+      "env": {
+        "zone": "UTC",
+        "locale": "en-US"
+      },
+      "expected": {
+        "kind": "return",
+        "value": {
+          "t": "bool",
+          "v": true
+        },
+        "provenance": {
+          "oracle": "trace",
+          "file": "examples/date-fns-isvalid/year-0001.trace",
+          "line": 6
+        }
+      },
+      "actual": {
+        "kind": "return",
+        "value": {
+          "t": "bool",
+          "v": false
+        }
+      }
+    }
+  ],
+  "replay": [
+    "node",
+    "dist/rewa-cli.js",
+    "check",
+    "--contract",
+    "examples/date-fns-isvalid/rewa.contract.json",
+    "--candidate",
+    "examples/date-fns-isvalid/ports/legacy",
+    "--only",
+    "ISVALID-RANGE-001"
+  ],
+  "run": {
+    "id": "legacy",
+    "dir": "runs/demo-20261211-132317-433b/legacy"
+  },
+  "receipt": "runs/demo-20261211-132317-433b/legacy/receipt.json",
+  "toolchain": {
+    "node": "v22.23.5",
+    "go": "go version go1.27.4 windows/amd64"
+  },
+  "engine": {
+    "rewa": "0.2.0",
+    "twinportEngine": "af24bfb"
+  }
+}

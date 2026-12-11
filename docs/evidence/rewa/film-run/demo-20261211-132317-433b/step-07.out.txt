@@ -1,0 +1,4 @@
+INCOMPLETE  receipt runs/demo-20261211-132317-433b/fixed-scoped/receipt.json  exit 3
+reason: required Obligation(s) without an entry in the Receipt: FORMAT-THROW-001
+missing: FORMAT-THROW-001
+checked: ISVALID-RANGE-001, ISVALID-YEAR1-001

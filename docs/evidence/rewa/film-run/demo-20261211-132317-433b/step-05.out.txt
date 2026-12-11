@@ -1,0 +1,5 @@
+PASSED  date-fns.isValid.ts-go@1  typescript->go  contract 2e085fd531df…  scope ISVALID-RANGE-001,ISVALID-YEAR1-001 (not the whole Contract)
+candidate examples/date-fns-isvalid/ports/fixed-year1  sha256 fbb9414974b2…
+required: 2 passed, 0 failed, 0 incomplete
+replay: node dist/rewa-cli.js check --contract examples/date-fns-isvalid/rewa.contract.json --candidate examples/date-fns-isvalid/ports/fixed-year1 --only ISVALID-RANGE-001,ISVALID-YEAR1-001
+receipt: runs/demo-20261211-132317-433b/fixed-scoped/receipt.json
