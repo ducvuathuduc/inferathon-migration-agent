@@ -21,7 +21,7 @@ import { parseTrace } from "../engine/trace-codec.js";
 import type { Divergence, ParityReport, UnitRef } from "../engine/types.js";
 import { envSupport, readGitCommit } from "../mcp/tools.js";
 import { canonicalJson } from "./canonical.js";
-import { CLASSES, type DivergenceClass, classify, groupKey } from "./classify.js";
+import { CLASSES, type DivergenceClass, classify, groupKey, matchExclusion } from "./classify.js";
 import { type Contract, type Obligation, contractPair, policyDigest } from "./contract.js";
 import { DEFAULT_CANDIDATE_EXCLUDES, candidateDigest, displayPath, fileSha256 } from "./digest.js";
 import { type ObligationFacts, type Reason, type Status, contractStatus, obligationStatus } from "./status.js";
@@ -194,6 +194,21 @@ function zeroClasses(): Record<DivergenceClass, number> {
   return Object.fromEntries(CLASSES.map((c) => [c, 0])) as Record<DivergenceClass, number>;
 }
 
+/**
+ * Policy settings the engine cannot honor. The Differ compares floats exactly
+ * (NaN equals NaN, -0 differs from +0) and does not compare messages under the
+ * check's run configuration, so any other setting is refused, never ignored.
+ */
+export function unsupportedPolicy(contract: Pick<Contract, "policy">): string[] {
+  const p = contract.policy;
+  const out: string[] = [];
+  if (p.numeric.mode !== "exact" || p.numeric.tolerance !== undefined) out.push(`/policy/numeric/mode "${p.numeric.mode}" (only "exact" without tolerance)`);
+  if (!p.numeric.nanEqualsNan) out.push("/policy/numeric/nanEqualsNan false (the engine treats NaN as equal to NaN)");
+  if (!p.numeric.signedZero) out.push("/policy/numeric/signedZero false (the engine keeps -0 and +0 apart)");
+  if (p.messages !== "ignore") out.push(`/policy/messages "${p.messages}" (only "ignore")`);
+  return out;
+}
+
 /** Runs the check. Throws CheckUsageError (exit 2) on a configuration error. */
 export async function runCheck(o: CheckOptions): Promise<CheckOutcome> {
   const { contract, root } = o;
@@ -201,6 +216,8 @@ export async function runCheck(o: CheckOptions): Promise<CheckOutcome> {
   const now = o.now ?? (() => new Date());
   const ids = new Set(contract.obligations.map((x) => x.id));
   for (const id of o.only ?? []) if (!ids.has(id)) throw new CheckUsageError(`--only: no Obligation ${id} in Contract ${contract.id}; known: ${[...ids].join(", ")}`);
+  const unsupported = unsupportedPolicy(contract);
+  if (unsupported.length > 0) throw new CheckUsageError(`this release cannot apply the Contract's Policy: ${unsupported.join("; ")}`);
   if (contract.deltas.length > 0) throw new CheckUsageError("this release does not apply Deltas; remove `deltas` entries or use an upgrade-capable release");
   const scope = contract.obligations.filter((x) => o.only === undefined || o.only.includes(x.id));
   if (contract.obligations.length === 0) log("contract has no Obligations: Status is incomplete");
@@ -356,8 +373,25 @@ export async function runCheck(o: CheckOptions): Promise<CheckOutcome> {
       finish({ stopped: "refused" }, { detail: report.reason, trace: traceInfo, report: reportInfo });
       continue;
     }
+    // Exclusions apply to every recorded entry of the Oracle (Requirement 2.8),
+    // not only to divergences: an excluded case that matched counts as excluded,
+    // never as passed. Each entry (one per zone and locale, repeats included)
+    // counts once, under the first rule that matches it.
+    const caseKey = (args: unknown, zone: string, locale: string): string => canonicalJson({ args, zone, locale });
     const rules: Record<string, number> = {};
+    const excludedKeys = new Map<string, number>();
     let excluded = 0;
+    let excludedUnrecordable = 0;
+    for (const e of parsed.entries) {
+      const rule = matchExclusion(contract, ob.id, e.args);
+      if (rule === undefined) continue;
+      excluded++;
+      rules[rule.rule] = (rules[rule.rule] ?? 0) + 1;
+      const k = caseKey(e.args, e.zone, e.locale);
+      excludedKeys.set(k, (excludedKeys.get(k) ?? 0) + 1);
+      if ("unrecordable" in e) excludedUnrecordable++;
+    }
+    const excludedNotReplayed = report.notReplayed.filter((r) => excludedKeys.has(caseKey(r.args, r.zone, r.locale))).length;
     let fails = 0;
     let open = 0;
     let openClass: "invocation" | "oracle" | undefined;
@@ -365,11 +399,7 @@ export async function runCheck(o: CheckOptions): Promise<CheckOutcome> {
     for (const d of report.divergences) {
       const c = classify(d, contract, ob);
       byClass[c.cls]++;
-      if (c.disposition === "excluded") {
-        excluded++;
-        rules[c.rule ?? "?"] = (rules[c.rule ?? "?"] ?? 0) + 1;
-        continue;
-      }
+      if (c.disposition === "excluded") continue;
       if (c.disposition === "match") continue;
       if (c.disposition === "fail") fails++;
       else {
@@ -381,8 +411,13 @@ export async function runCheck(o: CheckOptions): Promise<CheckOutcome> {
       g.cases.push(d);
       obGroups.set(k, g);
     }
-    const cases = report.counts.replayed - excluded;
-    const unrec = report.counts.unrecordable + report.counts.notReplayed;
+    // Reconcile: every replayed in-domain case is passed, failed or open.
+    const excludedReplayed = excluded - excludedUnrecordable - excludedNotReplayed;
+    const cases = report.counts.replayed - excludedReplayed;
+    const unrec = report.counts.unrecordable - excludedUnrecordable + report.counts.notReplayed - excludedNotReplayed;
+    if (cases < 0 || cases - fails - open < 0) {
+      throw new Error(`${ob.id}: case counts do not reconcile (replayed ${report.counts.replayed}, excluded ${excludedReplayed}, failed ${fails}, open ${open})`);
+    }
     let gi = 0;
     for (const [key, g] of obGroups) {
       gi++;
@@ -405,7 +440,7 @@ export async function runCheck(o: CheckOptions): Promise<CheckOutcome> {
     excludedCases += excluded;
     failedCases += fails;
     unrecordableCases += unrec;
-    passedCases += Math.max(0, cases - fails - open);
+    passedCases += cases - fails - open;
     finish(
       {
         ran: true,
@@ -420,7 +455,7 @@ export async function runCheck(o: CheckOptions): Promise<CheckOutcome> {
       },
       {
         cases,
-        passed: Math.max(0, cases - fails - open),
+        passed: cases - fails - open,
         failed: fails,
         ...(excluded > 0 ? { excluded: { count: excluded, rules } } : {}),
         unrecordable: unrec,

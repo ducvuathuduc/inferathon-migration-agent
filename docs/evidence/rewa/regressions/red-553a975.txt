@@ -1,0 +1,4 @@
+⎯⎯⎯⎯⎯⎯ Failed Tests 15 ⎯⎯⎯⎯⎯⎯⎯
+ Test Files  2 failed (2)
+      Tests  15 failed | 7 passed (22)
+   Duration  41.13s (transform 122ms, setup 0ms, collect 373ms, tests 40.65s, environment 0ms, prepare 240ms)

@@ -117,7 +117,52 @@ if (hasGo) {
   line(`edit: appended one byte (a space) to ${f.replace(/\\/g, "/")}`);
   step("Verify the same receipt on the edited copy", ["verify", "--receipt", `${out}/fixed-scoped/receipt.json`, "--contract", CONTRACT, "--candidate", scratch, ...runs], 4, "invalid: candidateSha256 changed");
 }
+// --- Content checks: the exit codes alone do not prove the walkthrough ------
+// Each line below is read from the files this run wrote, not from memory.
+const facts = [];
+function fact(label, ok, value) {
+  facts.push({ label, ok, value });
+  line(`  ${ok ? "OK " : "BAD"} ${label}: ${value}`);
+}
+const stdoutOf = (k) => readFileSync(manifest.steps[k - 1].stdout, "utf8");
+line("");
+line("[check] content of the captured outputs");
+const s1 = stdoutOf(1);
+fact("graph next rank 1", /^1\. ISVALID-YEAR1-001 failed .*format\/index\.ts:370 \(static\)/m.test(s1), "ISVALID-YEAR1-001 failed via format/index.ts:370 (static)");
+fact("graph next rank 2 is the caller gap", /^2\. FORMAT-THROW-001 incomplete \(missing-oracle\) required public/m.test(s1), "FORMAT-THROW-001 incomplete (missing-oracle)");
+fact("graph next witness", /witness ev:date-fns\.isValid\.ts-go:ISVALID-YEAR1-001:g1: input datetime ms=-62135596800000/.test(s1), "0001-01-01T00:00:00Z on year-0001.trace:6");
+if (hasGo) {
+  const cj = (id) => JSON.parse(readFileSync(`${out}/${id}/check.json`, "utf8"));
+  const ob = (c, id) => c.obligations.find((o) => o.id === id);
+  const legacy = cj("legacy");
+  const lr = ob(legacy, "ISVALID-RANGE-001");
+  fact("legacy RANGE", lr.status === "failed" && lr.failed === 10 && lr.cases === 118, `${lr.status} ${lr.failed}/${lr.cases} on range.trace`);
+  const corr = cj("corrected");
+  const cr = ob(corr, "ISVALID-RANGE-001");
+  const cy = ob(corr, "ISVALID-YEAR1-001");
+  fact("corrected RANGE", cr.status === "passed" && cr.passed === 118 && cr.cases === 118, `${cr.status} ${cr.passed}/${cr.cases} on range.trace`);
+  fact("corrected YEAR1", cy.status === "failed" && cy.passed === 26 && cy.cases === 27, `${cy.status} ${cy.passed}/${cy.cases} on year-0001.trace`);
+  const w = corr.witnesses[0];
+  fact("corrected witness", w.obligation === "ISVALID-YEAR1-001" && w.input[0].v.ms === "-62135596800000" && w.expected.value.v === true && w.actual.value.v === false, "0001-01-01: TypeScript true, Go false");
+  const rep = cj("corrected-replay");
+  fact("replay reproduces the witness", rep.status === "failed" && JSON.stringify(rep.witnesses[0].input) === JSON.stringify(w.input), `${rep.status}, same input`);
+  const sc = cj("fixed-scoped");
+  fact("repair, unit scope", sc.status === "passed" && sc.scope.complete === false && sc.counts.passed === 145 && sc.counts.failed === 0, `${sc.status} ${sc.counts.passed} cases, scope ${sc.scope.obligations.join(",")}`);
+  const full = cj("fixed-full");
+  const fo = ob(full, "FORMAT-THROW-001");
+  fact("repair, whole Contract", full.status === "incomplete" && fo.reasons.includes("missing-oracle"), `${full.status}: FORMAT-THROW-001 ${fo.reasons.join(",")}`);
+  fact("verify names the caller gap", /missing: FORMAT-THROW-001/.test(stdoutOf(7)), "missing: FORMAT-THROW-001");
+  const s8 = stdoutOf(8);
+  const receiptSha = JSON.parse(readFileSync(`${out}/fixed-scoped/receipt.json`, "utf8")).candidateSha256;
+  fact("stale receipt", /^INVALID/.test(s8) && s8.includes(`receipt has ${receiptSha}`), `invalid candidateSha256, receipt ${receiptSha.slice(0, 12)}…`);
+}
+manifest.facts = facts;
+if (facts.some((f) => !f.ok)) {
+  writeFileSync(join(out, "manifest.json"), `${JSON.stringify(manifest, null, 2)}\n`);
+  line("stopped: a content check failed");
+  process.exit(1);
+}
 manifest.finishedAt = new Date().toISOString();
 writeFileSync(join(out, "manifest.json"), `${JSON.stringify(manifest, null, 2)}\n`);
 line("");
-line(`done: ${manifest.steps.length} steps, every exit as expected. Evidence: ${out.replace(/\\/g, "/")}/manifest.json`);
+line(`done: ${manifest.steps.length} steps, every exit and ${facts.length} content checks as expected. Evidence: ${out.replace(/\\/g, "/")}/manifest.json`);

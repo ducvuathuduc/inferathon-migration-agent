@@ -41,11 +41,14 @@ function divergence(overrides: Partial<Divergence> = {}): Divergence {
 
 describe("classify examples", () => {
   it("numeric tag differences follow typeTagObservable", () => {
-    expect(classify(divergence({ kind: "type" }), withTypeTag(false), obligation)).toEqual({
+    // int 1 against float 1: equal numbers, different tags (as the Differ reports it).
+    const tagOnly = (): Divergence =>
+      divergence({ kind: "type", fields: ["value"], target: { kind: "return", value: { t: "float", v: "1" }, stdout: "", mutated: [] } });
+    expect(classify(tagOnly(), withTypeTag(false), obligation)).toEqual({
       cls: "wire-type",
       disposition: "match",
     });
-    expect(classify(divergence({ kind: "type" }), withTypeTag(true), obligation)).toEqual({
+    expect(classify(tagOnly(), withTypeTag(true), obligation)).toEqual({
       cls: "wire-type",
       disposition: "fail",
     });
@@ -79,6 +82,7 @@ describe("classify examples", () => {
     };
     const d = divergence({
       kind: "unmapped error",
+      fields: ["error kind"],
       source: { kind: "throw", error: { kind: "ValueError", message: "bad" }, stdout: "", mutated: [] },
       target: { kind: "throw", error: { kind: "ErrValue", message: "err" }, stdout: "", mutated: [] },
       detail: {

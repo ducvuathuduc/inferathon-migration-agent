@@ -1,0 +1,11 @@
+ ✓ tests/rewa/false-pass.regression.test.ts > A. a string-returning port is never a pass > check fails it, verify of its receipt fails, and a forged pass receipt is rejected by the rerun 14124ms
+ ✓ tests/rewa/false-pass.regression.test.ts > A. a string-returning port is never a pass > the correct candidate still passes check and verify on the same Contract 13349ms
+ ✓ tests/rewa/false-pass.regression.test.ts > B. exclusions apply to every recorded case > all inputs excluded: incomplete (exit 3), 118 excluded, 0 passed, 0 failed, and verify does not accept it 7166ms
+ ✓ tests/rewa/false-pass.regression.test.ts > B. exclusions apply to every recorded case > mixed: excluding floats removes the legacy port's 10 float failures and counts every excluded match 6705ms
+ ✓ tests/rewa/false-pass.regression.test.ts > B. exclusions apply to every recorded case > mixed: excluding nulls leaves the legacy port's float failures in place and reconciles to 118 6570ms
+ ✓ tests/rewa/false-pass.regression.test.ts > policy settings the engine cannot honor are refused > messages exact exits 2 and names the field 380ms
+ ✓ tests/rewa/false-pass.regression.test.ts > policy settings the engine cannot honor are refused > signedZero false exits 2 and names the field 379ms
+ ✓ tests/rewa/false-pass.regression.test.ts > policy settings the engine cannot honor are refused > relative tolerance exits 2 and names the field 380ms
+ Test Files  2 passed (2)
+      Tests  25 passed (25)
+   Duration  49.62s (transform 164ms, setup 0ms, collect 424ms, tests 49.08s, environment 0ms, prepare 255ms)
