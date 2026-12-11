@@ -253,8 +253,8 @@ const CSS2 = `
     .hdot { position: absolute; width: 12px; height: 12px; border-radius: 50%; background: #111018; }
     .foot { position: absolute; left: 110px; top: 1000px; font: 500 20px "JetBrains Mono", monospace; color: #8c899a; white-space: nowrap; }
     .row { position: absolute; left: 0; width: 1600px; height: 104px; display: flex; align-items: center; padding: 0 40px; gap: 36px; border-top: 2px solid #e4e2ec; font: 600 34px "JetBrains Mono", monospace; }
-    .row .id { width: 470px; } .row .tr { width: 380px; color: #6b6878; font-size: 28px; } .row .fr { width: 330px; font-weight: 800; }
-    .sw { position: absolute; }`;
+    .row .id { width: 440px; } .row .tr { width: 340px; color: #6b6878; font-size: 28px; } .row .fr { position: relative; width: 380px; height: 44px; font-weight: 800; white-space: nowrap; } .row .st { position: relative; width: 180px; height: 44px; } .row .st .chip, .row .fr > span { position: absolute; left: 0; top: 0; }
+    .sw { position: absolute; left: 0; top: 0; } .vv { position: relative; height: 120px; }`;
 
 const SHOTS = [
   { id: "hook", start: 0, dur: 7, caption: "The Go port passed its own tests. What did the caller lose?", step: null },
@@ -315,7 +315,7 @@ writeFileSync(
     "graph",
     15,
     `${CSS2}
-    #g-cam { position: absolute; inset: 0; transform-origin: 700px 430px; }
+    #g-cam { position: absolute; inset: 0; transform-origin: 640px 440px; }
     #g-q { position: absolute; left: 110px; top: 110px; font: 600 30px "JetBrains Mono", monospace; color: #6d4bd8; }
     #g-next { position: absolute; left: 160px; top: 640px; width: 1600px; padding: 30px 40px; border-radius: 20px; border: 4px solid #b8186a; background: #fff5fa; }
     #g-next .k { font: 700 26px "Inter", sans-serif; color: #b8186a; text-transform: uppercase; letter-spacing: 0.04em; }
@@ -341,7 +341,7 @@ writeFileSync(
       tl.fromTo("#g-r1", { scaleX: 0 }, { scaleX: 1, duration: 1.0, ease: "power2.inOut" }, 1.4);
       tl.fromTo(["#g-l1", "#g-l1b"], { opacity: 0 }, { opacity: 1, duration: 0.3 }, 2.2);
       tl.fromTo("#g-isvalid", { opacity: 0, x: -30 }, { opacity: 1, x: 0, duration: 0.5, ease: "expo.out" }, 2.4);
-      tl.fromTo("#g-cam", { scale: 1 }, { scale: 1.45, duration: 1.4, ease: "power3.inOut" }, 3.6);
+      tl.fromTo("#g-cam", { scale: 1 }, { scale: 1.25, duration: 1.4, ease: "power3.inOut" }, 3.6);
       tl.to("#g-l1b", { color: "#6d4bd8", duration: 0.3 }, 4.6);
       tl.to("#g-cam", { scale: 1, duration: 1.2, ease: "power3.inOut" }, 7.0);
       tl.fromTo("#g-r2", { scaleX: 0 }, { scaleX: 1, duration: 0.6, ease: "power2.inOut" }, 8.0);
@@ -371,11 +371,11 @@ writeFileSync(
         <div id="t-exit">exit ${facts.exits[1]}</div>
         <div id="t-i1" class="inp">float 1e21</div>
         <div id="t-i2" class="inp" style="opacity:0;">${esc(facts.yearInput)}</div>
-        <div class="side" style="left:0;"><div class="n">TypeScript, the original</div><div class="v"><span id="t-s1">${esc(facts.e21.source)}</span><span id="t-s2" class="sw" style="opacity:0;">${esc(facts.yearExpected)}</span></div></div>
-        <div class="side" style="left:840px; border-color:#f3a6cd;"><div class="n">Go, the port</div><div class="v" style="color:#b8186a;"><span id="t-g1">${esc(facts.e21.target)}</span><span id="t-g2" class="sw" style="opacity:0;">${esc(facts.yearActual)}</span></div></div>
+        <div class="side" style="left:0;"><div class="n">TypeScript, the original</div><div class="v vv"><span id="t-s1" class="sw">${esc(facts.e21.source)}</span><span id="t-s2" class="sw" style="opacity:0;">${esc(facts.yearExpected)}</span></div></div>
+        <div class="side" style="left:840px; border-color:#f3a6cd;"><div class="n">Go, the port</div><div class="v vv" style="color:#b8186a;"><span id="t-g1" class="sw">${esc(facts.e21.target)}</span><span id="t-g2" class="sw" style="opacity:0;">${esc(facts.yearActual)}</span></div></div>
         <div id="t-rows">
-          <div id="t-r1" class="row" style="top:0;"><span class="id">ISVALID-RANGE-001</span><span class="tr">range.trace</span><span class="fr"><span id="t-r1a">${esc(facts.legacyRangeDiffer)} differ</span><span id="t-r1b" class="sw" style="opacity:0;">${esc(facts.correctedRangeOf)} match</span></span><span id="t-r1c" class="chip fail">failed</span><span id="t-r1d" class="chip pass" style="opacity:0; margin-left:-150px;">passed</span></div>
-          <div id="t-r2" class="row" style="top:104px; opacity:0;"><span class="id">ISVALID-YEAR1-001</span><span class="tr">year-0001.trace</span><span class="fr">${esc(facts.correctedYearOf)} match</span><span class="chip fail">failed</span></div>
+          <div id="t-r1" class="row" style="top:0;"><span class="id">ISVALID-RANGE-001</span><span class="tr">range.trace</span><span class="fr"><span id="t-r1a">${esc(facts.legacyRangeDiffer)} differ</span><span id="t-r1b" style="opacity:0;">${esc(facts.correctedRangeOf)} match</span></span><span class="st"><span id="t-r1c" class="chip fail">failed</span><span id="t-r1d" class="chip pass" style="opacity:0;">passed</span></span></div>
+          <div id="t-r2" class="row" style="top:104px; opacity:0;"><span class="id">ISVALID-YEAR1-001</span><span class="tr">year-0001.trace</span><span class="fr"><span>${esc(facts.correctedYearOf)} match</span></span><span class="st"><span class="chip fail">failed</span></span></div>
           <div id="t-r3" class="row" style="top:208px; opacity:0; border-bottom:2px solid #e4e2ec; color:#6b6878; font-size:26px;">the two traces share 4 fixture inputs; year-0001.trace adds 0001-01-01T00:00:00Z</div>
         </div>
       </div>
@@ -409,7 +409,7 @@ writeFileSync(
     "caller",
     28,
     `${CSS2}
-    #k-cam { position: absolute; inset: 0; transform-origin: 960px 520px; }
+    #k-cam { position: absolute; inset: 0; transform-origin: 960px 560px; }
     #k-cand { position: absolute; left: 160px; top: 110px; font: 600 28px "JetBrains Mono", monospace; color: #6d4bd8; }
     #k-rows { position: absolute; left: 160px; top: 190px; width: 1600px; }
     #k-fmt { position: absolute; left: 160px; top: 430px; width: 1600px; padding: 30px 40px; border-radius: 20px; border: 4px solid #e0a43a; background: #fffaf0; }
@@ -424,8 +424,8 @@ writeFileSync(
     `<div id="k-cam">
         <div id="k-cand">candidate ports/fixed-year1 · hand edit: the IsZero guard removed</div>
         <div id="k-rows">
-          <div id="k-r1" class="row" style="top:0;"><span class="id">ISVALID-RANGE-001</span><span class="tr">range.trace</span><span class="fr">${esc(facts.scopedRangeOf)} match</span><span class="chip pass">passed</span></div>
-          <div id="k-r2" class="row" style="top:104px; border-bottom:2px solid #e4e2ec;"><span class="id">ISVALID-YEAR1-001</span><span class="tr">year-0001.trace</span><span class="fr">${esc(facts.scopedYearOf)} match</span><span class="chip pass">passed</span></div>
+          <div id="k-r1" class="row" style="top:0;"><span class="id">ISVALID-RANGE-001</span><span class="tr">range.trace</span><span class="fr"><span>${esc(facts.scopedRangeOf)} match</span></span><span class="st"><span class="chip pass">passed</span></span></div>
+          <div id="k-r2" class="row" style="top:104px; border-bottom:2px solid #e4e2ec;"><span class="id">ISVALID-YEAR1-001</span><span class="tr">year-0001.trace</span><span class="fr"><span>${esc(facts.scopedYearOf)} match</span></span><span class="st"><span class="chip pass">passed</span></span></div>
         </div>
         <div id="k-fmt"><div class="h">FORMAT-THROW-001 · caller format · ${esc(facts.fullStatus)}</div><div class="b">format throws RangeError("Invalid time value") when isValid is false (format/index.ts:370). No trace records that yet: ${esc(facts.formatReason)}.</div></div>
         <div id="k-scope"><span class="chip pass">unit scope: ${esc(facts.scopedStatus)} · exit ${facts.exits[4]}</span>&nbsp;&nbsp;<span class="chip inc">whole Contract: ${esc(facts.fullStatus)} · exit ${facts.exits[5]}</span></div>
@@ -441,7 +441,7 @@ writeFileSync(
       tl.fromTo("#k-r2", { opacity: 0, x: -20 }, { opacity: 1, x: 0, duration: 0.4 }, 1.7);
       tl.fromTo("#k-fmt", { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.6, ease: "expo.out" }, 3.4);
       tl.to("#k-rows", { opacity: 0.35, duration: 0.6 }, 4.4);
-      tl.fromTo("#k-cam", { scale: 1 }, { scale: 1.22, duration: 6.5, ease: "power2.inOut" }, 4.6);
+      tl.fromTo("#k-cam", { scale: 1 }, { scale: 1.1, duration: 6.5, ease: "power2.inOut" }, 4.6);
       tl.fromTo("#k-scope", { opacity: 0 }, { opacity: 1, duration: 0.4 }, 8.6);
       tl.to("#k-cam", { scale: 0.92, y: 380, opacity: 0, duration: 1.0, ease: "power3.inOut" }, 13.4);
       tl.to("#k-foot1", { opacity: 0, duration: 0.3 }, 13.6);
