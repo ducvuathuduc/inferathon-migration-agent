@@ -9,7 +9,7 @@
 REWA checks a port against a behavior contract and writes a receipt that one changed byte invalidates.<br />A Relate store links each public caller to the trace, the failing case and the check that is still missing.
 
 [![GitHub stars](https://img.shields.io/github/stars/ducvuathuduc/twinport?style=flat-square&logo=github)](https://github.com/ducvuathuduc/twinport)
-[![npm version](https://img.shields.io/npm/v/twinport?style=flat-square&label=npm%20twinport)](#get-started)
+[![Node.js runtime](https://img.shields.io/badge/node-22%2B-417346?style=flat-square)](#setup-and-run)
 [![MIT license](https://img.shields.io/badge/license-MIT-bb9cff?style=flat-square)](LICENSE)
 [![Tests](https://img.shields.io/badge/tests-1624%20passing-2E7D32?style=flat-square)](CONTRIBUTING.md)
 
@@ -23,7 +23,9 @@ REWA checks a port against a behavior contract and writes a receipt that one cha
 
 </div>
 
-## What REWA does
+## Use case
+
+You are reviewing a migration. The port builds and its tests pass. Can an existing caller still use it the same way?
 
 REWA is for the person who hands a rewrite to a coding agent and has to sign off on it. It answers three questions about a TypeScript to Go port: which caller still needs a test, what failed on this candidate, and whether CI should accept this exact revision.
 
@@ -35,7 +37,23 @@ The bug REWA exists for: a port that passes the tests written with it and still 
 
 Today REWA checks one TypeScript to Go function contract, the date-fns example in [`examples/date-fns-isvalid`](examples/date-fns-isvalid/README.md). Whole projects, other language pairs under the contract and platform upgrades are on the [Roadmap](#roadmap). REWA reuses the Twinport record, replay and gate engine in this repository.
 
-## Get started
+## How it uses Relate
+
+REWA opens a **single-file embedded Relate database**. Start with a public caller such as `format`. Follow its call to `isValid`, the Go port, the gate that checked it and the failing input. The graph returns two actions: replay the failing case and test the caller’s exception. The exception stays open until a caller-level oracle exists.
+
+The single file travels with the code, so a judge can reopen exactly the reviewed snapshot, inspect its provenance and run Cypher locally without a database server.
+
+![From caller to replay and missing caller check](docs/assets/readme/caller-evidence.svg)
+
+## Where the data lives
+
+The persistent store is [examples/date-fns-isvalid/rewa.rl](examples/date-fns-isvalid/rewa.rl). Its [flat JSON counterpart](examples/date-fns-isvalid/rewa.flat.json), [contract](examples/date-fns-isvalid/rewa.contract.json) and [range trace](examples/date-fns-isvalid/range.trace) sit beside it.
+
+<a id="get-started"></a>
+
+## Setup and run
+
+[Watch the 65-second walkthrough](https://github.com/ducvuathuduc/twinport/releases/download/rewa-relate-2026/rewa-judge.mp4) or run the checks yourself.
 
 You need [Node.js](https://nodejs.org/) 22 or later, Git, and Go 1.23 or later on your `PATH` (or set `GO_BIN`). No API key and no model call. From a clean clone:
 
@@ -111,6 +129,10 @@ claude mcp add rewa -- node "<repo>/dist/mcp/main.js"
 
 ## Showcases
 
+![Function and package-consumer results for escape-html](docs/assets/readme/package-consumer.svg)
+
+In a separate JavaScript-to-TypeScript pilot, the function passed all recorded cases. Installing the package exposed a broken CommonJS export. A one-line wrapper restored direct calls while preserving the compiled implementation bytes. The installation checks used an independent consumer. [Reproduce the pilot](examples/package-boundary/README.md) · [Recorded measurements](examples/package-boundary/evidence.json)
+
 Each card links the trace, report or store behind it.
 
 ### date-fns isValid: catch a Go port that passed its own tests
@@ -144,7 +166,7 @@ Codex ran 12<!--@benchmark.toolkit.total.n--> held-out functions once alone and 
 3. **REWA checks the candidate.** It replays each trace on the candidate, sorts every difference into a wrong answer, a call it could not make, a type tag or an error mapping, and returns one case per group with its replay command. A type difference is excused only when the numbers are equal and the policy hides the tag, and a contract whose exclusions cover every input is `incomplete`. Both were false passes before `0155971`; [two CLI regression tests](tests/rewa/false-pass.regression.test.ts) keep them out.
 4. **Your CI accepts only a verified receipt.** `rewa verify` recomputes every digest from its own inputs and reruns the required checks before it returns 0, so a receipt from an edited or older candidate exits 4.
 
-## How REWA uses Relate
+## Explore the graph
 
 - **Mode**: embedded, single file, [`examples/date-fns-isvalid/rewa.rl`](examples/date-fns-isvalid/rewa.rl) through the `@relate/relate` 1.6.0 Node binding. Every query opens it read-only from a new process.
 - **Why this mode**: a judge or a CI job can copy one file, reopen it and rerun the printed Cypher. Nothing runs as a server.

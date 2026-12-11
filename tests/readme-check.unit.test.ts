@@ -6,10 +6,10 @@ import { htmlVisibleText, runReadmeCheck } from "../scripts/readme-check.js";
 
 const shield = (path: string, alt: string, link: string): string => `[![${alt}](https://img.shields.io/${path}${path.includes("?") ? "&" : "?"}style=flat-square)](${link})`;
 const button = (label: string): string =>
-  `<a href="#get-started"><img alt="${label}" src="https://img.shields.io/badge/${encodeURIComponent(label)}-ff80d9?style=for-the-badge" height="40"></a>`;
+  `<a href="#setup-and-run"><img alt="${label}" src="https://img.shields.io/badge/${encodeURIComponent(label)}-ff80d9?style=for-the-badge" height="40"></a>`;
 
 const H2 = [
-  "What REWA does", "Get started", "Showcases", "How REWA works", "How REWA uses Relate", "What you can rewrite", "Also in the box",
+  "Use case", "How it uses Relate", "Where the data lives", "Setup and run", "Showcases", "How REWA works", "Explore the graph", "What you can rewrite", "Also in the box",
   "Roadmap", "Questions", "Documentation", "Community", "Contributing", "License",
 ];
 
@@ -35,7 +35,7 @@ function goodReadme(contributing = "See the [notes](docs/notes.md)."): string {
     "It records the original and replays the cases. Every number links to a committed run.",
     "",
     shield("github/stars/owner/repo", "GitHub stars", "https://github.com/owner/repo"),
-    shield("npm/v/twinport?label=npm", "npm version", "#get-started"),
+    shield("badge/node-22%2B-417346", "Node runtime", "#setup-and-run"),
     shield("badge/license-MIT-bb9cff", "MIT license", "LICENSE"),
     shield("badge/tests-120%20passing-2E7D32", "Tests", "CONTRIBUTING.md"),
     "",

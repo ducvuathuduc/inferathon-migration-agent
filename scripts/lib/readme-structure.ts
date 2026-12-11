@@ -57,11 +57,13 @@ export interface ReadmeStructureOptions {
 }
 
 export const EXPECTED_H2 = [
-  `What ${REWA.displayName} does`,
-  "Get started",
+  "Use case",
+  "How it uses Relate",
+  "Where the data lives",
+  "Setup and run",
   "Showcases",
   `How ${REWA.displayName} works`,
-  `How ${REWA.displayName} uses Relate`,
+  "Explore the graph",
   "What you can rewrite",
   "Also in the box",
   "Roadmap",
@@ -85,7 +87,7 @@ export const EXPECTED_H2 = [
  */
 export const EXPECTED_BADGES: ReadonlyArray<{ name: string; label: RegExp }> = [
   { name: "GitHub stars", label: /\bstars\b/ },
-  { name: "npm version", label: /\bnpm\b/ },
+  { name: "Node runtime", label: /\bnode\b/i },
   { name: "license", label: /\blicen[cs]e\b/ },
   { name: "tests", label: /\btests?\b/ },
 ];

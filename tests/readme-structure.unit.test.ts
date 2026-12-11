@@ -6,7 +6,7 @@ const badge = (path: string, alt: string, link: string, q = "style=flat-square")
 
 const BADGES = [
   badge("github/stars/owner/inferathon-migration-agent", "GitHub stars", "https://github.com/owner/inferathon-migration-agent"),
-  badge("npm/v/twinport?label=npm", "npm version", "#get-started"),
+  badge("badge/node-22%2B-417346", "Node runtime", "#get-started"),
   badge("badge/license-MIT-bb9cff", "MIT license", "LICENSE"),
   badge("badge/tests-120%20passing-2E7D32", "Tests", "CONTRIBUTING.md"),
 ];

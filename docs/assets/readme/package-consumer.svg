@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="280" viewBox="0 0 1000 280">
+<rect x="0" y="0" width="1000" height="280" rx="9" fill="#171c30"/>
+<text x="42" y="52" font-family="Arial,sans-serif" font-size="32" fill="#fff" font-weight="700">The function passed. Could the package be used?</text>
+<text x="42" y="85" font-family="Arial,sans-serif" font-size="19" fill="#b4bed4" font-weight="500">escape-html   /   CommonJS consumer pilot</text>
+<text x="42" y="132" font-family="Arial,sans-serif" font-size="24" fill="#eff2fd" font-weight="500">Recorded function cases</text>
+<rect x="360" y="114" width="405" height="20" rx="9" fill="#354055"/>
+<rect x="360" y="114" width="405" height="20" rx="9" fill="#89baff"/>
+<text x="807" y="132" font-family="Arial,sans-serif" font-size="24" fill="#eff2fd" font-weight="500">135 / 135</text>
+<text x="42" y="185" font-family="Arial,sans-serif" font-size="24" fill="#eff2fd" font-weight="500">Installed package</text>
+<rect x="360" y="167" width="405" height="20" rx="9" fill="#354055"/>
+<rect x="360" y="167" width="67.5" height="20" rx="9" fill="#ffb592"/>
+<text x="807" y="185" font-family="Arial,sans-serif" font-size="24" fill="#eff2fd" font-weight="500">2 / 12</text>
+<text x="42" y="238" font-family="Arial,sans-serif" font-size="24" fill="#eff2fd" font-weight="500">After the export repair</text>
+<rect x="360" y="220" width="405" height="20" rx="9" fill="#354055"/>
+<rect x="360" y="220" width="405" height="20" rx="9" fill="#74dfbb"/>
+<text x="807" y="238" font-family="Arial,sans-serif" font-size="24" fill="#eff2fd" font-weight="500">12 / 12</text>
+</svg>
