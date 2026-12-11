@@ -53,6 +53,26 @@ The persistent store is [examples/date-fns-isvalid/rewa.rl](examples/date-fns-is
 
 ## Setup and run
 
+### Connect a coding agent
+
+From PowerShell with Node.js 22+ and your agent CLI installed, run **one** command for your host. The agent starts the MCP server through npx using the prebuilt npm tarball from this GitHub release. No clone or global npm installation is needed.
+
+**Codex**
+
+```powershell
+codex.cmd mcp add rewa -- cmd.exe /d /c npx --yes --package=https://github.com/ducvuathuduc/twinport/releases/download/rewa-relate-2026/rewa-agent-a1fd30d.tgz rewa-mcp
+```
+
+**Claude Code** (run inside your project)
+
+```powershell
+claude.cmd mcp add --scope local rewa -- cmd.exe /d /c npx --yes --package=https://github.com/ducvuathuduc/twinport/releases/download/rewa-relate-2026/rewa-agent-a1fd30d.tgz rewa-mcp
+```
+
+Open a new agent session and ask: **“Use REWA’s list_pairs tool and show the supported migration pairs.”** The server exposes nine parity tools. Write approval is off by default. The contract and Relate graph walkthrough below uses the CLI.
+
+### Reproduce the judge walkthrough
+
 [Open the illustrated quickstart](https://rewa-judge.twinport.pages.dev/) · [Watch the 65-second walkthrough](https://github.com/ducvuathuduc/twinport/releases/download/rewa-relate-2026/rewa-judge.mp4) or run the checks yourself.
 
 You need [Node.js](https://nodejs.org/) 22 or later, Git, and Go 1.23 or later on your `PATH` (or set `GO_BIN`). No API key and no model call. In PowerShell 7, run the following line from a folder that does not already contain a directory named `rewa`:
