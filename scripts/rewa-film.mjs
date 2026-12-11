@@ -199,226 +199,298 @@ ${script}
 const src = (text) => `<div class="src" style="left:110px; top:990px;">${esc(text)}</div>`;
 const compress = (n) => `step ${n} of run ${runId}: ${(facts.ms[n - 1] / 1000).toFixed(1)} s, shown compressed`;
 
-// Shot timing (seconds) from the brief.
+// --- Facts the recut needs beyond the walkthrough checks ------------------------
+const legacyGroups = JSON.parse(readFileSync(`${RUN}/legacy/groups.json`, "utf8"));
+const e21 = need(
+  Object.values(legacyGroups)
+    .filter((g) => g.obligation === "ISVALID-RANGE-001")
+    .flatMap((g) => g.cases)
+    .find((c) => c.case[0].t === "float" && c.case[0].v === "1e21"),
+  "the 1e21 case of the legacy RANGE group",
+);
+if (e21.source.value.v !== false || e21.target.value.v !== true) die("the 1e21 case no longer reads TypeScript false, Go true");
+const lr = ob(legacy, "ISVALID-RANGE-001");
+const cr = ob(corrected, "ISVALID-RANGE-001");
+const cy = ob(corrected, "ISVALID-YEAR1-001");
+const sr = ob(scoped, "ISVALID-RANGE-001");
+const sy = ob(scoped, "ISVALID-YEAR1-001");
+const dirty = sh("git", ["status", "--porcelain", "--untracked-files=no", "--", "src", "examples", "scripts", "package.json"]).stdout.trim();
+if (dirty !== "") die(`the capture must come from committed code; uncommitted changes:\n${dirty}`);
+const RELEASE_URL = "github.com/ducvuathuduc/twinport/tree/feat/rewa-release";
+Object.assign(facts, {
+  e21: { input: "1e21", source: String(e21.source.value.v), target: String(e21.target.value.v), group: Object.keys(legacyGroups)[0] },
+  legacyRangeDiffer: `${lr.failed} of ${lr.cases}`,
+  correctedRangeOf: `${cr.passed} of ${cr.cases}`,
+  correctedYearOf: `${cy.passed} of ${cy.cases}`,
+  scopedRangeOf: `${sr.passed} of ${sr.cases}`,
+  scopedYearOf: `${sy.passed} of ${sy.cases}`,
+  receiptPath: `runs/${runId}/fixed-scoped/receipt.json`,
+});
+for (const [k, want] of [["correctedRangeOf", "118 of 118"], ["correctedYearOf", "26 of 27"], ["scopedRangeOf", "118 of 118"], ["scopedYearOf", "27 of 27"], ["legacyRangeDiffer", "10 of 118"]]) {
+  if (facts[k] !== want) die(`${k} is ${facts[k]}, the film expects ${want}`);
+}
+
+// --- Evidence bundle: what a judge needs to trace the cut back -----------------
+const BUNDLE = `docs/evidence/rewa/film-run/${runId}`;
+rmSync("docs/evidence/rewa/film-run", { recursive: true, force: true });
+mkdirSync(BUNDLE, { recursive: true });
+const scrub = (s) => s.split(process.cwd()).join(".").split(process.cwd().replace(/\\/g, "/")).join(".").split(home).join("~").split(home.replace(/\\/g, "/")).join("~");
+for (const s of manifest.steps) writeFileSync(join(BUNDLE, s.stdout.split("/").pop()), scrub(readFileSync(s.stdout, "utf8")));
+for (const id of ["legacy", "corrected", "corrected-replay", "fixed-scoped", "fixed-full"]) {
+  mkdirSync(join(BUNDLE, id), { recursive: true });
+  for (const f of ["check.json", "receipt.json"]) writeFileSync(join(BUNDLE, id, f), scrub(readFileSync(`${RUN}/${id}/${f}`, "utf8")));
+}
+writeFileSync(join(BUNDLE, "legacy", "groups.json"), scrub(readFileSync(`${RUN}/legacy/groups.json`, "utf8")));
+const bundleManifest = { ...manifest, bundle: BUNDLE, note: "stdout files are copied next to this manifest; home and checkout paths are replaced by ~ and ." };
+bundleManifest.steps = manifest.steps.map((s) => ({ ...s, stdout: `${BUNDLE}/${s.stdout.split("/").pop()}`, argv: s.argv.map(scrub) }));
+writeFileSync(join(BUNDLE, "manifest.json"), `${scrub(JSON.stringify(bundleManifest, null, 2))}\n`);
+
+// --- Scenes ----------------------------------------------------------------------
+const CSS2 = `
+    .node { position: absolute; padding: 18px 30px; border-radius: 18px; background: #fff; border: 4px solid #111018; font: 700 46px "JetBrains Mono", monospace; white-space: nowrap; }
+    .rail { position: absolute; height: 5px; background: #111018; transform-origin: 0 50%; }
+    .rlabel { position: absolute; font: 600 28px "JetBrains Mono", monospace; color: #6d4bd8; white-space: nowrap; }
+    .hdot { position: absolute; width: 12px; height: 12px; border-radius: 50%; background: #111018; }
+    .foot { position: absolute; left: 110px; top: 1000px; font: 500 20px "JetBrains Mono", monospace; color: #8c899a; white-space: nowrap; }
+    .row { position: absolute; left: 0; width: 1600px; height: 104px; display: flex; align-items: center; padding: 0 40px; gap: 36px; border-top: 2px solid #e4e2ec; font: 600 34px "JetBrains Mono", monospace; }
+    .row .id { width: 470px; } .row .tr { width: 380px; color: #6b6878; font-size: 28px; } .row .fr { width: 330px; font-weight: 800; }
+    .sw { position: absolute; }`;
+
 const SHOTS = [
   { id: "hook", start: 0, dur: 7, caption: "The Go port passed its own tests. What did the caller lose?", step: null },
-  { id: "store", start: 7, dur: 15, caption: "Start at format. Follow the call to isValid.", step: 1 },
-  { id: "answers", start: 22, dur: 16, caption: "One timestamp. Two answers.", step: 2 },
-  { id: "traces", start: 38, dur: 17, caption: "118 of 118 matched. This valid date still failed.", step: 3 },
-  { id: "repair", start: 55, dur: 15, caption: "The unit passes both traces. The caller’s exception still needs a test.", step: 6 },
-  { id: "expire", start: 70, dur: 13, caption: "Change the candidate. The old receipt expires.", step: 8 },
-  { id: "end", start: 83, dur: 7, caption: "Open the store. Replay the evidence.", step: 1 },
+  { id: "graph", start: 7, dur: 15, caption: "Start at format. Follow the call to isValid.", step: 1 },
+  { id: "table", start: 22, dur: 33, caption: null, step: 2 },
+  { id: "caller", start: 55, dur: 28, caption: null, step: 6 },
+  { id: "end", start: 83, dur: 7, caption: "Open the store. Replay the evidence.", step: null },
 ];
+const CAPTIONS = [
+  [0.6, 6.7, SHOTS[0].caption],
+  [7.6, 21.7, SHOTS[1].caption],
+  [22.6, 37.6, "One timestamp. Two answers."],
+  [38.4, 54.7, "118 of 118 matched. This valid date still failed."],
+  [55.6, 69.7, "The unit passes both traces. The caller’s exception still needs a test."],
+  [70.4, 82.7, "Change the candidate. The old receipt expires."],
+  [83.6, 89.7, SHOTS[4].caption],
+];
+const foot = (text) => `<div class="foot">${esc(text)}</div>`;
+const stepFoot = (n, extra = "") => foot(`step ${n} of run ${runId} · ${(facts.ms[n - 1] / 1000).toFixed(1)} s real, held for reading${extra}`);
 
-// Shot 1: dots resolve into the 5/5 line; the last dot becomes the caller node.
+// 00–07: halftone dots resolve into the real 5/5 line; one dot becomes the caller.
 {
   const dots = [];
-  for (let r = 0; r < 9; r++) for (let c = 0; c < 23; c++) dots.push(`<div class="dot" id="hook-d${r * 23 + c}" style="left:${300 + c * 60}px; top:${250 + r * 60}px;"></div>`);
+  for (let r = 0; r < 11; r++) for (let c = 0; c < 27; c++) {
+    const x = 180 + c * 60;
+    const y = 180 + r * 52;
+    const d = Math.hypot(x - 960, y - 470) / 900;
+    dots.push(`<div class="hdot" id="hd${r * 27 + c}" style="left:${x}px; top:${y}px; transform: scale(${(1.3 - d).toFixed(2)});"></div>`);
+  }
   writeFileSync(
     join(FILM, "compositions/hook.html"),
     scene(
       "hook",
       7,
-      `    .dot { position: absolute; width: 14px; height: 14px; border-radius: 50%; background: #111018; }
-    #hook-line { position: absolute; left: 0; width: ${W}px; top: 420px; text-align: center; font: 700 64px "JetBrains Mono", monospace; opacity: 0; }
-    #hook-node { position: absolute; left: 953px; top: 640px; width: 14px; height: 14px; border-radius: 50%; background: #6d4bd8; opacity: 0; }`,
-      `${dots.join("\n      ")}
-      <div id="hook-line">${esc(facts.hookLine)}</div>
-      <div id="hook-node"></div>
-      <div class="label" style="left:110px; top:90px;">a Go port of date-fns isValid</div>
-      ${src(facts.hookSource)}`,
-      `      tl.fromTo(".dot", { opacity: 0.9, scale: 1 }, { opacity: 0, scale: 0.2, duration: 1.4, ease: "power2.in", stagger: { each: 0.004, from: "center" } }, 0.3);
-      tl.fromTo("#hook-line", { opacity: 0, filter: "blur(10px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.6, ease: "power3.out" }, 1.4);
-      tl.fromTo("#hook-node", { opacity: 0, scale: 1 }, { opacity: 1, scale: 1, duration: 0.3 }, 4.6);
-      tl.to("#hook-node", { scale: 6, duration: 1.2, ease: "power3.inOut" }, 5.6);
-      tl.to("#hook-line", { opacity: 0, duration: 0.5 }, 6.2);`,
+      `${CSS2}
+    #h-line { position: absolute; left: 0; width: ${W}px; top: 420px; text-align: center; font: 700 72px "JetBrains Mono", monospace; opacity: 0; }
+    #h-who { position: absolute; left: 0; width: ${W}px; top: 530px; text-align: center; font: 600 30px "Inter", sans-serif; color: #6b6878; opacity: 0; }
+    #h-seed { position: absolute; left: 948px; top: 528px; width: 24px; height: 24px; border-radius: 50%; background: #6d4bd8; opacity: 0; }`,
+      `${dots.join("")}
+      <div id="h-line">${esc(facts.hookLine)}</div>
+      <div id="h-who">a Go port of date-fns isValid · Twinport run run-mxendsfx-d594f5</div>
+      <div id="h-seed"></div>
+      ${foot("docs/demo-recording/isvalid.cast line 10 (2026-12-09)")}`,
+      `      tl.fromTo(".hdot", { opacity: 1 }, { opacity: 0, scale: 0.1, duration: 1.2, ease: "power2.in", stagger: { each: 0.003, from: "center" } }, 0.4);
+      tl.fromTo("#h-line", { opacity: 0, letterSpacing: "0.2em" }, { opacity: 1, letterSpacing: "0em", duration: 0.9, ease: "power3.out" }, 1.2);
+      tl.fromTo("#h-who", { opacity: 0 }, { opacity: 1, duration: 0.4 }, 2.2);
+      tl.to(["#h-line", "#h-who"], { opacity: 0, duration: 0.5 }, 5.6);
+      tl.fromTo("#h-seed", { opacity: 0, scale: 0.4 }, { opacity: 1, scale: 1, duration: 0.4, ease: "back.out(2)" }, 5.4);
+      tl.to("#h-seed", { y: -48, scale: 2.4, duration: 0.9, ease: "power3.inOut" }, 6.0);`,
     ),
   );
 }
 
-// Shot 2: the store opened in a fresh process, caller -> callsite -> trace.
-{
-  const lines = [`$ node dist/rewa-cli.js graph next --caller format`, ...out(1).trimEnd().split("\n").slice(0, 7)];
-  const cls = (l) => (l.startsWith("$") ? "cmd" : /failed/.test(l) ? "bad" : /incomplete/.test(l) ? "warn" : /passed/.test(l) ? "ok" : "");
-  const n = lines.flatMap((l) => wrap(l, 74)).length;
-  const termHtml = lines
-    .flatMap((l) => wrap(l, 74))
-    .map((l, i) => `<div id="store-l${i}" class="tl ${cls(l)}">${esc(l) || "&nbsp;"}</div>`)
-    .join("");
-  writeFileSync(
-    join(FILM, "compositions/store.html"),
-    scene(
-      "store",
-      15,
-      `    #store-term { left: 80px; top: 120px; width: 1120px; height: 800px; font-size: 19px; }
-    .node { position: absolute; padding: 14px 22px; border-radius: 14px; font: 700 26px "JetBrains Mono", monospace; background: #ffffff; border: 3px solid #111018; opacity: 0; }
-    .edge { position: absolute; background: #6d4bd8; height: 4px; transform-origin: 0 50%; }
-    .elabel { position: absolute; font: 600 19px "JetBrains Mono", monospace; color: #6d4bd8; opacity: 0; }`,
-      `<div class="label" style="left:80px; top:60px;">a fresh process opens examples/date-fns-isvalid/rewa.rl read-only</div>
-      <div id="store-term" class="term">
-        ${termHtml}
-      </div>
-      <div id="n-format" class="node" style="left:1290px; top:200px;">format</div>
-      <div id="e1" class="edge" style="left:1400px; top:270px; width:4px; height:150px; background:#6d4bd8;"></div>
-      <div id="l1" class="elabel" style="left:1420px; top:320px;">CALLS · static<br/>${esc(facts.callsite.replace("pkgs/core/src/", ""))}</div>
-      <div id="n-isvalid" class="node" style="left:1290px; top:430px;">isValid</div>
-      <div id="e2" class="edge" style="left:1400px; top:500px; width:4px; height:130px;"></div>
-      <div id="l2" class="elabel" style="left:1420px; top:540px;">COVERS · FOUND</div>
-      <div id="n-witness" class="node" style="left:1250px; top:640px; border-color:#b8186a; color:#b8186a; font-size:22px;">${esc(facts.next1)}<br/>${esc(facts.yearInput)}</div>
-      <div id="n-caller" class="node" style="left:1250px; top:760px; border-color:#8a5300; color:#8a5300; font-size:22px;">${esc(facts.next2)}</div>
-      <div class="src" style="left:1250px; top:860px; width:620px; white-space:normal;">${esc(facts.evidence)}</div>
-      ${src(compress(1))}`,
-      `      ${`for (var i = 0; i < ${n}; i++) tl.fromTo("#store-l" + i, { opacity: 0 }, { opacity: 1, duration: 0.01 }, (i === 0 ? 0.4 : 1.6 + i * 0.22));`}
-      tl.fromTo("#n-format", { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.4, ease: "expo.out" }, 0.6);
-      tl.fromTo("#e1", { scaleY: 0 }, { scaleY: 1, duration: 0.8, ease: "power2.inOut", transformOrigin: "50% 0%" }, 3.2);
-      tl.fromTo("#l1", { opacity: 0 }, { opacity: 1, duration: 0.3 }, 3.6);
-      tl.fromTo("#n-isvalid", { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.4, ease: "expo.out" }, 4.0);
-      tl.fromTo("#e2", { scaleY: 0 }, { scaleY: 1, duration: 0.8, ease: "power2.inOut", transformOrigin: "50% 0%" }, 6.0);
-      tl.fromTo("#l2", { opacity: 0 }, { opacity: 1, duration: 0.3 }, 6.4);
-      tl.fromTo("#n-witness", { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.4, ease: "expo.out" }, 6.8);
-      tl.fromTo("#n-caller", { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.4, ease: "expo.out" }, 9.0);`,
-    ),
-  );
-}
-
-// Shot 3: one input, two answers, exit 1.
+// 07–22: the graph, large; push in on the call site; one next action.
 writeFileSync(
-  join(FILM, "compositions/answers.html"),
+  join(FILM, "compositions/graph.html"),
   scene(
-    "answers",
-    16,
-    `    #a-cmd { position: absolute; left: 110px; top: 120px; font: 600 26px "JetBrains Mono", monospace; color: #6d4bd8; opacity: 0; }
-    #a-input { position: absolute; left: 0; width: ${W}px; top: 260px; text-align: center; font: 700 44px "JetBrains Mono", monospace; opacity: 0; }
-    .field { position: absolute; top: 380px; width: 700px; height: 340px; }
-    .fname { font: 600 30px "Inter", sans-serif; color: #6b6878; margin: 40px 0 0 48px; }
-    .fval { font: 900 150px/1 "Inter", sans-serif; letter-spacing: -0.04em; margin: 40px 0 0 44px; }
-    #a-exit { position: absolute; left: 0; width: ${W}px; top: 790px; text-align: center; font: 800 52px "JetBrains Mono", monospace; color: #b8186a; opacity: 0; }
-    #a-ob { position: absolute; left: 0; width: ${W}px; top: 880px; text-align: center; opacity: 0; }`,
-    `<div id="a-cmd">$ rewa check … --candidate examples/date-fns-isvalid/ports/legacy</div>
-      <div id="a-input">${esc(facts.legacyInput)}</div>
-      <div id="a-src" class="field card" style="left:200px;"><div class="fname">TypeScript, the original</div><div class="fval">${esc(facts.legacyExpected)}</div></div>
-      <div id="a-tgt" class="field card" style="left:1020px; border-color:#f3a6cd;"><div class="fname">Go, the port</div><div class="fval" style="color:#b8186a;">${esc(facts.legacyActual)}</div></div>
-      <div id="a-exit">exit ${facts.exits[1]}</div>
-      <div id="a-ob"><span class="chip fail">ISVALID-RANGE-001 failed · ${esc(facts.legacyRange)} cases on range.trace</span></div>
-      ${src(compress(2))}`,
-    `      tl.fromTo("#a-cmd", { opacity: 0 }, { opacity: 1, duration: 0.3 }, 0.3);
-      tl.fromTo("#a-input", { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.5, ease: "expo.out" }, 1.6);
-      tl.fromTo("#a-src", { opacity: 0, x: -40 }, { opacity: 1, x: 0, duration: 0.6, ease: "expo.out" }, 3.0);
-      tl.fromTo("#a-tgt", { opacity: 0, x: 40 }, { opacity: 1, x: 0, duration: 0.6, ease: "expo.out" }, 4.4);
-      tl.fromTo("#a-exit", { opacity: 0, scale: 0.9 }, { opacity: 1, scale: 1, duration: 0.4, ease: "back.out(2)" }, 7.0);
-      tl.fromTo("#a-ob", { opacity: 0 }, { opacity: 1, duration: 0.4 }, 8.6);`,
-  ),
-);
-
-// Shot 4: the same candidate on the original and the expanded trace.
-writeFileSync(
-  join(FILM, "compositions/traces.html"),
-  scene(
-    "traces",
-    17,
-    `    #t-cmd { position: absolute; left: 110px; top: 120px; font: 600 26px "JetBrains Mono", monospace; color: #6d4bd8; opacity: 0; }
-    #t-frame { left: 160px; top: 220px; width: 1600px; height: 600px; }
-    .row { position: absolute; left: 40px; width: 1520px; height: 150px; border-bottom: 2px solid #e4e2ec; display: flex; align-items: center; gap: 40px; font: 600 34px "JetBrains Mono", monospace; opacity: 0; }
-    .row .n { width: 520px; } .row .f { width: 240px; font-weight: 800; }
-    #t-zoom { position: absolute; left: 160px; top: 850px; width: 1600px; text-align: center; font: 700 34px "JetBrains Mono", monospace; color: #b8186a; opacity: 0; }`,
-    `<div id="t-cmd">$ rewa check … --candidate examples/date-fns-isvalid/ports/corrected</div>
-      <div id="t-frame" class="card">
-        <div id="t-r1" class="row" style="top:40px;"><span class="n">ISVALID-RANGE-001<br/><span style="font-size:24px;color:#6b6878;">range.trace</span></span><span class="f">${esc(facts.correctedRange)}</span><span class="chip pass">${esc(facts.correctedRangeStatus)}</span></div>
-        <div id="t-r2" class="row" style="top:220px;"><span class="n">ISVALID-YEAR1-001<br/><span style="font-size:24px;color:#6b6878;">year-0001.trace</span></span><span class="f">${esc(facts.correctedYear)}</span><span class="chip fail">${esc(facts.correctedYearStatus)}</span></div>
-        <div id="t-r3" class="row" style="top:400px; border-bottom:none;"><span class="n" style="width:1500px;">${esc(facts.yearInput)}  expected ${esc(facts.yearExpected)}  actual ${esc(facts.yearActual)}</span></div>
-      </div>
-      <div id="t-zoom">the two traces overlap · the year 0001 row is line 6 of ${esc(facts.yearLine.split(":")[0])}</div>
-      ${src(compress(3))}`,
-    `      tl.fromTo("#t-cmd", { opacity: 0 }, { opacity: 1, duration: 0.3 }, 0.3);
-      tl.fromTo("#t-r1", { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.4 }, 1.4);
-      tl.fromTo("#t-r2", { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.4 }, 4.6);
-      tl.fromTo("#t-r3", { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.4 }, 7.6);
-      tl.to("#t-r3", { color: "#b8186a", duration: 0.3 }, 8.4);
-      tl.fromTo("#t-zoom", { opacity: 0 }, { opacity: 1, duration: 0.4 }, 10.5);`,
-  ),
-);
-
-// Shot 5: the repair, two scopes.
-writeFileSync(
-  join(FILM, "compositions/repair.html"),
-  scene(
-    "repair",
+    "graph",
     15,
-    `    .scope { position: absolute; left: 160px; width: 1600px; height: 250px; opacity: 0; }
-    .sh { font: 600 26px "Inter", sans-serif; color: #6b6878; margin: 30px 0 0 44px; }
-    .sb { font: 700 34px "JetBrains Mono", monospace; margin: 22px 0 0 44px; }
-    #r-note { position: absolute; left: 160px; top: 140px; font: 600 26px "Inter", sans-serif; color: #6b6878; opacity: 0; }`,
-    `<div id="r-note">ports/fixed-year1: the corrected port with its IsZero guard removed by hand (Dev evidence, not an agent fix)</div>
-      <div id="r-s1" class="scope card" style="top:230px;"><div class="sh">scope: ${esc(facts.scopedScope)}</div><div class="sb">range.trace ${esc(facts.scopedRange)} · year-0001.trace ${esc(facts.scopedYear)}  <span class="chip pass">${esc(facts.scopedStatus)} · exit ${facts.exits[4]}</span></div></div>
-      <div id="r-s2" class="scope card" style="top:530px; border-color:#f5d48f;"><div class="sh">scope: the whole Contract</div><div class="sb">FORMAT-THROW-001 ${esc(facts.formatReason)}  <span class="chip inc">${esc(facts.fullStatus)} · exit ${facts.exits[5]}</span></div></div>
-      ${src(compress(6))}`,
-    `      tl.fromTo("#r-note", { opacity: 0 }, { opacity: 1, duration: 0.3 }, 0.3);
-      tl.fromTo("#r-s1", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.5, ease: "expo.out" }, 1.6);
-      tl.fromTo("#r-s2", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.5, ease: "expo.out" }, 6.0);`,
+    `${CSS2}
+    #g-cam { position: absolute; inset: 0; transform-origin: 700px 430px; }
+    #g-q { position: absolute; left: 110px; top: 110px; font: 600 30px "JetBrains Mono", monospace; color: #6d4bd8; }
+    #g-next { position: absolute; left: 160px; top: 640px; width: 1600px; padding: 30px 40px; border-radius: 20px; border: 4px solid #b8186a; background: #fff5fa; }
+    #g-next .k { font: 700 26px "Inter", sans-serif; color: #b8186a; text-transform: uppercase; letter-spacing: 0.04em; }
+    #g-next .v { font: 700 40px "JetBrains Mono", monospace; margin-top: 12px; }
+    #g-next .s { font: 500 26px "JetBrains Mono", monospace; color: #6b6878; margin-top: 10px; }`,
+    `<div id="g-q">$ rewa graph next --caller format   · examples/date-fns-isvalid/rewa.rl, read-only</div>
+      <div id="g-cam">
+        <div id="g-format" class="node" style="left:160px; top:380px;">format</div>
+        <div id="g-r1" class="rail" style="left:420px; top:428px; width:560px;"></div>
+        <div id="g-l1" class="rlabel" style="left:440px; top:350px;">CALLS · static</div>
+        <div id="g-l1b" class="rlabel" style="left:440px; top:456px; color:#111018; font-weight:800;">${esc(facts.callsite.replace("pkgs/core/src/", ""))}</div>
+        <div id="g-isvalid" class="node" style="left:990px; top:380px;">isValid</div>
+        <div id="g-r2" class="rail" style="left:1290px; top:428px; width:150px;"></div>
+        <div id="g-ob" class="node" style="left:1450px; top:384px; font-size:30px; border-color:#b8186a; color:#b8186a;">YEAR1 failed</div>
+      </div>
+      <div id="g-next">
+        <div class="k">next: replay this witness</div>
+        <div class="v">${esc(facts.next1.split(" ")[0])} · input ${esc(facts.yearInput)}</div>
+        <div class="s">${esc(facts.evidence)} · ${esc(facts.yearLine)} · on ports/corrected</div>
+      </div>
+      ${stepFoot(1)}`,
+    `      tl.fromTo("#g-format", { opacity: 0, scale: 0.3 }, { opacity: 1, scale: 1, duration: 0.6, ease: "back.out(1.6)" }, 0.1);
+      tl.fromTo("#g-r1", { scaleX: 0 }, { scaleX: 1, duration: 1.0, ease: "power2.inOut" }, 1.4);
+      tl.fromTo(["#g-l1", "#g-l1b"], { opacity: 0 }, { opacity: 1, duration: 0.3 }, 2.2);
+      tl.fromTo("#g-isvalid", { opacity: 0, x: -30 }, { opacity: 1, x: 0, duration: 0.5, ease: "expo.out" }, 2.4);
+      tl.fromTo("#g-cam", { scale: 1 }, { scale: 1.45, duration: 1.4, ease: "power3.inOut" }, 3.6);
+      tl.to("#g-l1b", { color: "#6d4bd8", duration: 0.3 }, 4.6);
+      tl.to("#g-cam", { scale: 1, duration: 1.2, ease: "power3.inOut" }, 7.0);
+      tl.fromTo("#g-r2", { scaleX: 0 }, { scaleX: 1, duration: 0.6, ease: "power2.inOut" }, 8.0);
+      tl.fromTo("#g-ob", { opacity: 0, x: -20 }, { opacity: 1, x: 0, duration: 0.4 }, 8.5);
+      tl.fromTo("#g-next", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.6, ease: "expo.out" }, 9.6);
+      tl.fromTo("#g-cam", { y: 0 }, { y: -10, duration: 5, ease: "sine.inOut" }, 10);`,
   ),
 );
 
-// Shot 6: one byte, exit 4.
-{
-  const lines = out(8).trimEnd().split("\n");
-  const n = lines.flatMap((l) => wrap(l, 96)).length;
-  writeFileSync(
-    join(FILM, "compositions/expire.html"),
-    scene(
-      "expire",
-      13,
-      `    #x-edit { position: absolute; left: 110px; top: 130px; font: 700 34px "JetBrains Mono", monospace; opacity: 0; }
-    #x-term { left: 110px; top: 260px; width: 1700px; height: 420px; font-size: 24px; }
-    #x-exit { position: absolute; left: 0; width: ${W}px; top: 760px; text-align: center; font: 900 110px/1 "Inter", sans-serif; color: #b8186a; opacity: 0; }`,
-      `<div id="x-edit">edit: append one byte to a scratch copy of isvalid.go</div>
-      <div id="x-term" class="term">
-        <div id="x-cmd" class="tl cmd">$ rewa verify --receipt …/fixed-scoped/receipt.json --contract … --candidate …/scratch-candidate</div>${term("x", lines, 0, 0, (l) => (/INVALID/.test(l) ? "bad" : ""))}
+// 22–55: one stable frame. Source/target cards and trace rows; the candidate changes once.
+writeFileSync(
+  join(FILM, "compositions/table.html"),
+  scene(
+    "table",
+    33,
+    `${CSS2}
+    #t-frame { position: absolute; left: 160px; top: 110px; width: 1600px; height: 770px; transform-origin: 50% 40%; }
+    #t-cand { position: absolute; left: 0; top: 0; font: 600 30px "JetBrains Mono", monospace; color: #6d4bd8; }
+    .inp { position: absolute; left: 0; top: 70px; width: 1600px; text-align: center; font: 700 52px "JetBrains Mono", monospace; }
+    .side { position: absolute; top: 160px; width: 760px; height: 250px; border-radius: 20px; background: #f6f5f9; border: 3px solid #e4e2ec; }
+    .side .n { font: 600 30px "Inter", sans-serif; color: #6b6878; margin: 28px 0 0 40px; }
+    .side .v { font: 900 120px/1 "Inter", sans-serif; letter-spacing: -0.04em; margin: 18px 0 0 36px; }
+    #t-rows { position: absolute; left: 0; top: 450px; width: 1600px; }
+    #t-exit { position: absolute; right: 0; top: 0; font: 800 40px "JetBrains Mono", monospace; color: #b8186a; }`,
+    `<div id="t-frame">
+        <div id="t-cand"><span id="t-c1">candidate ports/legacy</span><span id="t-c2" style="position:absolute; left:0; opacity:0; white-space:nowrap;">candidate ports/corrected</span></div>
+        <div id="t-exit">exit ${facts.exits[1]}</div>
+        <div id="t-i1" class="inp">float 1e21</div>
+        <div id="t-i2" class="inp" style="opacity:0;">${esc(facts.yearInput)}</div>
+        <div class="side" style="left:0;"><div class="n">TypeScript, the original</div><div class="v"><span id="t-s1">${esc(facts.e21.source)}</span><span id="t-s2" class="sw" style="opacity:0;">${esc(facts.yearExpected)}</span></div></div>
+        <div class="side" style="left:840px; border-color:#f3a6cd;"><div class="n">Go, the port</div><div class="v" style="color:#b8186a;"><span id="t-g1">${esc(facts.e21.target)}</span><span id="t-g2" class="sw" style="opacity:0;">${esc(facts.yearActual)}</span></div></div>
+        <div id="t-rows">
+          <div id="t-r1" class="row" style="top:0;"><span class="id">ISVALID-RANGE-001</span><span class="tr">range.trace</span><span class="fr"><span id="t-r1a">${esc(facts.legacyRangeDiffer)} differ</span><span id="t-r1b" class="sw" style="opacity:0;">${esc(facts.correctedRangeOf)} match</span></span><span id="t-r1c" class="chip fail">failed</span><span id="t-r1d" class="chip pass" style="opacity:0; margin-left:-150px;">passed</span></div>
+          <div id="t-r2" class="row" style="top:104px; opacity:0;"><span class="id">ISVALID-YEAR1-001</span><span class="tr">year-0001.trace</span><span class="fr">${esc(facts.correctedYearOf)} match</span><span class="chip fail">failed</span></div>
+          <div id="t-r3" class="row" style="top:208px; opacity:0; border-bottom:2px solid #e4e2ec; color:#6b6878; font-size:26px;">the two traces share 4 fixture inputs; year-0001.trace adds 0001-01-01T00:00:00Z</div>
+        </div>
       </div>
-      <div id="x-exit">exit ${facts.exits[7]}</div>
-      ${src(compress(8))}`,
-      `      tl.fromTo("#x-edit", { opacity: 0 }, { opacity: 1, duration: 0.3 }, 0.3);
-      tl.fromTo("#x-cmd", { opacity: 0 }, { opacity: 1, duration: 0.01 }, 2.2);
-      ${reveal("x", n, 3.4, 0.5)}
-      tl.fromTo("#x-exit", { opacity: 0, scale: 0.9 }, { opacity: 1, scale: 1, duration: 0.4, ease: "back.out(2)" }, 6.2);`,
-    ),
-  );
-}
+      <div id="t-foot1">${stepFoot(2, " · witness 1e21 from the ISVALID-RANGE-001 group")}</div>
+      <div id="t-foot2" style="opacity:0;">${stepFoot(3)}</div>`,
+    `      tl.fromTo("#t-frame", { opacity: 0 }, { opacity: 1, duration: 0.4 }, 0);
+      tl.fromTo("#t-i1", { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.5, ease: "expo.out" }, 0.8);
+      tl.fromTo("#t-s1", { opacity: 0 }, { opacity: 1, duration: 0.3 }, 2.2);
+      tl.fromTo("#t-g1", { opacity: 0 }, { opacity: 1, duration: 0.3 }, 3.4);
+      tl.fromTo("#t-exit", { opacity: 0, scale: 0.8 }, { opacity: 1, scale: 1, duration: 0.35, ease: "back.out(2)" }, 5.2);
+      tl.fromTo("#t-r1", { opacity: 0 }, { opacity: 1, duration: 0.4 }, 6.4);
+      tl.fromTo("#t-frame", { scale: 1 }, { scale: 1.03, duration: 8, ease: "sine.inOut" }, 6.8);
+      // the candidate changes; the frame stays
+      tl.to(["#t-c1", "#t-exit", "#t-i1", "#t-s1", "#t-g1", "#t-r1a", "#t-r1c", "#t-foot1"], { opacity: 0, duration: 0.35 }, 15.0);
+      tl.to("#t-frame", { scale: 1, duration: 0.8, ease: "power2.inOut" }, 15.0);
+      tl.fromTo(["#t-c2", "#t-foot2"], { opacity: 0 }, { opacity: 1, duration: 0.35 }, 15.4);
+      tl.fromTo(["#t-r1b", "#t-r1d"], { opacity: 0 }, { opacity: 1, duration: 0.4 }, 16.4);
+      tl.fromTo("#t-r2", { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.5, ease: "expo.out" }, 19.4);
+      tl.fromTo("#t-i2", { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.5, ease: "expo.out" }, 21.6);
+      tl.fromTo("#t-s2", { opacity: 0 }, { opacity: 1, duration: 0.3 }, 22.8);
+      tl.fromTo("#t-g2", { opacity: 0 }, { opacity: 1, duration: 0.3 }, 23.8);
+      tl.fromTo("#t-r3", { opacity: 0 }, { opacity: 1, duration: 0.4 }, 25.6);
+      tl.fromTo("#t-frame", { scale: 1 }, { scale: 1.04, duration: 7, ease: "sine.inOut" }, 25.8);`,
+  ),
+);
 
-// Shot 7: pull back, the quickstart, the mark.
+// 55–83: the unit rows pass, the caller row takes the frame; then one byte expires the same receipt.
+writeFileSync(
+  join(FILM, "compositions/caller.html"),
+  scene(
+    "caller",
+    28,
+    `${CSS2}
+    #k-cam { position: absolute; inset: 0; transform-origin: 960px 520px; }
+    #k-cand { position: absolute; left: 160px; top: 110px; font: 600 28px "JetBrains Mono", monospace; color: #6d4bd8; }
+    #k-rows { position: absolute; left: 160px; top: 190px; width: 1600px; }
+    #k-fmt { position: absolute; left: 160px; top: 430px; width: 1600px; padding: 30px 40px; border-radius: 20px; border: 4px solid #e0a43a; background: #fffaf0; }
+    #k-fmt .h { font: 800 44px "JetBrains Mono", monospace; color: #8a5300; }
+    #k-fmt .b { font: 500 30px "Inter", sans-serif; margin-top: 14px; color: #3d3a4a; }
+    #k-scope { position: absolute; left: 160px; top: 700px; font: 600 28px "Inter", sans-serif; }
+    #k-rec { position: absolute; left: 160px; top: 160px; width: 1600px; padding: 28px 40px; border-radius: 20px; background: #16151c; color: #ece9f3; font: 600 30px/1.5 "JetBrains Mono", monospace; opacity: 0; }
+    #k-rec .d { color: #8c899a; }
+    #k-edit { position: absolute; left: 160px; top: 430px; font: 700 36px "JetBrains Mono", monospace; opacity: 0; }
+    #k-cmp { position: absolute; left: 160px; top: 510px; font: 600 32px/1.6 "JetBrains Mono", monospace; opacity: 0; }
+    #k-exit { position: absolute; left: 160px; top: 680px; font: 900 110px/1 "Inter", sans-serif; color: #b8186a; opacity: 0; }`,
+    `<div id="k-cam">
+        <div id="k-cand">candidate ports/fixed-year1 · hand edit: the IsZero guard removed</div>
+        <div id="k-rows">
+          <div id="k-r1" class="row" style="top:0;"><span class="id">ISVALID-RANGE-001</span><span class="tr">range.trace</span><span class="fr">${esc(facts.scopedRangeOf)} match</span><span class="chip pass">passed</span></div>
+          <div id="k-r2" class="row" style="top:104px; border-bottom:2px solid #e4e2ec;"><span class="id">ISVALID-YEAR1-001</span><span class="tr">year-0001.trace</span><span class="fr">${esc(facts.scopedYearOf)} match</span><span class="chip pass">passed</span></div>
+        </div>
+        <div id="k-fmt"><div class="h">FORMAT-THROW-001 · caller format · ${esc(facts.fullStatus)}</div><div class="b">format throws RangeError("Invalid time value") when isValid is false (format/index.ts:370). No trace records that yet: ${esc(facts.formatReason)}.</div></div>
+        <div id="k-scope"><span class="chip pass">unit scope: ${esc(facts.scopedStatus)} · exit ${facts.exits[4]}</span>&nbsp;&nbsp;<span class="chip inc">whole Contract: ${esc(facts.fullStatus)} · exit ${facts.exits[5]}</span></div>
+      </div>
+      <div id="k-rec">receipt ${esc(facts.receiptPath)}<br/><span class="d">unit scope · candidateSha256</span> ${esc(facts.shaReceipt.slice(0, 16))}…</div>
+      <div id="k-edit">scratch copy of isvalid.go: append one byte</div>
+      <div id="k-cmp">$ rewa verify --receipt …/fixed-scoped/receipt.json<br/>now&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<b>${esc(facts.shaNow.slice(0, 16))}…</b><br/>receipt <b style="color:#b8186a;">${esc(facts.shaReceipt.slice(0, 16))}…</b></div>
+      <div id="k-exit">${esc(facts.verify8)} · exit ${facts.exits[7]}</div>
+      <div id="k-foot1">${stepFoot(6, " · steps 5 and 6")}</div>
+      <div id="k-foot2" style="opacity:0;">${stepFoot(8, " · same receipt as step 5")}</div>`,
+    `      tl.fromTo("#k-cand", { opacity: 0 }, { opacity: 1, duration: 0.3 }, 0.1);
+      tl.fromTo("#k-r1", { opacity: 0, x: -20 }, { opacity: 1, x: 0, duration: 0.4 }, 0.9);
+      tl.fromTo("#k-r2", { opacity: 0, x: -20 }, { opacity: 1, x: 0, duration: 0.4 }, 1.7);
+      tl.fromTo("#k-fmt", { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.6, ease: "expo.out" }, 3.4);
+      tl.to("#k-rows", { opacity: 0.35, duration: 0.6 }, 4.4);
+      tl.fromTo("#k-cam", { scale: 1 }, { scale: 1.22, duration: 6.5, ease: "power2.inOut" }, 4.6);
+      tl.fromTo("#k-scope", { opacity: 0 }, { opacity: 1, duration: 0.4 }, 8.6);
+      tl.to("#k-cam", { scale: 0.92, y: 380, opacity: 0, duration: 1.0, ease: "power3.inOut" }, 13.4);
+      tl.to("#k-foot1", { opacity: 0, duration: 0.3 }, 13.6);
+      tl.fromTo("#k-rec", { opacity: 0, y: -20 }, { opacity: 1, y: 0, duration: 0.5, ease: "expo.out" }, 14.2);
+      tl.fromTo("#k-foot2", { opacity: 0 }, { opacity: 1, duration: 0.3 }, 14.4);
+      tl.fromTo("#k-edit", { opacity: 0 }, { opacity: 1, duration: 0.3 }, 15.8);
+      tl.fromTo("#k-cmp", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.5, ease: "expo.out" }, 17.6);
+      tl.fromTo("#k-exit", { opacity: 0, scale: 0.85 }, { opacity: 1, scale: 1, duration: 0.4, ease: "back.out(2)" }, 20.2);
+      tl.fromTo(["#k-rec", "#k-edit", "#k-cmp", "#k-exit"], { y: 0 }, { y: -14, duration: 7, ease: "sine.inOut" }, 20.8);`,
+  ),
+);
+
+// 83–90: the mark, one command, the release link.
 writeFileSync(
   join(FILM, "compositions/end.html"),
   scene(
     "end",
     7,
-    `    #e-mark { position: absolute; left: 860px; top: 170px; width: 200px; height: 200px; image-rendering: pixelated; opacity: 0; }
-    #e-word { position: absolute; left: 0; width: ${W}px; top: 400px; text-align: center; font: 900 96px "Inter", sans-serif; letter-spacing: -0.03em; opacity: 0; }
-    #e-sub { position: absolute; left: 0; width: ${W}px; top: 520px; text-align: center; font: 600 34px "Inter", sans-serif; color: #6b6878; opacity: 0; }
-    #e-cmd { position: absolute; left: 520px; top: 630px; width: 880px; padding: 26px 40px; border-radius: 16px; background: #16151c; color: #ece9f3; font: 700 34px "JetBrains Mono", monospace; opacity: 0; white-space: pre; }`,
+    `${CSS2}
+    #e-mark { position: absolute; left: 870px; top: 140px; width: 180px; height: 180px; image-rendering: pixelated; }
+    #e-word { position: absolute; left: 0; width: ${W}px; top: 350px; text-align: center; font: 900 104px "Inter", sans-serif; letter-spacing: -0.03em; }
+    #e-sub { position: absolute; left: 0; width: ${W}px; top: 478px; text-align: center; font: 600 36px "Inter", sans-serif; color: #6b6878; }
+    #e-cmd { position: absolute; left: 610px; top: 580px; width: 700px; padding: 24px 40px; border-radius: 16px; background: #16151c; color: #ece9f3; font: 700 40px "JetBrains Mono", monospace; text-align: center; }
+    #e-url { position: absolute; left: 0; width: ${W}px; top: 720px; text-align: center; font: 600 34px "JetBrains Mono", monospace; color: #6d4bd8; }`,
     `<img id="e-mark" src="assets/brand/rewa-mark.png" alt="REWA mark" />
       <div id="e-word">REWA</div>
       <div id="e-sub">Rewrite Anything</div>
-      <div id="e-cmd">npm ci
-npm run rewa:demo</div>
-      ${src(`release ${head.slice(0, 12)} · run ${runId}`)}`,
-    `      tl.fromTo("#e-mark", { opacity: 0, scale: 0.85 }, { opacity: 1, scale: 1, duration: 0.6, ease: "power3.out" }, 0.3);
-      tl.fromTo("#e-word", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.5, ease: "expo.out" }, 0.9);
-      tl.fromTo("#e-sub", { opacity: 0 }, { opacity: 1, duration: 0.4 }, 1.4);
-      tl.fromTo("#e-cmd", { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.5, ease: "expo.out" }, 2.2);`,
+      <div id="e-cmd">npm run rewa:demo</div>
+      <div id="e-url">${esc(RELEASE_URL)}</div>
+      ${foot(`captured from commit ${head.slice(0, 12)} · run ${runId}`)}`,
+    `      tl.fromTo("#e-mark", { opacity: 0, scale: 0.8 }, { opacity: 1, scale: 1, duration: 0.6, ease: "power3.out" }, 0.2);
+      tl.fromTo("#e-word", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.5, ease: "expo.out" }, 0.7);
+      tl.fromTo("#e-sub", { opacity: 0 }, { opacity: 1, duration: 0.4 }, 1.1);
+      tl.fromTo("#e-cmd", { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.5, ease: "expo.out" }, 1.7);
+      tl.fromTo("#e-url", { opacity: 0 }, { opacity: 1, duration: 0.4 }, 2.4);`,
   ),
 );
 
-// Root: scene hosts, burned-in captions, audio.
+// Root: scene hosts, captions, audio. Audio sits under the hook, the graph and the
+// close; dense evidence plays over clicks and accents only.
 const vtt = (t) => {
   const ms = Math.round(t * 1000);
   const p = (n, w = 2) => String(n).padStart(w, "0");
   return `${p(Math.floor(ms / 3600000))}:${p(Math.floor(ms / 60000) % 60)}:${p(Math.floor(ms / 1000) % 60)}.${p(ms % 1000, 3)}`;
 };
-const capStart = (s) => s.start + 0.6;
-const capEnd = (s) => s.start + s.dur - 0.3;
 const sfx = [
-  ["click", 7.4, 0.08], ["click", 10.2, 0.08], ["click", 13.0, 0.08], ["click", 22.3, 0.08], ["accent", 29.0, 0.9],
-  ["click", 38.3, 0.08], ["accent", 42.6, 0.9], ["click", 55.3, 0.08], ["resolve", 56.6, 1.4], ["click", 61.0, 0.08],
-  ["click", 70.3, 0.08], ["accent", 76.2, 0.9], ["resolve", 83.3, 1.4],
+  ["click", 7.1, 0.08], ["click", 8.4, 0.08], ["click", 9.4, 0.08], ["click", 16.6, 0.08], ["resolve", 16.6, 1.4],
+  ["click", 22.8, 0.08], ["accent", 27.2, 0.9], ["click", 37.4, 0.08], ["accent", 41.4, 0.9],
+  ["click", 55.9, 0.08], ["resolve", 56.7, 1.4], ["click", 58.4, 0.08], ["click", 69.2, 0.08], ["accent", 75.2, 0.9], ["resolve", 83.2, 1.4],
 ];
 const index = `<!doctype html>
 <html lang="en">
@@ -431,8 +503,8 @@ const index = `<!doctype html>
       html, body { margin: 0; width: ${W}px; height: ${H}px; overflow: hidden; background: #ffffff; }
       #root { position: absolute; inset: 0; }
       #ground { position: absolute; inset: 0; background: #ffffff; }
-      .cap { position: absolute; left: 192px; width: 1536px; top: 930px; text-align: center; font: 700 40px/1.25 "Inter", sans-serif; color: #111018; }
-      .cap span { background: rgba(255, 255, 255, 0.94); padding: 6px 18px; border-radius: 10px; }
+      .cap { position: absolute; left: 192px; width: 1536px; top: 892px; text-align: center; font: 700 42px/1.25 "Inter", sans-serif; color: #111018; }
+      .cap span { background: rgba(255, 255, 255, 0.96); padding: 6px 18px; border-radius: 10px; }
     </style>
   </head>
   <body>
@@ -441,11 +513,11 @@ const index = `<!doctype html>
       <div id="ground"></div>
 ${SHOTS.map((s) => `      <div id="${s.id}" data-composition-id="${s.id}" data-composition-src="compositions/${s.id}.html" data-start="${s.start}" data-duration="${s.dur}" data-track-index="1" data-track-kind="graphics" data-width="${W}" data-height="${H}"></div>`).join("\n")}
       <div id="captions" data-track-kind="captions">
-${SHOTS.map((s, i) => `        <div id="cap-${i + 1}" class="clip cap" data-start="${capStart(s).toFixed(2)}" data-duration="${(capEnd(s) - capStart(s)).toFixed(2)}" data-track-index="2"><span>${esc(s.caption)}</span></div>`).join("\n")}
+${CAPTIONS.map(([a, b, text], i) => `        <div id="cap-${i + 1}" class="clip cap" data-start="${a}" data-duration="${(b - a).toFixed(2)}" data-track-index="2"><span>${esc(text)}</span></div>`).join("\n")}
       </div>
       <audio id="pad-a" class="clip" data-start="0" data-duration="22" data-track-index="10" data-volume="0.9" src="assets/audio/pad.wav"></audio>
       <audio id="pad-b" class="clip" data-start="83" data-duration="7" data-track-index="10" data-volume="0.9" src="assets/audio/pad-end.wav"></audio>
-${sfx.map(([f, t, d], i) => `      <audio id="sfx-${i + 1}" class="clip" data-start="${t}" data-duration="${d}" data-track-index="11" data-volume="0.8" src="assets/audio/${f}.wav"></audio>`).join("\n")}
+${sfx.map(([f, t, d], i) => `      <audio id="sfx-${i + 1}" class="clip" data-start="${t}" data-duration="${d}" data-track-index="${11 + (i % 2)}" data-volume="0.8" src="assets/audio/${f}.wav"></audio>`).join("\n")}
     </div>
     <script>
       window.__timelines = window.__timelines || {};
@@ -455,51 +527,71 @@ ${sfx.map(([f, t, d], i) => `      <audio id="sfx-${i + 1}" class="clip" data-st
 </html>
 `;
 writeFileSync(join(FILM, "index.html"), index);
-writeFileSync(join(FILM, "captions.vtt"), `WEBVTT\n\n${SHOTS.map((s, i) => `${i + 1}\n${vtt(capStart(s))} --> ${vtt(capEnd(s))}\n${s.caption}\n`).join("\n")}`);
+writeFileSync(join(FILM, "captions.vtt"), `WEBVTT\n\n${CAPTIONS.map(([a, b, text], i) => `${i + 1}\n${vtt(a)} --> ${vtt(b)}\n${text}\n`).join("\n")}`);
 writeFileSync(
   join(FILM, "CREDITS.md"),
-  `# REWA film credits\n\nPictures, motion and type: generated by \`scripts/rewa-film.mjs\` from the captured output of \`scripts/rewa-demo.mjs\` (run \`${runId}\`, commit \`${head}\`). The hook line comes from the recorded cast \`docs/demo-recording/isvalid.cast\` (Twinport run \`run-mxendsfx-d594f5\`, 2026-12-09).\n\nAudio: original, synthesized with FFmpeg \`aevalsrc\` sine expressions in the same script. No third-party samples or music.\n\nFonts: Inter and JetBrains Mono as bundled by HyperFrames (SIL Open Font License 1.1). Animation: GSAP 3.15.0 loaded from jsDelivr at render time.\n\nTools: ${Object.entries(tools).map(([k, val]) => `${k} \`${val}\``).join(", ")}.\n`,
+  `# REWA film credits\n\nPictures, motion and type: generated by \`scripts/rewa-film.mjs\` from the captured output of \`scripts/rewa-demo.mjs\` (run \`${runId}\`, commit \`${head}\`). The captured stdout, check results and receipts are in \`${BUNDLE}/\`. The opening line comes from the recorded cast \`docs/demo-recording/isvalid.cast\` (Twinport run \`run-mxendsfx-d594f5\`, 2026-12-09). The halftone dots, graph, cards and layout are original to this project; the reference pages named in the implementation brief informed pacing and hierarchy only.\n\nAudio: original, synthesized with FFmpeg \`aevalsrc\` sine expressions in the same script, then loudness-normalized with FFmpeg \`loudnorm\`. No third-party samples or music.\n\nFonts: Inter and JetBrains Mono as bundled by HyperFrames (SIL Open Font License 1.1). Animation: GSAP 3.15.0 loaded from jsDelivr at render time. The REWA mark is \`docs/assets/readme/logo.png\` from this repository.\n\nTools: ${Object.entries(tools).map(([k, val]) => `${k} \`${val}\``).join(", ")}.\n`,
 );
 const filmManifest = {
   schema: "rewa.film-manifest/1",
   run: runId,
   commit: head,
-  walkthroughManifest: `${RUN}/manifest.json`,
+  evidenceBundle: `${BUNDLE}/manifest.json`,
   tools,
   durationSeconds: DURATION,
-  shots: SHOTS.map((s) => ({ ...s, runStep: s.step, stepArgv: s.step === null ? null : manifest.steps[s.step - 1].argv, stepExit: s.step === null ? null : manifest.steps[s.step - 1].exit, stepMs: s.step === null ? null : manifest.steps[s.step - 1].ms, stepStdoutSha256: s.step === null ? null : manifest.steps[s.step - 1].stdoutSha256 })),
+  captions: CAPTIONS.map(([start, end, text]) => ({ start, end, text })),
+  shots: SHOTS.map((s) => ({ id: s.id, start: s.start, dur: s.dur, runStep: s.step, stepExit: s.step === null ? null : manifest.steps[s.step - 1].exit, stepStdoutSha256: s.step === null ? null : manifest.steps[s.step - 1].stdoutSha256 })),
   facts,
-  timeCompression: "Each check took 3 to 11 s; shots hold their output for reading and say so on screen.",
+  timeCompression: "Each check took 0.5 to 25 s; shots hold their output for reading and say so on screen.",
 };
-writeFileSync(join(FILM, "film-manifest.json"), `${JSON.stringify(filmManifest, null, 2)}\n`);
+writeFileSync(join(FILM, "film-manifest.json"), `${scrub(JSON.stringify(filmManifest, null, 2))}\n`);
 console.log(`wrote ${FILM} from ${RUN}`);
 
 const lint = sh(npx, ["--yes", HF, "check", "--json"], { cwd: FILM });
 writeFileSync(join(FILM, "check.json"), lint.stdout);
-console.log(`hyperframes check exit ${lint.status}`);
+let lintSummary = {};
+try {
+  const j = JSON.parse(lint.stdout);
+  lintSummary = { lint: j.lint?.errorCount, layout: j.layout?.errorCount, runtime: j.runtime?.errorCount, layoutFindings: (j.layout?.findings ?? []).filter((f) => f.severity === "error").map((f) => `${f.code} ${f.selector} @${f.time}`) };
+} catch {
+  lintSummary = { parse: "failed" };
+}
+console.log("hyperframes check:", lintSummary);
 if (noRender) process.exit(0);
 
-// --- 4. Render -----------------------------------------------------------------
+// --- 4. Render, then normalize loudness ------------------------------------------
+const raw = join(FILM, "renders", "rewa-film.raw.mp4");
 const mp4 = join(FILM, "renders", "rewa-film.mp4");
-const r = sh(npx, ["--yes", HF, "render", "--output", "renders/rewa-film.mp4", "--fps", String(FPS), "--quality", "delivery", "--quiet"], { cwd: FILM, stdio: "inherit" });
-if (r.status !== 0 || !existsSync(mp4)) die(`render exited ${r.status}`);
+const r = sh(npx, ["--yes", HF, "render", "--output", "renders/rewa-film.raw.mp4", "--fps", String(FPS), "--quality", "delivery", "--quiet"], { cwd: FILM, stdio: "inherit" });
+if (r.status !== 0 || !existsSync(raw)) die(`render exited ${r.status}`);
+const ln = sh("ffmpeg", ["-y", "-loglevel", "error", "-i", raw, "-c:v", "copy", "-af", "loudnorm=I=-16:TP=-1.5:LRA=11", "-ar", "48000", "-c:a", "aac", "-b:a", "192k", mp4]);
+if (ln.status !== 0) die(`loudnorm: ${ln.stderr}`);
+rmSync(raw);
 
-// --- 5. Verify -------------------------------------------------------------------
+// --- 5. Verify ----------------------------------------------------------------
 const probe = JSON.parse(sh("ffprobe", ["-v", "error", "-show_streams", "-show_format", "-of", "json", mp4]).stdout);
 const vs = probe.streams.find((s) => s.codec_type === "video");
 const as = probe.streams.filter((s) => s.codec_type === "audio");
 const dur = Number(probe.format.duration);
+const eb = sh("ffmpeg", ["-hide_banner", "-nostats", "-i", mp4, "-af", "ebur128=peak=true", "-f", "null", "-"]).stderr;
+const lufs = Number(/I:\s+(-?[\d.]+) LUFS/.exec(eb.slice(eb.lastIndexOf("Summary")))?.[1]);
+const peak = Number(/Peak:\s+(-?[\d.]+) dBFS/.exec(eb.slice(eb.lastIndexOf("Summary")))?.[1]);
 const checks = {
   duration: Math.abs(dur - DURATION) < 0.6,
   resolution: vs.width === W && vs.height === H,
   fps: vs.r_frame_rate === `${FPS}/1`,
-  audio: as.length === 1,
+  audio: as.length === 1 && as[0].channels === 2,
+  loudness: Math.abs(lufs + 16) <= 1.5 && peak <= -1,
 };
-console.log("verify:", { duration: dur, size: `${vs.width}x${vs.height}`, fps: vs.r_frame_rate, audioStreams: as.length, ...checks });
+console.log("verify:", { duration: dur, size: `${vs.width}x${vs.height}`, fps: vs.r_frame_rate, audioStreams: as.length, lufs, peak, ...checks });
 if (!Object.values(checks).every(Boolean)) die("the rendered MP4 failed a media check");
-const frames = SHOTS.map((s) => s.start + s.dur * 0.75);
-for (const [i, t] of frames.entries()) sh("ffmpeg", ["-y", "-loglevel", "error", "-ss", String(t), "-i", mp4, "-frames:v", "1", "-vf", "scale=640:-1", join(FILM, "renders", `frame-${i + 1}.png`)]);
-sh("ffmpeg", ["-y", "-loglevel", "error", "-i", join(FILM, "renders", "frame-%d.png"), "-vf", "tile=4x2:padding=8:color=white", "-frames:v", "1", join(FILM, "renders", "storyboard.png")]);
+const frames = [3.5, 9, 12.5, 18, 27, 34, 46, 52, 62, 68, 76, 81, 87];
+for (const [i, t] of frames.entries()) sh("ffmpeg", ["-y", "-loglevel", "error", "-ss", String(t), "-i", mp4, "-frames:v", "1", "-vf", "scale=640:-1", join(FILM, "renders", `frame-${String(i + 1).padStart(2, "0")}.png`)]);
+sh("ffmpeg", ["-y", "-loglevel", "error", "-i", join(FILM, "renders", "frame-%02d.png"), "-vf", "tile=4x4:padding=8:color=white", "-frames:v", "1", join(FILM, "renders", "storyboard.png")]);
 sh("ffmpeg", ["-y", "-loglevel", "error", "-i", mp4, "-an", "-c:v", "copy", join(FILM, "renders", "rewa-film-muted.mp4")]);
-writeFileSync(join(FILM, "renders", "verify.json"), `${JSON.stringify({ file: mp4, sha256: sha(readFileSync(mp4)), duration: dur, width: vs.width, height: vs.height, fps: vs.r_frame_rate, audioStreams: as.length, frames }, null, 2)}\n`);
+sh("ffmpeg", ["-y", "-loglevel", "error", "-i", mp4, "-vf", "scale=1280:720", "-frames:v", "1", "-ss", "46", join(FILM, "renders", "check-720p.png")]);
+writeFileSync(
+  join(FILM, "renders", "verify.json"),
+  `${JSON.stringify({ file: "demo/rewa-film/renders/rewa-film.mp4", sha256: sha(readFileSync(mp4)), bytes: readFileSync(mp4).length, capturedCommit: head, run: runId, duration: dur, width: vs.width, height: vs.height, fps: vs.r_frame_rate, frames: Number(vs.nb_frames), audioStreams: as.length, audioChannels: as[0].channels, integratedLufs: lufs, truePeakDbfs: peak, storyboardTimes: frames }, null, 2)}\n`,
+);
 console.log(`done: ${mp4}, storyboard ${join(FILM, "renders", "storyboard.png")}`);

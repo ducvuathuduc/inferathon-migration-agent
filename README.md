@@ -141,7 +141,7 @@ Codex ran 12<!--@benchmark.toolkit.total.n--> held-out functions once alone and 
 
 1. **A contract names what must not change.** Each required behavior gets an ID, the inputs it covers and the trace its expected answers come from. A behavior without a trace stays `incomplete`, never `passed`.
 2. **Your agent writes the rewrite.** REWA never generates the code in this mode.
-3. **REWA checks the candidate.** It replays each trace on the candidate, sorts every difference into a wrong answer, a call it could not make, a type tag or an error mapping, and returns one case per group with its replay command.
+3. **REWA checks the candidate.** It replays each trace on the candidate, sorts every difference into a wrong answer, a call it could not make, a type tag or an error mapping, and returns one case per group with its replay command. A type difference is excused only when the numbers are equal and the policy hides the tag, and a contract whose exclusions cover every input is `incomplete`. Both were false passes before `0155971`; [two CLI regression tests](tests/rewa/false-pass.regression.test.ts) keep them out.
 4. **Your CI accepts only a verified receipt.** `rewa verify` recomputes every digest from its own inputs and reruns the required checks before it returns 0, so a receipt from an edited or older candidate exits 4.
 
 ## How REWA uses Relate
