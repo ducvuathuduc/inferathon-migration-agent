@@ -64,21 +64,21 @@ With Node.js 22+ and your agent CLI installed, run **one** command for your host
 **Codex**
 
 ```bash
-codex mcp add rewa -- npx --yes --package=https://github.com/ducvuathuduc/twinport/releases/download/rewa-relate-2026/rewa-agent-a1fd30d.tgz rewa-mcp
+codex mcp add rewa -- npx --yes --package=https://github.com/ducvuathuduc/twinport/releases/download/rewa-relate-2026/rewa-agent-4b39780.tgz rewa-mcp
 ```
 
 ```powershell
-codex.cmd mcp add rewa -- cmd.exe /d /c npx --yes --package=https://github.com/ducvuathuduc/twinport/releases/download/rewa-relate-2026/rewa-agent-a1fd30d.tgz rewa-mcp
+codex.cmd mcp add rewa -- cmd.exe /d /c npx --yes --package=https://github.com/ducvuathuduc/twinport/releases/download/rewa-relate-2026/rewa-agent-4b39780.tgz rewa-mcp
 ```
 
 **Claude Code** (run inside your project)
 
 ```bash
-claude mcp add --scope local rewa -- npx --yes --package=https://github.com/ducvuathuduc/twinport/releases/download/rewa-relate-2026/rewa-agent-a1fd30d.tgz rewa-mcp
+claude mcp add --scope local rewa -- npx --yes --package=https://github.com/ducvuathuduc/twinport/releases/download/rewa-relate-2026/rewa-agent-4b39780.tgz rewa-mcp
 ```
 
 ```powershell
-claude.cmd mcp add --scope local rewa -- cmd.exe /d /c npx --yes --package=https://github.com/ducvuathuduc/twinport/releases/download/rewa-relate-2026/rewa-agent-a1fd30d.tgz rewa-mcp
+claude.cmd mcp add --scope local rewa -- cmd.exe /d /c npx --yes --package=https://github.com/ducvuathuduc/twinport/releases/download/rewa-relate-2026/rewa-agent-4b39780.tgz rewa-mcp
 ```
 
 Open a new agent session and ask: **“Use REWA’s list_pairs tool and show the supported migration pairs.”** The server exposes nine parity tools. Write approval is off by default. The contract and Relate graph walkthrough below uses the CLI.
