@@ -18,13 +18,13 @@
 //      required check on the sealed Candidate itself: 0, 1 or 3 from the rerun.
 
 import { existsSync, readFileSync } from "node:fs";
-import { join, resolve } from "node:path";
+import { dirname, join, resolve } from "node:path";
 import { z } from "zod";
 import { ToolchainMissingError } from "../adapters/registry.js";
 import type { DefaultRegistry } from "../adapters/index.js";
 import { readGitCommit } from "../mcp/tools.js";
 import { Sandbox } from "../engine/sandbox.js";
-import { RECEIPT_SCHEMA, REWA_VERSION, runCheck, type Receipt } from "./check.js";
+import { RECEIPT_SCHEMA, REWA_VERSION, RUN_PREFIX, runCheck, type Receipt } from "./check.js";
 import { type Contract, contractPair, policyDigest } from "./contract.js";
 import { DEFAULT_CANDIDATE_EXCLUDES, candidateDigest, displayPath, fileSha256 } from "./digest.js";
 import { type Status, contractStatus } from "./status.js";
@@ -155,7 +155,7 @@ export async function runVerify(o: VerifyOptions): Promise<VerifyResult> {
     diff(`source.files[${f}]`, actual, r.source.files[f] ?? "missing");
   }
   for (const [f, sha] of Object.entries(r.evidence)) {
-    const abs = resolve(root, f);
+    const abs = f.startsWith(RUN_PREFIX) ? resolve(dirname(o.receiptPath), f.slice(RUN_PREFIX.length)) : resolve(root, f);
     diff(`evidence[${f}]`, existsSync(abs) ? fileSha256(abs) : "missing", sha);
   }
   for (const ob of contract.obligations) {

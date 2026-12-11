@@ -29,6 +29,8 @@ import { type ObligationFacts, type Reason, type Status, contractStatus, obligat
 export const CHECK_SCHEMA = "rewa.check/1";
 export const RECEIPT_SCHEMA = "rewa.receipt/1";
 export const REWA_VERSION = "0.2.0";
+/** Receipt evidence keys with this prefix are relative to the Receipt's own directory; other keys are relative to the repository root. */
+export const RUN_PREFIX = "run:";
 /** The Twinport engine commit REWA reuses (design 11.7). */
 export const TWINPORT_ENGINE = "af24bfb";
 
@@ -275,7 +277,7 @@ export async function runCheck(o: CheckOptions): Promise<CheckOutcome> {
     }
     const traceBytes = readFileSync(tracePath);
     const traceSha = fileSha256(tracePath);
-    evidence[rel(root, tracePath)] = traceSha;
+    evidence[ob.oracle.path] = traceSha;
     files.push(tracePath);
     if (traceSha !== ob.oracle.sha256) {
       finish({ stopped: "oracle" }, { detail: `Oracle ${ob.oracle.path} sha256 is ${traceSha}, the Contract pins ${ob.oracle.sha256}` });
@@ -345,7 +347,7 @@ export async function runCheck(o: CheckOptions): Promise<CheckOutcome> {
     copyFileSync(r.files.reportJson, reportCopy);
     files.push(r.files.reportJson);
     const reportInfo = { file: rel(root, reportCopy), sha256: fileSha256(reportCopy) };
-    evidence[reportInfo.file] = reportInfo.sha256;
+    evidence[`${RUN_PREFIX}reports/${ob.id}.parity.json`] = reportInfo.sha256;
     if (report.verdict === "trace tampered") {
       finish({ stopped: "oracle" }, { detail: report.reason, trace: traceInfo, report: reportInfo });
       continue;

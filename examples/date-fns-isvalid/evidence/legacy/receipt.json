@@ -1,7 +1,7 @@
 {
   "schema": "rewa.receipt/1",
   "status": "failed",
-  "createdAt": "2026-12-11T05:32:37.496Z",
+  "createdAt": "2026-12-11T05:55:27.462Z",
   "scope": [
     "ISVALID-RANGE-001",
     "ISVALID-YEAR1-001",
@@ -40,9 +40,9 @@
   },
   "evidence": {
     "examples/date-fns-isvalid/range.trace": "bd01e4f2080b2089916cfb68cfda4ee0956663401ec50fabb1238a28414f55ee",
-    "examples/date-fns-isvalid/evidence/legacy/reports/ISVALID-RANGE-001.parity.json": "986f824680bf8c29feea17a210676386ff92b3c644542d8c0e97d1856147a7d8",
+    "run:reports/ISVALID-RANGE-001.parity.json": "986f824680bf8c29feea17a210676386ff92b3c644542d8c0e97d1856147a7d8",
     "examples/date-fns-isvalid/year-0001.trace": "2598a0ae83d041c36742562a1036d0f58459031d0d88ea0400c5ff0fac28de28",
-    "examples/date-fns-isvalid/evidence/legacy/reports/ISVALID-YEAR1-001.parity.json": "09b448e0c86c6abee374ca9bff2f1e484828216939685087d14fc8d2ebb88752"
+    "run:reports/ISVALID-YEAR1-001.parity.json": "09b448e0c86c6abee374ca9bff2f1e484828216939685087d14fc8d2ebb88752"
   },
   "obligations": {
     "ISVALID-RANGE-001": "failed",
