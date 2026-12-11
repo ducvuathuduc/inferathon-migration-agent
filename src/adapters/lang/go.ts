@@ -448,7 +448,7 @@ export function createGoTargetAdapter(opts: GoTargetOptions): GoTargetAdapter {
       writeFileSync(join(runnerDir, "main.go"), renderRunnerTemplate(template, runnerFields(scan, opts.errorMap)));
       const goWork = join(dir, "go.work");
       writeFileSync(goWork, `go ${goVersion}\n\nuse (\n\t./runner\n\t${goPath(portDir)}\n\t${goPath(harnessDir)}\n)\n`);
-      const exe = join(dir, process.platform === "win32" ? "runner.exe" : "runner");
+      const exe = join(dir, process.platform === "win32" ? "runner.exe" : "runner.bin");
 
       const env = childEnv({
         toolchainVars: GO_BUILD_ENV_VARS,

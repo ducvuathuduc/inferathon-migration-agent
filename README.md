@@ -39,6 +39,10 @@ Today REWA checks one TypeScript to Go function contract, the date-fns example i
 
 ## How it uses Relate
 
+- **Mode:** single file, embedded in-process through the npm package `@relate/relate` 1.6.0 (no server, no account).
+- **Why this mode:** the store is one small file committed next to the code it describes ([`examples/date-fns-isvalid/rewa.rl`](examples/date-fns-isvalid/rewa.rl), 84 KB), so a judge reopens exactly the reviewed snapshot read-only, and `git diff` shows when the evidence changed. In-memory would vanish when the CLI exits; a directory store adds nothing for one reviewer.
+- **What the graph models:** `SourceUnit` nodes joined by `CALLS` edges (call sites with file and line, current or historical, static or seeded), `Obligation` nodes that `COVERS` a unit, `Port` nodes `CHECKED_BY` a `ParityGate`, and the `Witness` (failing input, expected and actual output, trace line) each gate `FOUND`. `graph next` walks up to three `CALLS` hops from a public caller to every obligation it depends on and ranks what to replay or test first.
+
 REWA opens a **single-file embedded Relate database**. Start with a public caller such as `format`. Follow its call to `isValid`, the Go port, the gate that checked it and the failing input. The graph returns two actions: replay the failing case and test the caller’s exception. The exception stays open until a caller-level oracle exists.
 
 The single file travels with the code, so a judge can reopen exactly the reviewed snapshot, inspect its provenance and run Cypher locally without a database server.
@@ -75,11 +79,21 @@ Open a new agent session and ask: **“Use REWA’s list_pairs tool and show the
 
 [Open the illustrated quickstart](https://rewa-judge.twinport.pages.dev/) · [Watch the 65-second walkthrough](https://github.com/ducvuathuduc/twinport/releases/download/rewa-relate-2026/rewa-judge.mp4) or run the checks yourself.
 
-You need [Node.js](https://nodejs.org/) 22 or later, Git, and Go 1.23 or later on your `PATH` (or set `GO_BIN`). No API key and no model call. In PowerShell 7, run the following line from a folder that does not already contain a directory named `rewa`:
+You need [Node.js](https://nodejs.org/) 22 or later, Git, and Go 1.23 or later on your `PATH` (or set `GO_BIN`). No API key and no model call. Run one line from a folder that does not already contain a directory named `rewa`:
+
+macOS or Linux (bash or zsh):
+
+```bash
+git clone --single-branch --branch feat/rewa-release https://github.com/ducvuathuduc/twinport.git rewa && cd rewa && npm ci && npm run rewa:demo
+```
+
+Windows (PowerShell 7):
 
 ```powershell
 git clone --single-branch --branch feat/rewa-release https://github.com/ducvuathuduc/twinport.git rewa && npm.cmd --prefix ./rewa ci && npm.cmd --prefix ./rewa run rewa:demo
 ```
+
+No Go yet? The demo still runs the Relate part (step 1) and the receipt checks, and tells you which steps it skipped. Install Go with `brew install go` (macOS) or from [go.dev/dl](https://go.dev/dl/) to run all 8 steps.
 
 `npm run rewa:demo` builds the CLI, clones date-fns into `vendor/date-fns` at `a9739fb`, then runs 8 steps as separate processes and checks what they printed. Each step prints its command, the expected and actual exit code and the file it wrote, and the script stops on an unexpected exit. Everything goes to a new `runs/demo-<time>/` folder with a `manifest.json`. From a clean clone of the release commit `394d050` on Windows 11 (Node 22.23.5, Go 1.27.4, warm npm and Go caches, cloned from the local repository), `npm ci` took 6.8 s and the first `rewa:demo`, with the build and the date-fns clone, took 57.7 s. Five more runs took 43.8 to 45.6 s (median 44.8 s). In those, `graph next` took a median 0.42 s and printed 2,480 bytes, the first Witness on the corrected port took 9.7 s, and `verify` took 0.46 s. Every run also passed the script's 12 content checks on the witness, counts, replay, caller gap and stale receipt. [Timing log](docs/evidence/rewa/clean-clone-394d050.json). An earlier run at `e5ff6c3` is in [clean-clone-2026-12-11.json](docs/evidence/rewa/clean-clone-2026-12-11.json).
 
@@ -100,17 +114,17 @@ Exit codes: passed is 0, failed 1, a usage or input error 2, incomplete 3 and an
 
 After the demo has built the CLI and cloned date-fns, every step runs on its own. Try your own candidate by copying a port and editing it:
 
-```powershell
+```bash
 node dist/rewa-cli.js graph next --caller format
 node dist/rewa-cli.js check --contract examples/date-fns-isvalid/rewa.contract.json --candidate examples/date-fns-isvalid/ports/corrected
-Copy-Item -Recurse examples/date-fns-isvalid/ports/corrected my-port
+cp -R examples/date-fns-isvalid/ports/corrected my-port   # PowerShell: Copy-Item -Recurse ...
 node dist/rewa-cli.js check --contract examples/date-fns-isvalid/rewa.contract.json --candidate my-port --only ISVALID-YEAR1-001
 node dist/rewa-cli.js graph next --caller format --candidate my-port
 ```
 
 A candidate the store has not seen gets status `unchecked` for every behavior, with the historical Witnesses of the stored ports proposed for replay. `check --json` prints one `rewa.check/1` document, and `rewa evidence show <evidence-id> --page 2` pages through the cases of a group. A receipt is written next to each check in `runs/<run>/receipt.json`:
 
-```powershell
+```bash
 node dist/rewa-cli.js verify --receipt runs/<run>/receipt.json --contract examples/date-fns-isvalid/rewa.contract.json --candidate my-port
 ```
 
@@ -118,7 +132,7 @@ node dist/rewa-cli.js verify --receipt runs/<run>/receipt.json --contract exampl
 
 [`examples/date-fns-isvalid/rewa.rl`](examples/date-fns-isvalid/rewa.rl) holds the facts behind every answer. `graph next` prints the Cypher it ran with its parameters, and `graph query` runs your own Cypher on a read-only connection:
 
-```powershell
+```bash
 node dist/rewa-cli.js graph next --caller lightFormat
 node dist/rewa-cli.js graph next --caller intlFormat
 node dist/rewa-cli.js graph next --caller formatISO --history
@@ -192,7 +206,7 @@ Codex ran 12<!--@benchmark.toolkit.total.n--> held-out functions once alone and 
 
 The same facts sit in [`rewa.flat.json`](examples/date-fns-isvalid/rewa.flat.json), and `--backend flat` answers every `graph next` from that file. On this example both backends return identical answers, and the earlier research lookup returns the same 612 bytes from both:
 
-```powershell
+```bash
 node dist/rewa-cli.js graph next --caller format --backend flat
 node examples/relate-lookup/relate-smoke.cjs compare examples/relate-lookup/impact.rl
 ```
