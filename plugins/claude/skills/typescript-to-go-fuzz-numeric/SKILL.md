@@ -1,6 +1,6 @@
 ---
 name: typescript-to-go-fuzz-numeric
-description: Fuzz numeric edges of a TypeScript to Go port with Twinport. Runs seeded differential fuzzing on zero, negatives, limits, NaN and rounding cases and fixes the Go port where answers differ. Use after a TypeScript to Go port passes replay.
+description: Fuzz numeric edges of a TypeScript to Go port with REWA. Runs seeded differential fuzzing on zero, negatives, limits, NaN and rounding cases and fixes the Go port where answers differ. Use after a TypeScript to Go port passes replay.
 ---
 
 # Fuzz the numeric edges of a Go port

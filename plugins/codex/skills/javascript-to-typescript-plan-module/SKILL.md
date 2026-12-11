@@ -1,11 +1,11 @@
 ---
 name: javascript-to-typescript-plan-module
-description: Plan a module for a JavaScript to TypeScript port with Twinport. Lists every unit with its signature and the order to port them in. Use when you start porting a JavaScript module to TypeScript and need to pick the first unit.
+description: Plan a module for a JavaScript to TypeScript port with REWA. Lists every unit with its signature and the order to port them in. Use when you start porting a JavaScript module to TypeScript and need to pick the first unit.
 ---
 
 # Plan a JavaScript module for a TypeScript port
 
-Invoke with `$javascript-to-typescript-plan-module` in Codex. This Skill reads code through the Twinport MCP server and changes no file.
+Invoke with `$javascript-to-typescript-plan-module` in Codex. This Skill reads code through the REWA MCP server and changes no file.
 
 ## Steps
 

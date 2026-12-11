@@ -1,6 +1,6 @@
 ---
 name: python-to-typescript-record-behavior
-description: Record behavior of one Python unit before a Python to TypeScript port with Twinport. Captures what the source returns, throws and prints for each input into a trace file. Use before you port a Python unit to TypeScript.
+description: Record behavior of one Python unit before a Python to TypeScript port with REWA. Captures what the source returns, throws and prints for each input into a trace file. Use before you port a Python unit to TypeScript.
 ---
 
 # Record a Python unit before the TypeScript port

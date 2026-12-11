@@ -1,6 +1,6 @@
 ---
 title: Install
-summary: Install Twinport from a local checkout and connect it to Claude Code, Codex, Cursor or an MCP client.
+summary: Install REWA from a local checkout and connect it to Claude Code, Codex, Cursor or an MCP client.
 ---
 
 # Install
@@ -9,7 +9,7 @@ Start with the [CLI setup](#cli), because every agent below finds `twinport-mcp`
 
 ## Claude Code
 
-Add your Twinport clone as a marketplace, then install the plugin. Replace `<repo>` with the path to your clone.
+Add your REWA clone as a marketplace, then install the plugin. Replace `<repo>` with the path to your clone.
 
 The [Claude Code transcript](https://github.com/ducvuathuduc/inferathon-migration-agent/blob/f6ea5af/docs/evidence/install/claude-2026-12-09.txt) verifies the local install. The command block below uses a placeholder, so it is **not run** as shown.
 
@@ -18,13 +18,13 @@ claude plugin marketplace add "<repo>"
 claude plugin install twinport@twinport
 ~~~
 
-Installing from the GitHub marketplace is **not verified**. Open a new Claude Code session and check that the `port` skill and the Twinport MCP tools are listed.
+Installing from the GitHub marketplace is **not verified**. Open a new Claude Code session and check that the `port` skill and the REWA MCP tools are listed.
 
 ## Codex
 
 ### Plugin
 
-Add your Twinport clone as a marketplace, then install the plugin. Replace `<repo>` with the path to your clone.
+Add your REWA clone as a marketplace, then install the plugin. Replace `<repo>` with the path to your clone.
 
 The [Codex plugin transcript](https://github.com/ducvuathuduc/inferathon-migration-agent/blob/f6ea5af/docs/evidence/install/codex-plugin-2026-12-09.txt) verifies the local install. The command block below uses a placeholder, so it is **not run** as shown.
 
@@ -37,7 +37,7 @@ Installing from the GitHub marketplace is **not verified**.
 
 ### Repo-local skills
 
-From your project root, create `.agents/skills` and copy the Twinport skill folders into it. Replace `<repo>` with the path to your Twinport clone.
+From your project root, create `.agents/skills` and copy the REWA skill folders into it. Replace `<repo>` with the path to your REWA clone.
 
 The [Codex repo-local transcript](https://github.com/ducvuathuduc/inferathon-migration-agent/blob/f6ea5af/docs/evidence/install/codex-agents-skills-2026-12-09.txt) verifies this setup. The portable command block below is **not run** as shown.
 
@@ -47,11 +47,11 @@ Copy-Item -Recurse "<repo>/plugins/codex/skills/*" .agents/skills/
 codex mcp add twinport -- twinport-mcp
 ~~~
 
-Then copy the Twinport parity block from `plugins/codex/AGENTS.md` into your own `AGENTS.md`, and keep the rest of your project instructions.
+Then copy the REWA parity block from `plugins/codex/AGENTS.md` into your own `AGENTS.md`, and keep the rest of your project instructions.
 
 ## Cursor
 
-Add the Twinport entry to your project configuration or to your user configuration. If you use SIE, set `SIE_API_KEY` in your environment.
+Add the REWA entry to your project configuration or to your user configuration. If you use SIE, set `SIE_API_KEY` in your environment.
 
 ### Project configuration
 
@@ -98,7 +98,7 @@ To use the server in every project, merge this entry into `~/.cursor/mcp.json`. 
 
 ## MCP
 
-Add Twinport as a stdio server. The [local install transcript](https://github.com/ducvuathuduc/inferathon-migration-agent/blob/f6ea5af/docs/evidence/install/cli-mcp-2026-12-09.txt) records Claude Code connecting to it.
+Add REWA as a stdio server. The [local install transcript](https://github.com/ducvuathuduc/inferathon-migration-agent/blob/f6ea5af/docs/evidence/install/cli-mcp-2026-12-09.txt) records Claude Code connecting to it.
 
 The site's command index marks this command **not run**.
 
@@ -110,7 +110,7 @@ In any other stdio client, set the command to `twinport-mcp` with no arguments. 
 
 ## CLI
 
-In your Twinport clone, build and pack the package, then install the tarball. That puts `twinport` and `twinport-mcp` on your path.
+In your REWA clone, build and pack the package, then install the tarball. That puts `twinport` and `twinport-mcp` on your path.
 
 The global install below is **not run**. The [local package transcript](https://github.com/ducvuathuduc/inferathon-migration-agent/blob/f6ea5af/docs/evidence/install/cli-mcp-2026-12-09.txt) verifies an install into a separate prefix.
 
@@ -121,4 +121,4 @@ npm pack
 npm install -g ./inferathon-migration-agent-0.1.0.tgz
 ~~~
 
-Installing from the npm registry and `npx twinport` are **not verified**.
+Installing the Twinport 0.1.0 package from the npm registry and `npx twinport` are **not verified**.

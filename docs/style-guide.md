@@ -1,6 +1,6 @@
-# Twinport style guide
+# REWA style guide
 
-This guide sets the writing rules for Twinport copy: the README, the Homepage and every Docs_Site page.
+This guide sets the writing rules for REWA copy: the README, the Homepage and every Docs_Site page.
 Follow it whenever you add or change text that a reader sees.
 
 ## Where these rules come from
@@ -18,7 +18,7 @@ The three sites share a few habits, which this guide turns into rules:
 - Instructions speak to the reader and begin with a verb.
 - Limits are stated plainly and in few words.
 
-Crush adds playful asides. Twinport copy keeps the plainer tone of OpenCode and Kilo Code.
+Crush adds playful asides. REWA copy keeps the plainer tone of OpenCode and Kilo Code.
 Keep the patterns and write your own words.
 Do not reuse any stretch of 8 or more words in a row from these sites (Requirement 25.14).
 
@@ -37,7 +37,7 @@ To shorten a long sentence, split it where it says "and", "which" or "so that".
 
 Bad, 31 words:
 
-> When you run the gate command, Twinport will take all of the Cases that were recorded earlier and replay them against your port so that you can see whether anything changed.
+> When you run the gate command, REWA will take all of the Cases that were recorded earlier and replay them against your port so that you can see whether anything changed.
 
 Good, two sentences of 8 and 6 words:
 
@@ -48,7 +48,7 @@ Good, two sentences of 8 and 6 words:
 Write to the reader as "you", in the active voice, with a named actor.
 
 - Start instructions with a verb: run, open, add, set, copy.
-- When you describe what the product does, make Twinport or one of its parts the subject.
+- When you describe what the product does, make REWA or one of its parts the subject.
   The parts are the recorder, the replayer, the fuzzer, the parity gate and the guard.
 - Write component names as plain words in copy ("the parity gate"), not as glossary identifiers.
 - Use "we" only for the project team, for example in the roadmap.
@@ -118,7 +118,7 @@ Errors and exit codes:
 - Quote the error text exactly, in a `text` code block or inline code. Do not paraphrase it.
 - Then say what the error means in one sentence, and what to do in the next.
 - Name an exit code with its meaning: "`twinport gate` exits with code 1 at every verdict other than `parity`."
-- State a limit flatly: "Twinport does not check concurrency parity."
+- State a limit flatly: "REWA does not check concurrency parity."
 
 ## Headings
 
@@ -126,7 +126,7 @@ Write headings in sentence case.
 Capitalise the opening word and proper names only.
 
 - Good: "Install the Cursor plugin". Bad: "Install The Cursor Plugin".
-- Product and tool names keep their own spelling: Twinport, Claude Code, Codex, Cursor, MCP, Go, TypeScript.
+- Product and tool names keep their own spelling: REWA, Claude Code, Codex, Cursor, MCP, Go, TypeScript.
 - A heading names a thing or a task. Skip questions, colons and a closing period.
 - Keep each heading unique within its page, so that its anchor is unique (Requirement 26.2).
 
@@ -134,7 +134,7 @@ Capitalise the opening word and proper names only.
 
 Sound confident, stay concrete, and cut filler.
 
-- Confident: say what happens. Drop "may", "might", "aims to", "tries to" and "helps" when you describe Twinport.
+- Confident: say what happens. Drop "may", "might", "aims to", "tries to" and "helps" when you describe REWA.
 - Concrete: name the mechanism, the command or the number. A number needs an Evidence_Index entry.
 - No filler: cut "simply", "just", "note that", "in order to" and "it is worth mentioning".
 - Keep jokes and asides out of instructions.
@@ -142,11 +142,11 @@ Sound confident, stay concrete, and cut filler.
 
 | Bad | Good |
 | --- | --- |
-| Twinport aims to make your ports a lot safer. | Twinport replays every recorded Case against your port before it lands. |
+| REWA aims to make your ports a lot safer. | REWA replays every recorded Case against your port before it lands. |
 | Simply run the command below and you're good to go! | Run this command from your repository root. |
-| It should be noted that, unfortunately, concurrent code is not currently supported at this time. | Twinport does not check concurrency parity. |
-| Twinport is much faster than porting by hand. | The benchmark table lists wall time for both arms, with N. |
-| A wide range of languages is supported out of the box. | Twinport ships four language pairs. Each one lists its toolchain versions. |
+| It should be noted that, unfortunately, concurrent code is not currently supported at this time. | REWA does not check concurrency parity. |
+| REWA is much faster than porting by hand. | The benchmark table lists wall time for both arms, with N. |
+| A wide range of languages is supported out of the box. | REWA ships four language pairs. Each one lists its toolchain versions. |
 
 ## Claims and banned words
 
@@ -154,7 +154,7 @@ This section restates Requirement 22 in short form. Where the two differ, Requir
 
 - Banned words: `docs/banned-words.txt` lists marketing words that copy never uses, matched case-insensitively as whole words.
   This guide does not repeat them, so it passes the same scan.
-- Restricted claims: words that rank Twinport above others or promise flawless results, and a bare hundred-percent figure.
+- Restricted claims: words that rank REWA above others or promise flawless results, and a bare hundred-percent figure.
   The full list is the Restricted_Claim entry in the spec glossary. Copy uses none of them, except as below.
 - A hundred-percent figure is allowed only beside its count in numerator over denominator form, such as 20/20, with an Evidence_Index entry.
 - A claim of beating published results needs a named public benchmark run with an Evidence_Index entry.
@@ -164,7 +164,7 @@ This section restates Requirement 22 in short form. Where the two differ, Requir
 - Every count, fraction, percentage, cost, token count or duration on the Homepage needs an Evidence_Index entry.
   Dates, version strings and numbers inside code are exempt.
 - The Homepage names no competitor product. A coding agent appears only as an integration target or a benchmark arm.
-- The Homepage shows a benchmark metric only when the Twinport arm matches or beats the baseline arm.
+- The Homepage shows a benchmark metric only when the REWA arm matches or beats the baseline arm.
   It prints both arm values and N, and uses no comparative word about a metric it does not show.
 - The Homepage promise is one sentence of at most 90 characters.
   It says what the parity gate enforces and limits that to recorded and fuzzed Cases.

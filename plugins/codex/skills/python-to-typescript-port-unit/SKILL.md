@@ -1,6 +1,6 @@
 ---
 name: python-to-typescript-port-unit
-description: Port one unit from Python to TypeScript with Twinport. Writes the TypeScript code for one recorded Python unit, replays the trace and finishes at the parity gate. Use when a Python unit has a trace file and needs its TypeScript port.
+description: Port one unit from Python to TypeScript with REWA. Writes the TypeScript code for one recorded Python unit, replays the trace and finishes at the parity gate. Use when a Python unit has a trace file and needs its TypeScript port.
 ---
 
 # Port one Python unit to TypeScript

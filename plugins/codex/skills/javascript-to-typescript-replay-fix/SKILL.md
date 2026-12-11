@@ -1,6 +1,6 @@
 ---
 name: javascript-to-typescript-replay-fix
-description: Replay and fix divergences in a JavaScript to TypeScript port with Twinport. Replays the recorded trace against the TypeScript port and fixes each case whose answer differs. Use when a TypeScript port of a JavaScript unit has divergences.
+description: Replay and fix divergences in a JavaScript to TypeScript port with REWA. Replays the recorded trace against the TypeScript port and fixes each case whose answer differs. Use when a TypeScript port of a JavaScript unit has divergences.
 ---
 
 # Replay a TypeScript port and fix its divergences

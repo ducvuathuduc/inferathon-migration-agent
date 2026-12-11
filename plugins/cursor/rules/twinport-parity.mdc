@@ -1,9 +1,9 @@
 ---
-description: Twinport parity rule. A port lands only at parity gate verdict parity. Record, replay, fuzz and gate commands.
+description: REWA parity rule. A port lands only at parity gate verdict parity. Record, replay, fuzz and gate commands.
 alwaysApply: true
 ---
 
-A port lands only when the Twinport parity gate returns verdict `parity`.
+A port lands only when the REWA parity gate returns verdict `parity`.
 
 ### Record the source behavior
 

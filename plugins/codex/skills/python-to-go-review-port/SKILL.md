@@ -1,6 +1,6 @@
 ---
 name: python-to-go-review-port
-description: Review a port from Python to Go made with Twinport. Checks the parity report, the trace digest, the audit log and the Go code for stubs and case-specific branches. Use before you accept a Go port of a Python unit.
+description: Review a port from Python to Go made with REWA. Checks the parity report, the trace digest, the audit log and the Go code for stubs and case-specific branches. Use before you accept a Go port of a Python unit.
 ---
 
 # Review a Python to Go port

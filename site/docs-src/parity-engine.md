@@ -1,6 +1,6 @@
 ---
 title: Parity engine
-summary: See what Twinport records, compares and requires before a port passes the gate.
+summary: See what REWA records, compares and requires before a port passes the gate.
 ---
 
 # Parity engine
@@ -9,7 +9,7 @@ The parity engine runs your source and your port on the same cases and compares 
 
 ## Scope
 
-Twinport checks single-process, deterministic units only. Any nondeterminism signal sends the unit to the [refuse path](../safety/#refuse-path), which writes no files.
+REWA checks single-process, deterministic units only. Any nondeterminism signal sends the unit to the [refuse path](../safety/#refuse-path), which writes no files.
 
 The engine keeps the refusal report and its audit record in the run directory.
 

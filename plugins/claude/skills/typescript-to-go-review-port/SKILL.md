@@ -1,6 +1,6 @@
 ---
 name: typescript-to-go-review-port
-description: Review a port from TypeScript to Go made with Twinport. Checks the parity report, the trace digest, the audit log and the Go code for stubs and case-specific branches. Use before you accept a Go port of a TypeScript unit.
+description: Review a port from TypeScript to Go made with REWA. Checks the parity report, the trace digest, the audit log and the Go code for stubs and case-specific branches. Use before you accept a Go port of a TypeScript unit.
 ---
 
 # Review a TypeScript to Go port

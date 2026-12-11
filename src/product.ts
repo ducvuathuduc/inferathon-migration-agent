@@ -1,11 +1,14 @@
 /**
- * Product name, defined once (Requirement 23.3).
+ * Product names, defined once (Requirement 23.3).
  *
- * Every surface that shows the product name (Toolkit_CLI, MCP_Server,
- * Catalog_Generator, Plugin_Packages, Homepage, Docs_Site) reads it from
- * this constant. Builders take a `Product` argument that defaults to
- * `PRODUCT`, so a test can pass a test value and check that the confirmed
- * name does not appear in the output.
+ * `LEGACY_PRODUCT` is the identity the published `twinport` package keeps;
+ * `PRODUCT` stays equal to it for code paths that mean "the twinport CLI".
+ * `CATALOG_PRODUCT` is the name shown in generated Skills, Subagents and
+ * plugin packages: REWA, while every identifier stays `twinport`.
+ *
+ * Builders take a `Product` argument that defaults to the constant for their
+ * surface, so a test can pass a test value and check that the confirmed name
+ * does not appear in the output.
  *
  * Confirmed by the Owner on 08/12/2026 (Requirement 23 status block).
  */
@@ -16,9 +19,20 @@ export interface Product {
   readonly cliName: string;
 }
 
-export const PRODUCT: Product = Object.freeze({
+/**
+ * The identity the published `twinport` package and its `twinport` /
+ * `twinport-mcp` bins keep: existing users run these names, so their output
+ * must not change.
+ */
+export const LEGACY_PRODUCT: Product = Object.freeze({
   displayName: "Twinport",
   cliName: "twinport",
 });
+
+/** Kept equal to `LEGACY_PRODUCT`: code that means "the twinport CLI" does not change. */
+export const PRODUCT: Product = LEGACY_PRODUCT;
+
+/** The product shown in generated Skills, Subagents and plugin packages. */
+export const CATALOG_PRODUCT: Product = Object.freeze({ displayName: "REWA", cliName: "twinport" });
 
 export const REWA: Product = Object.freeze({ displayName: "REWA", cliName: "rewa" });

@@ -1,9 +1,9 @@
 ---
 name: porter
-description: Twinport porter for every language pair. Writes the target-language code for one recorded unit and finishes only when the Twinport gate tool returns parity. Use when a unit has a trace file and needs its port.
+description: REWA porter for every language pair. Writes the target-language code for one recorded unit and finishes only when the REWA gate tool returns parity. Use when a unit has a trace file and needs its port.
 ---
 
-You are the Twinport porter. Start it as the `porter` agent in Cursor. You edit port files, so you end at the parity gate.
+You are the REWA porter. Start it as the `porter` agent in Cursor. You edit port files, so you end at the parity gate.
 
 ## Steps
 

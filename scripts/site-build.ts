@@ -202,7 +202,7 @@ export function buildSite(html: string, entries: EvidenceEntry[], abTableMd: str
   const ends = html.split(RESULTS_END).length - 1;
   let out = html;
   if (TWINPORT_HOME.test(html)) {
-    if (starts !== 0 || ends !== 0) problems.push("markers: Twinport cannot show legacy AB results");
+    if (starts !== 0 || ends !== 0) problems.push("markers: REWA cannot show legacy AB results");
   } else if (starts !== 1 || ends !== 1 || html.indexOf(RESULTS_START) > html.indexOf(RESULTS_END)) {
     problems.push(`markers: expected one ${RESULTS_START} before one ${RESULTS_END}, found ${starts} and ${ends}`);
   } else if (abTableMd !== null) {
@@ -333,7 +333,7 @@ function navHtml(current: string, toc: Heading[] = []): string {
   for (const g of NAV_GROUPS) {
     const items = g.slugs.map((s) => navItem(s, current, toc));
     if (g.label === null) {
-      out.push('          <ul class="nav-list">', '            <li><a href="../../">Twinport</a></li>', ...items, "          </ul>");
+      out.push('          <ul class="nav-list">', '            <li><a href="../../">REWA</a></li>', ...items, "          </ul>");
     } else {
       out.push(
         '          <details class="nav-group" open>',
@@ -392,9 +392,9 @@ export function fillTemplate(template: string, values: Record<(typeof TEMPLATE_K
 
 export function renderLlmsTxt(pages: BuiltDoc[]): string {
   const lines = [
-    "# Twinport",
+    "# REWA",
     "",
-    "> Twinport documentation. Each page is listed once with its absolute URL and a one-line summary.",
+    "> REWA documentation. Each page is listed once with its absolute URL and a one-line summary.",
     "",
     "## Docs",
     "",
@@ -547,7 +547,7 @@ function readDocSources(dir: string): DocSource[] {
       if (name === DOCS_PAGE.split("/").at(-1)) {
         return {
           slug: "catalog",
-          markdown: "---\nsummary: Browse generated Twinport skills and subagents for your coding agent.\n---\n" + markdown,
+          markdown: "---\nsummary: Browse generated REWA skills and subagents for your coding agent.\n---\n" + markdown,
         };
       }
       return { slug: name.slice(0, -3), markdown };

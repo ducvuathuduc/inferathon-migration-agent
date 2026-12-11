@@ -1,6 +1,6 @@
 ---
 name: javascript-to-typescript-map-errors
-description: Map errors for a JavaScript to TypeScript port with Twinport. Makes the TypeScript port fail on the same inputs as the JavaScript unit, with the error kind and message the pair's Error_Map expects. Use when replay shows error-kind or message divergences.
+description: Map errors for a JavaScript to TypeScript port with REWA. Makes the TypeScript port fail on the same inputs as the JavaScript unit, with the error kind and message the pair's Error_Map expects. Use when replay shows error-kind or message divergences.
 ---
 
 # Map JavaScript errors to TypeScript errors

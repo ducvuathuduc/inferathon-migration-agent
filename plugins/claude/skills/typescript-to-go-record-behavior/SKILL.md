@@ -1,6 +1,6 @@
 ---
 name: typescript-to-go-record-behavior
-description: Record behavior of one TypeScript unit before a TypeScript to Go port with Twinport. Captures what the source returns, throws and prints for each input into a trace file. Use before you port a TypeScript unit to Go.
+description: Record behavior of one TypeScript unit before a TypeScript to Go port with REWA. Captures what the source returns, throws and prints for each input into a trace file. Use before you port a TypeScript unit to Go.
 ---
 
 # Record a TypeScript unit before the Go port

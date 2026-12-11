@@ -37,7 +37,7 @@ import {
   NAME_PATTERN,
   type Catalog,
 } from "../src/catalog/generator.js";
-import { PRODUCT, type Product } from "../src/product.js";
+import { CATALOG_PRODUCT, type Product } from "../src/product.js";
 
 const USAGE = "Usage: catalog-check [--root <dir>]";
 
@@ -264,7 +264,7 @@ function checkCounts(
 }
 
 /** Runs every check against the tree under `root`. Reads only; writes nothing. */
-export function checkCatalog(rootArg: string, product: Product = PRODUCT): CatalogCheckResult {
+export function checkCatalog(rootArg: string, product: Product = CATALOG_PRODUCT): CatalogCheckResult {
   const root = resolve(rootArg);
   const failures: CheckFailure[] = [];
   const fail = (f: CheckFailure): void => {
@@ -350,7 +350,7 @@ function parseRoot(argv: readonly string[]): string {
 }
 
 /** Command entry: prints failures, notes and a summary, returns the exit code. */
-export function runCatalogCheck(argv: readonly string[], io: CatalogCheckIo, product: Product = PRODUCT): number {
+export function runCatalogCheck(argv: readonly string[], io: CatalogCheckIo, product: Product = CATALOG_PRODUCT): number {
   let root: string;
   try {
     root = parseRoot(argv);

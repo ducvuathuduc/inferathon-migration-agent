@@ -1,6 +1,6 @@
 ---
 name: typescript-to-go-map-errors
-description: Map errors for a TypeScript to Go port with Twinport. Makes the Go port fail on the same inputs as the TypeScript unit, with the error kind and message the pair's Error_Map expects. Use when replay shows error-kind or message divergences.
+description: Map errors for a TypeScript to Go port with REWA. Makes the Go port fail on the same inputs as the TypeScript unit, with the error kind and message the pair's Error_Map expects. Use when replay shows error-kind or message divergences.
 ---
 
 # Map TypeScript errors to Go errors

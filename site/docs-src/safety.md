@@ -1,11 +1,11 @@
 ---
 title: Safety
-summary: Review approval, sandboxing, refusals, audit logs and secret scanning before you run Twinport.
+summary: Review approval, sandboxing, refusals, audit logs and secret scanning before you run REWA.
 ---
 
 # Safety
 
-Before Twinport runs a test harness or writes a port, check what the run is allowed to touch.
+Before REWA runs a test harness or writes a port, check what the run is allowed to touch.
 
 ## Guard
 
@@ -27,6 +27,6 @@ The [refusal integration test](https://github.com/ducvuathuduc/inferathon-migrat
 
 ## Secret scan
 
-Keep keys in environment variables. Twinport removes configured secret values from trace and log output before it writes them.
+Keep keys in environment variables. REWA removes configured secret values from trace and log output before it writes them.
 
 Run the repository's secret scan and read its output before you publish any artifact.

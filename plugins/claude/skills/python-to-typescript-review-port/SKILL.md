@@ -1,6 +1,6 @@
 ---
 name: python-to-typescript-review-port
-description: Review a port from Python to TypeScript made with Twinport. Checks the parity report, the trace digest, the audit log and the TypeScript code for stubs and case-specific branches. Use before you accept a TypeScript port of a Python unit.
+description: Review a port from Python to TypeScript made with REWA. Checks the parity report, the trace digest, the audit log and the TypeScript code for stubs and case-specific branches. Use before you accept a TypeScript port of a Python unit.
 ---
 
 # Review a Python to TypeScript port

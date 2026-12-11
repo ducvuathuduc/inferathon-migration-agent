@@ -1,6 +1,6 @@
 ---
 name: python-to-go-pin-clock-locale
-description: Pin clock and locale for a Python to Go port with Twinport. Replaces wall-clock, time-zone and locale reads with injected values so both sides run under the same pinned environment. Use when a Python unit reads the clock or the locale.
+description: Pin clock and locale for a Python to Go port with REWA. Replaces wall-clock, time-zone and locale reads with injected values so both sides run under the same pinned environment. Use when a Python unit reads the clock or the locale.
 ---
 
 # Pin the clock and the locale for a Go port

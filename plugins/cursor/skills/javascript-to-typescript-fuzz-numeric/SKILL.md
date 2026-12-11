@@ -1,6 +1,6 @@
 ---
 name: javascript-to-typescript-fuzz-numeric
-description: Fuzz numeric edges of a JavaScript to TypeScript port with Twinport. Runs seeded differential fuzzing on zero, negatives, limits, NaN and rounding cases and fixes the TypeScript port where answers differ. Use after a JavaScript to TypeScript port passes replay.
+description: Fuzz numeric edges of a JavaScript to TypeScript port with REWA. Runs seeded differential fuzzing on zero, negatives, limits, NaN and rounding cases and fixes the TypeScript port where answers differ. Use after a JavaScript to TypeScript port passes replay.
 ---
 
 # Fuzz the numeric edges of a TypeScript port

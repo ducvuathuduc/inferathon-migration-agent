@@ -1,6 +1,6 @@
 # Contributing
 
-This project ports TypeScript functions from date-fns to Go, one function at a time, and checks each port with `go build` and `go test`. Contributions are welcome. Everyone who takes part follows the [Code of Conduct](CODE_OF_CONDUCT.md). Report security problems privately as described in [SECURITY.md](SECURITY.md), not in a public issue.
+REWA ports TypeScript functions from date-fns to Go, one function at a time, and checks each port with `go build` and `go test`. Contributions are welcome. Everyone who takes part follows the [Code of Conduct](CODE_OF_CONDUCT.md). Report security problems privately as described in [SECURITY.md](SECURITY.md), not in a public issue.
 
 ## Prerequisites
 

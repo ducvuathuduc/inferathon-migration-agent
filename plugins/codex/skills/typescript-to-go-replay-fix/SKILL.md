@@ -1,6 +1,6 @@
 ---
 name: typescript-to-go-replay-fix
-description: Replay and fix divergences in a TypeScript to Go port with Twinport. Replays the recorded trace against the Go port and fixes each case whose answer differs. Use when a Go port of a TypeScript unit has divergences.
+description: Replay and fix divergences in a TypeScript to Go port with REWA. Replays the recorded trace against the Go port and fixes each case whose answer differs. Use when a Go port of a TypeScript unit has divergences.
 ---
 
 # Replay a Go port and fix its divergences

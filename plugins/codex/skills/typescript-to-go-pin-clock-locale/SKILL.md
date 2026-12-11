@@ -1,6 +1,6 @@
 ---
 name: typescript-to-go-pin-clock-locale
-description: Pin clock and locale for a TypeScript to Go port with Twinport. Replaces wall-clock, time-zone and locale reads with injected values so both sides run under the same pinned environment. Use when a TypeScript unit reads the clock or the locale.
+description: Pin clock and locale for a TypeScript to Go port with REWA. Replaces wall-clock, time-zone and locale reads with injected values so both sides run under the same pinned environment. Use when a TypeScript unit reads the clock or the locale.
 ---
 
 # Pin the clock and the locale for a Go port

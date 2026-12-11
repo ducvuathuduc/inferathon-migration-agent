@@ -1,11 +1,11 @@
 ---
 name: python-to-go-plan-module
-description: Plan a module for a Python to Go port with Twinport. Lists every unit with its signature and the order to port them in. Use when you start porting a Python module to Go and need to pick the first unit.
+description: Plan a module for a Python to Go port with REWA. Lists every unit with its signature and the order to port them in. Use when you start porting a Python module to Go and need to pick the first unit.
 ---
 
 # Plan a Python module for a Go port
 
-Invoke with `/python-to-go-plan-module` in Cursor. This Skill reads code through the Twinport MCP server and changes no file.
+Invoke with `/python-to-go-plan-module` in Cursor. This Skill reads code through the REWA MCP server and changes no file.
 
 ## Steps
 

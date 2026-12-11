@@ -1,6 +1,6 @@
 ---
 name: python-to-go-replay-fix
-description: Replay and fix divergences in a Python to Go port with Twinport. Replays the recorded trace against the Go port and fixes each case whose answer differs. Use when a Go port of a Python unit has divergences.
+description: Replay and fix divergences in a Python to Go port with REWA. Replays the recorded trace against the Go port and fixes each case whose answer differs. Use when a Go port of a Python unit has divergences.
 ---
 
 # Replay a Go port and fix its divergences

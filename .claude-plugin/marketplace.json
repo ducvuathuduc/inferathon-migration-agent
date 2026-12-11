@@ -1,8 +1,8 @@
 {
   "name": "twinport",
-  "description": "Twinport parity skills, subagents and MCP server for porting code between languages.",
+  "description": "REWA parity skills, subagents and MCP server for porting code between languages.",
   "owner": {
-    "name": "Twinport contributors"
+    "name": "REWA contributors"
   },
   "plugins": [
     {

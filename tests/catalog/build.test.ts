@@ -4,7 +4,7 @@ import { join } from "node:path";
 import { afterEach, describe, expect, it } from "vitest";
 import { DOCS_PAGE, buildCatalogTree, isEnvReference, writeCatalogTree, type CatalogBuild } from "../../src/catalog/build.js";
 import { countsLine, generateCatalog } from "../../src/catalog/generator.js";
-import { PRODUCT, type Product } from "../../src/product.js";
+import { CATALOG_PRODUCT, type Product } from "../../src/product.js";
 
 const ROOT = process.cwd();
 const temps: string[] = [];
@@ -74,7 +74,7 @@ describe("Catalog_Build plugin sets (Req 15.3, 16.4)", () => {
       const differing = claude.map((line, i) => (line === codex[i] ? -1 : i)).filter((i) => i >= 0);
       expect(differing.length, skill.name).toBeGreaterThan(0);
       for (const i of differing) {
-        expect(claude[i], skill.name).toContain(`/${PRODUCT.cliName}:${skill.name}`);
+        expect(claude[i], skill.name).toContain(`/${CATALOG_PRODUCT.cliName}:${skill.name}`);
         expect(codex[i], skill.name).toContain(`$${skill.name}`);
       }
     }
@@ -89,10 +89,10 @@ describe("Catalog_Build manifests (Req 14.1, 14.7, 15.1, 15.2, 16.1, 32.6)", () 
       name: string;
       mcpServers: Record<string, { command: string }>;
     };
-    expect(manifest.name).toBe(PRODUCT.cliName);
+    expect(manifest.name).toBe(CATALOG_PRODUCT.cliName);
     const servers = Object.keys(manifest.mcpServers);
     expect(servers).toHaveLength(1);
-    expect(manifest.mcpServers[servers[0]!]!.command).toBe(`${PRODUCT.cliName}-mcp`);
+    expect(manifest.mcpServers[servers[0]!]!.command).toBe(`${CATALOG_PRODUCT.cliName}-mcp`);
   });
 
   it("wires the Codex manifest, both targets and the AGENTS.md block", () => {
@@ -107,8 +107,8 @@ describe("Catalog_Build manifests (Req 14.1, 14.7, 15.1, 15.2, 16.1, 32.6)", () 
     expect(files.has("plugins/codex/.mcp.json")).toBe(true);
 
     const agents = files.get("plugins/codex/AGENTS.md")!;
-    const start = `<!-- ${PRODUCT.cliName}:parity:start -->`;
-    const end = `<!-- ${PRODUCT.cliName}:parity:end -->`;
+    const start = `<!-- ${CATALOG_PRODUCT.cliName}:parity:start -->`;
+    const end = `<!-- ${CATALOG_PRODUCT.cliName}:parity:end -->`;
     expect(agents.split(start).length - 1).toBe(1);
     expect(agents.split(end).length - 1).toBe(1);
     const from = agents.indexOf(start);
@@ -117,7 +117,7 @@ describe("Catalog_Build manifests (Req 14.1, 14.7, 15.1, 15.2, 16.1, 32.6)", () 
     expect(to).toBeGreaterThan(from);
     const block = agents.slice(from, to);
     const positions = ["plan", "record", "port", "replay", "fuzz", "gate"].map((command) =>
-      block.indexOf(`${PRODUCT.cliName} ${command} --pair`),
+      block.indexOf(`${CATALOG_PRODUCT.cliName} ${command} --pair`),
     );
     for (const position of positions) expect(position).toBeGreaterThan(-1);
     expect([...positions].sort((a, b) => a - b)).toEqual(positions);
@@ -125,7 +125,7 @@ describe("Catalog_Build manifests (Req 14.1, 14.7, 15.1, 15.2, 16.1, 32.6)", () 
 
   it("ships the Cursor rule and its one-server mcp.json", () => {
     const files = byPath(buildCatalogTree({ root: ROOT }));
-    const rule = files.get(`plugins/cursor/rules/${PRODUCT.cliName}-parity.mdc`);
+    const rule = files.get(`plugins/cursor/rules/${CATALOG_PRODUCT.cliName}-parity.mdc`);
     expect(rule).toBeDefined();
     const frontMatter = /^---\n([\s\S]*?)\n---\n/.exec(rule!);
     expect(frontMatter).not.toBeNull();
@@ -167,8 +167,9 @@ describe("Catalog_Build manifests (Req 14.1, 14.7, 15.1, 15.2, 16.1, 32.6)", () 
     const test: Product = { displayName: "Zzprod", cliName: "zzprod" };
     const build = buildCatalogTree({ root: ROOT, product: test });
     for (const file of build.files) {
-      expect(file.path.toLowerCase(), file.path).not.toContain("twinport");
-      expect(file.content.toLowerCase(), file.path).not.toContain("twinport");
+      expect(file.path.toLowerCase(), file.path).not.toContain(CATALOG_PRODUCT.cliName);
+      expect(file.content.toLowerCase(), file.path).not.toContain(CATALOG_PRODUCT.cliName);
+      expect(file.content.toLowerCase(), file.path).not.toContain(CATALOG_PRODUCT.displayName.toLowerCase());
     }
     expect(build.files.some((file) => file.path === "plugins/cursor/rules/zzprod-parity.mdc")).toBe(true);
   });

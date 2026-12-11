@@ -1,9 +1,9 @@
-# Twinport parity workflow
+# REWA parity workflow
 
 Copy the block below into the repository's `AGENTS.md` so Codex follows the parity workflow.
 
 <!-- twinport:parity:start -->
-A port lands only when the Twinport parity gate returns verdict `parity`.
+A port lands only when the REWA parity gate returns verdict `parity`.
 
 ### Plan the module
 
