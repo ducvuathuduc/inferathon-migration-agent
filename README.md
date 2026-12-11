@@ -40,7 +40,7 @@ Today REWA checks one TypeScript to Go function contract, the date-fns example i
 You need [Node.js](https://nodejs.org/) 22 or later, Git, and Go 1.23 or later on your `PATH` (or set `GO_BIN`). No API key and no model call. From a clean clone:
 
 ```powershell
-git clone https://github.com/ducvuathuduc/twinport.git rewa
+git clone --single-branch --branch feat/rewa-release https://github.com/ducvuathuduc/twinport.git rewa
 cd rewa
 npm ci
 npm run rewa:demo

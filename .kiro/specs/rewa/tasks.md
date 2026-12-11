@@ -13,7 +13,7 @@ Deadline: Relate submission closes 2026-12-11 18:00 PST (2026-12-12 09:00 ICT). 
 Conventions:
 
 - **Base** means `npm run typecheck && npm test && npm run build && npm run build:scripts`. Go must be on `PATH` (`$env:Path = "$HOME\.local\go\bin;$env:Path"`) or `GO_BIN` set.
-- **Writer tags** follow the owner's rules: `[Kiro]` writes hard logic (canonical digests, Status roll-up, Receipt and Verifier, ranking) and docs. `[Coder]` (CodeBuddy CLI, `codebuddy -p "<brief>" --permission-mode acceptEdits --output-format text`) writes wiring, CLI plumbing, tests and boilerplate from a Kiro brief. `[Owner]` marks steps only the owner can do.
+- Kiro implements and verifies all remaining engineering tasks directly, including hard logic, wiring, documentation, and tests. Completed `[Coder]` tasks retain their historical tag. `[Owner]` marks owner-only steps and `[Owner approval]` marks runs that require the owner's approval.
 - **Worktrees**: each parallel task runs in `..\gg-wt\rewa-<id>` on branch `rw/<id>` from the REWA implementation branch. Only Kiro commits, after reading the diff and running the Accept commands. Every brief says "do not commit, do not push, do not deploy". At most 2 fix rounds, then Kiro takes the task.
 - **Estimates** are focused hours for the writer, plus about 30% for Kiro's review.
 - **Fallback** names the narrower version that still keeps the requirement honest.
@@ -67,7 +67,7 @@ Conventions:
     - **Property 3: Status roll-up equals the reference function**
     - **Validates: Requirements 2.6, 5.1, 5.2, 5.3, 5.4, 5.5, 5.7, 24.1**
     - File: `tests/rewa/status.prop.test.ts`, at least 100 runs. This property is required, not optional
-  - [ ]* 2.5 [Coder] Property tests: Contract, schema errors, monotone Status, exclusions, exit codes, grouping, paging, schemas, classification, tags
+  - [ ]* 2.5 [Kiro] Property tests: Contract, schema errors, monotone Status, exclusions, exit codes, grouping, paging, schemas, classification, tags
     - **Property 1: Contract round trip and canonical digest** (Validates: Requirements 2.1, 2.2, 2.3, 2.5)
     - **Property 2: Schema errors point at the mutation** (Validates: Requirements 2.4)
     - **Property 4: Status is monotone** (Validates: Requirements 5.4, 5.6)
@@ -116,7 +116,7 @@ Conventions:
     - **Property 10: Any Candidate change invalidates the Receipt**
     - **Validates: Requirements 6.2, 6.3, 24.2**
     - File: `tests/rewa/receipt-invalidation.prop.test.ts`, at least 100 runs. Required
-  - [ ]* 3.6 [Coder] Property tests: Verifier decision table, no secrets in Receipts
+  - [ ]* 3.6 [Kiro] Property tests: Verifier decision table, no secrets in Receipts
     - **Property 11: Verifier decision table** (Validates: Requirements 6.4, 6.5, 6.7)
     - **Property 12: No secrets or home paths in Receipts** (Validates: Requirements 6.8)
 
@@ -156,7 +156,7 @@ Conventions:
     - **Property 19: Relate and flat backends agree**
     - **Validates: Requirements 12.1, 12.2, 12.3**
     - File: `tests/rewa/backends.prop.test.ts`, at least 100 runs (skipped with a printed reason when the binding is absent). Required
-  - [ ]* 4.6 [Coder] Property tests: staleness, order, impact, ranking
+  - [ ]* 4.6 [Kiro] Property tests: staleness, order, impact, ranking
     - **Property 15: Stale facts never answer a current query** (Validates: Requirements 10.4, 10.5)
     - **Property 16: Port order is a topological order of the condensation** (Validates: Requirements 11.1)
     - **Property 17: Impact equals reverse reachability** (Validates: Requirements 11.2)
@@ -182,7 +182,7 @@ Conventions:
     - Pass: readme-check exits 0. Fail: a command in Get started that was not run
     - _Requirements: 1.1, 1.2, 12.4, 22.1, 22.5, 23.1, 23.2, 23.3, 23.4, 23.5, 24.3_
   - [ ]* 6.3 [Owner approval] Real agent transcript for the decision step
-    - Output: one Dev run of a coding agent (CodeBuddy or Codex) on `examples/date-fns-isvalid` with the corrected port, using the graph tools. The prompt hides the answer. The transcript is redacted and committed, and it is shown in the video only if the agent used `graph next` and changed its action
+    - Output: one Dev run in a fresh Kiro session on `examples/date-fns-isvalid` with the corrected port, using the graph tools. The prompt hides the answer. The transcript is redacted and committed, and it is shown in the video only if the agent used `graph next` and changed its action
     - Depends on: 6.1, owner approval of one run (at most 2 USD or the subscription plan). Estimate: 1 h
     - Check: `npm run secret-scan` on the transcript
     - Fallback: the video shows the ranked rows only and says so
@@ -221,7 +221,7 @@ Conventions:
     - Check: `npx vitest run tests/rewa/probes.test.ts`
     - Pass: every seeded wrong port is caught and every source-against-source run matches. Fail: a pair stays `verified` with a failing probe
     - _Requirements: 7.5, 7.6_
-  - [ ] 8.2 [Coder] Invalid Date and zero-time encoding
+  - [ ] 8.2 [Kiro] Invalid Date and zero-time encoding
     - Output: the TypeScript encoder emits `{"t":"datetime","v":{"invalid":true}}`, the Go decoder maps it to a distinct value, and 0001-01-01 round-trips. `FORMAT-THROW-001` gets an Oracle recorded from `format`
     - Files: `harness/node/runner.mjs`, `harness/go/runner/main.go.tmpl`, `src/adapters/pairs/ts-go.ts`, tests
     - Depends on: 8.1. Estimate: 4 h
@@ -240,11 +240,11 @@ Conventions:
     - _Requirements: 8.1, 8.2, 8.3, 8.4_
 
 - [ ] 9. MCP, Skills, setup and doctor (P1)
-  - [ ] 9.1 [Coder] MCP tools `check`, `verify`, `evidence_show`, `graph_next` with CLI fallback in errors
+  - [ ] 9.1 [Kiro] MCP tools `check`, `verify`, `evidence_show`, `graph_next` with CLI fallback in errors
     - Files: `src/mcp/tools.ts`, `tests/mcp/rewa-tools.test.ts`
     - Depends on: 2.3, 3.2, 4.4. Estimate: 4 h
     - _Requirements: 13.1, 13.2, 13.3_
-  - [ ] 9.2 [Coder] CLI and MCP parity test on the example
+  - [ ] 9.2 [Kiro] CLI and MCP parity test on the example
     - Depends on: 9.1. Estimate: 2 h
     - _Requirements: 13.4_
   - [ ] 9.3 [Kiro] Three Skills (`rewa-rewrite`, `rewa-evidence`, `rewa-contract`) replacing the 37-Skill catalog in the REWA plugin
@@ -252,19 +252,19 @@ Conventions:
     - Files: `templates/skills/rewa-*/SKILL.md`, `plugins/*/` manifests
     - Depends on: 9.1. Estimate: 3 h
     - _Requirements: 13.5, 13.6, 15.1, 15.2_
-  - [ ] 9.4 [Coder] `rewa.hosts.json`, `rewa setup` (dry-run, backup, approval) and `rewa doctor`
+  - [ ] 9.4 [Kiro] `rewa.hosts.json`, `rewa setup` (dry-run, backup, approval) and `rewa doctor`
     - Depends on: 9.3. Estimate: 8 h
     - _Requirements: 14.1, 14.2, 14.3, 14.4, 14.5, 14.6_
   - [ ] 9.5 [Kiro] Onboarding test on Codex, Claude Code and Cursor, and a second repository
     - Output: timings and the completion table of design 5.11
     - Depends on: 9.4. Estimate: 4 h
     - _Requirements: 14.6_
-  - [ ]* 9.6 [Coder] Property test: repair loop stop rule
+  - [ ]* 9.6 [Kiro] Property test: repair loop stop rule
     - **Property 20: Repair loop stop rule**
     - **Validates: Requirements 15.1**
 
 - [ ] 10. Project-level and upgrade (P2, each stage needs its approval)
-  - [ ] 10.1 [Coder] Two black-box tests for `format` at the public boundary
+  - [ ] 10.1 [Kiro] Two black-box tests for `format` at the public boundary
     - Output: the hand-written tests of design 3.1 C, run against a seeded caller bug, before any session recorder exists
     - Estimate: 2 h
     - _Requirements: 16.1_
@@ -278,10 +278,10 @@ Conventions:
     - Output: the JDK 9 golden, the JDK 23 same-artifact run and the JDK 23 Candidate run. The charset Delta passes, and the `de-DE` format regression fails (design 5.13)
     - Depends on: 8.1. Estimate: 5 days
     - _Requirements: 17.1, 17.2, 17.3, 17.4, 17.5_
-  - [ ] 10.5 [Coder] OS sandbox modes for Candidate runs
+  - [ ] 10.5 [Kiro] OS sandbox modes for Candidate runs
     - Depends on: 8.3. Estimate: 3 days
     - _Requirements: 9.1, 9.2, 9.3, 9.4, 9.5_
-  - [ ]* 10.6 [Coder] Property tests: USD per pass and Delta scoping
+  - [ ]* 10.6 [Kiro] Property tests: USD per pass and Delta scoping
     - **Property 21: USD per Project_Pass counts every run** (Validates: Requirements 15.4)
     - **Property 22: Delta scoping** (Validates: Requirements 2.7, 17.3, 17.4)
 
@@ -302,7 +302,7 @@ Conventions:
     - Output: exact McNemar, paired stratified bootstrap, Holm correction and the claim function of design 8.6
     - Estimate: 1 day
     - _Requirements: 20.1, 20.2, 20.3, 20.4, 20.5, 20.6, 20.7_
-  - [ ]* 11.5 [Coder] Property tests: ledger completeness, budget gate, claim gate
+  - [ ]* 11.5 [Kiro] Property tests: ledger completeness, budget gate, claim gate
     - **Property 23: Ledger completeness** (Validates: Requirements 19.7)
     - **Property 24: Budget gate** (Validates: Requirements 21.2)
     - **Property 25: Claim gate** (Validates: Requirements 20.3, 20.4, 20.5)

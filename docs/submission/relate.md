@@ -4,7 +4,7 @@ Draft for the owner. The owner edits, publishes and submits; nothing here has be
 
 ## Title
 
-REWA — Rewrite Anything: a Relate store that tells your coding agent which caller a port still breaks
+REWA — Rewrite Anything: a Relate store that shows which caller a code port still needs to verify
 
 ## One-line description
 
@@ -19,7 +19,7 @@ The Relate store is where those facts meet. `rewa graph next --caller format` op
 ## How a judge checks it (no API key)
 
 ```powershell
-git clone https://github.com/ducvuathuduc/twinport.git rewa
+git clone --single-branch --branch feat/rewa-release https://github.com/ducvuathuduc/twinport.git rewa
 cd rewa
 npm ci
 npm run rewa:demo
@@ -46,7 +46,7 @@ Needs Node.js 22+, Git and Go 1.23+. The script prints 8 steps with expected and
 
 REWA reuses Twinport, which the same team built from 2026-12-08 to 2026-12-10 (commits `c47bb98..af24bfb`, MIT): the record, replay, fuzz and gate engine, four language pairs, the MCP server and the plugins. Twinport was entered in an earlier contest; that entry stays at `feat/submission-upgrade` / `9860492` and is not rewritten. New for this entry, in commits after `af24bfb`: behavior contracts with obligation IDs, `rewa check`, digest-bound receipts and `rewa verify`, the Relate evidence graph with `graph next`, `graph query` and its flat control, the date-fns example and the walkthrough. Research for this entry started on 2026-12-10 (commit `19fad60`).
 
-Third-party code: date-fns (MIT) as the example source, `@relate/relate` 1.6.0 (Apache-2.0), the MCP TypeScript SDK, zod, TypeScript, fast-check and vitest. AI tools: Kiro (Claude Opus 5.5) wrote the specs, the core REWA code and reviewed every change; CodeBuddy CLI wrote tests and the rename from Kiro's briefs; Codex CLI ran the December 9 Twinport benchmark. The demo and the film make no model call. The `ports/fixed-year1` repair is a hand edit, labelled as such.
+Third-party code: date-fns (MIT) as the example source, `@relate/relate` 1.6.0 (Apache-2.0), the MCP TypeScript SDK, zod, TypeScript, fast-check and vitest. AI tools: Kiro (Claude Opus 5.5) wrote the specs, the core REWA code and reviewed every change; CodeBuddy CLI wrote tests and the rename from Kiro's briefs; Codex CLI ran the December 9 Twinport benchmark. Codex also contributed to the REWA requirements review, implementation handoff, CLI and README work, and independent release checks. The demo and the film make no model call. The `ports/fixed-year1` repair is a hand edit, labelled as such.
 
 ## Owner-only steps
 

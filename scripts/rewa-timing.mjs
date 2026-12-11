@@ -30,7 +30,7 @@ const summary = {
   commit: head,
   machine: demos[0]?.machine,
   cache: "npm cache warm (same Windows user had run npm ci before); date-fns cloned from GitHub in the cold run only; Go build cache warm",
-  clone: "git clone of the local branch codex/rewa-implementation (not the GitHub remote)",
+  clone: log.split(/\r?\n/).find((line) => line.startsWith("CLONE_SOURCE "))?.slice("CLONE_SOURCE ".length) ?? "clone source not recorded",
   phases,
   demoRuns: demos.map((m) => ({ run: m.run, exits: m.steps.map((s) => s.exit).join(" "), totalStepMs: m.steps.reduce((a, s) => a + s.ms, 0) })),
   warm: {

@@ -1,6 +1,6 @@
 # REWA implementation brief for Kiro
 
-Start implementation from the current working tree on `codex/rewa-implementation`. Read this brief, the local diff, the three REWA spec files and `docs/rewe-research/requirements-review.md`. Preserve work already present. Treat the release walkthrough below as the critical path. Finish each milestone with executable evidence before advancing its README claims.
+Start implementation from the current working tree on `feat/rewa-release`. Read this brief, the local diff, the three REWA spec files and `docs/rewe-research/requirements-review.md`. Preserve work already present. Treat the release walkthrough below as the critical path. Finish each milestone with executable evidence before advancing its README claims.
 
 ## What to build first
 
