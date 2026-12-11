@@ -55,13 +55,10 @@ The persistent store is [examples/date-fns-isvalid/rewa.rl](examples/date-fns-is
 
 [Watch the 65-second walkthrough](https://github.com/ducvuathuduc/twinport/releases/download/rewa-relate-2026/rewa-judge.mp4) or run the checks yourself.
 
-You need [Node.js](https://nodejs.org/) 22 or later, Git, and Go 1.23 or later on your `PATH` (or set `GO_BIN`). No API key and no model call. From a clean clone:
+You need [Node.js](https://nodejs.org/) 22 or later, Git, and Go 1.23 or later on your `PATH` (or set `GO_BIN`). No API key and no model call. In PowerShell 7, run the following line from a folder that does not already contain a directory named `rewa`:
 
 ```powershell
-git clone --single-branch --branch feat/rewa-release https://github.com/ducvuathuduc/twinport.git rewa
-cd rewa
-npm ci
-npm run rewa:demo
+git clone --single-branch --branch feat/rewa-release https://github.com/ducvuathuduc/twinport.git rewa && npm.cmd --prefix ./rewa ci && npm.cmd --prefix ./rewa run rewa:demo
 ```
 
 `npm run rewa:demo` builds the CLI, clones date-fns into `vendor/date-fns` at `a9739fb`, then runs 8 steps as separate processes and checks what they printed. Each step prints its command, the expected and actual exit code and the file it wrote, and the script stops on an unexpected exit. Everything goes to a new `runs/demo-<time>/` folder with a `manifest.json`. From a clean clone of the release commit `394d050` on Windows 11 (Node 22.23.5, Go 1.27.4, warm npm and Go caches, cloned from the local repository), `npm ci` took 6.8 s and the first `rewa:demo`, with the build and the date-fns clone, took 57.7 s. Five more runs took 43.8 to 45.6 s (median 44.8 s). In those, `graph next` took a median 0.42 s and printed 2,480 bytes, the first Witness on the corrected port took 9.7 s, and `verify` took 0.46 s. Every run also passed the script's 12 content checks on the witness, counts, replay, caller gap and stale receipt. [Timing log](docs/evidence/rewa/clean-clone-394d050.json). An earlier run at `e5ff6c3` is in [clean-clone-2026-12-11.json](docs/evidence/rewa/clean-clone-2026-12-11.json).
@@ -218,7 +215,7 @@ In the historical Twinport runs with StepFun step-5, the engine recorded parity 
 
 - [The date-fns example](examples/date-fns-isvalid/README.md): the contract, every file's provenance and the expected results.
 - [Contract schema](schemas/rewa.contract-1.json) and [receipt schema](schemas/rewa.receipt-1.json).
-- [Install](https://preview.twinport.pages.dev/docs/install/), [language pairs](https://preview.twinport.pages.dev/docs/language-pairs/), [parity engine](https://preview.twinport.pages.dev/docs/parity-engine/) and [benchmark](https://preview.twinport.pages.dev/docs/benchmark/) for the Twinport engine.
+- [Supported language pairs](site/docs-src/language-pairs.md), [replay engine](site/docs-src/parity-engine.md) and [historical benchmark](docs/evidence/bench/benchmark-table.md).
 
 Report vulnerabilities through [SECURITY.md](SECURITY.md).
 

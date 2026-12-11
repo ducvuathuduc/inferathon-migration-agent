@@ -1,16 +1,18 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="280" viewBox="0 0 1000 280">
-<rect x="0" y="0" width="1000" height="280" rx="9" fill="#171c30"/>
-<text x="42" y="52" font-family="Arial,sans-serif" font-size="32" fill="#fff" font-weight="700">Which check should run next?</text>
-<text x="42" y="85" font-family="Arial,sans-serif" font-size="19" fill="#b4bed4" font-weight="500">date-fns   /   TypeScript to Go   /   corrected candidate</text>
-<rect x="42" y="117" width="141" height="67" rx="9" fill="#34425e"/>
-<text x="68" y="158" font-family="Arial,sans-serif" font-size="24" fill="#eff2fd" font-weight="500">format</text>
-<text x="194" y="158" font-family="Arial,sans-serif" font-size="24" fill="#eff2fd" font-weight="500">→</text>
-<rect x="233" y="117" width="145" height="67" rx="9" fill="#34425e"/>
-<text x="264" y="158" font-family="Arial,sans-serif" font-size="24" fill="#eff2fd" font-weight="500">isValid</text>
-<text x="393" y="158" font-family="Arial,sans-serif" font-size="24" fill="#eff2fd" font-weight="500">→</text>
-<rect x="436" y="117" width="507" height="67" rx="9" fill="#443751"/>
-<text x="459" y="148" font-family="Arial,sans-serif" font-size="24" fill="#fff" font-weight="700">Replay the year-0001 witness</text>
-<text x="459" y="173" font-family="Arial,sans-serif" font-size="18" fill="#f3bdd3" font-weight="500">Callee check failed</text>
-<text x="42" y="242" font-family="Arial,sans-serif" font-size="21" fill="#baccff" font-weight="500">Caller obligation</text>
-<text x="241" y="242" font-family="Arial,sans-serif" font-size="23" fill="#eff2fd" font-weight="500">format exception: incomplete (missing oracle)</text>
-</svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 413" width="960" height="413" role="img"><title>Two evidence paths from the format caller</title><g font-family="Arial, Helvetica, sans-serif"><rect x="0" y="0" width="960" height="413" rx="16" fill="#f5f5f0"/>
+<text x="36" y="54" font-size="33" fill="#182630" font-weight="700">What still needs a test after the port?</text>
+<text x="36" y="91" font-size="20" fill="#465760" font-weight="500">date-fns   /   corrected Go candidate   /   query starts at the public caller</text>
+<path d="M215 158 H336 M510 158 H603 M127 187 V280 H603" stroke="#516374" stroke-width="3" fill="none"/>
+<text x="234" y="146" font-size="15" fill="#465760" font-weight="700">CALLS</text>
+<text x="250" y="268" font-size="15" fill="#465760" font-weight="700">CALLER OBLIGATION</text>
+<rect x="34" y="124" width="181" height="66" rx="12" fill="#172e40"/>
+<text x="65" y="166" font-size="29" fill="white" font-weight="700">format</text>
+<rect x="338" y="124" width="172" height="66" rx="12" fill="#d9e7f3"/>
+<text x="373" y="166" font-size="28" fill="#182630" font-weight="700">isValid</text>
+<rect x="601" y="117" width="328" height="108" rx="12" fill="#f5dce1"/>
+<text x="621" y="151" font-size="26" fill="#81263d" font-weight="700">Failed replay</text>
+<text x="621" y="184" font-size="21" fill="#182630" font-weight="500">Year 0001 is valid.</text>
+<text x="621" y="209" font-size="20" fill="#182630" font-weight="500">The Go port returned false.</text>
+<rect x="601" y="244" width="328" height="98" rx="12" fill="#f6e9cd"/>
+<text x="621" y="280" font-size="25" fill="#714617" font-weight="700">Missing caller test</text>
+<text x="621" y="313" font-size="20" fill="#182630" font-weight="500">Check the public RangeError.</text>
+<text x="35" y="386" font-size="20" fill="#465760" font-weight="500">The callsite tells the reviewer where to look. Replay establishes the verdict.</text></g></svg>
